@@ -1,11 +1,11 @@
 /*
  * Bestandsbeheer: bestanden toevoegen, hernoemen en verwijderen
  *
- * De student kan een bestand toevoegen in classes/ of files/ (de map die hij
- * in de boom koos), het hernoemen binnen zijn map en het verwijderen, dat
- * laatste na bevestiging. Mappen maken kan niet; Program.cs en de afbeeldingen
- * in media/ liggen vast. Zonder extensie krijgt een naam de standaardextensie
- * van zijn map.
+ * De student kan een bestand toevoegen in de map die hij in de boom koos
+ * (Classes/ of Files/, in een project elke map), het hernoemen binnen zijn
+ * map en het verwijderen, dat laatste na bevestiging. Mappen maken kan niet;
+ * Program.cs en de afbeeldingen en geluiden liggen vast. Zonder extensie
+ * krijgt een naam de standaardextensie van zijn map.
  *
  * @author Rogier van der Linde <rogier@bitmatters.be>
  */
@@ -15,9 +15,6 @@ import { Panelen } from './panelen.js';
 
 // DECLARATIES
 // ===========
-
-// de naam van een map in de meldingen; '' is de hoofdmap
-const MAPNAMEN = { '': 'de hoofdmap', classes: 'classes/', files: 'files/' };
 
 // een naam die een C#-klasse kan zijn, voor de startcode van een nieuw .cs-bestand
 const KLASSENAAM = /^[A-Za-z_][A-Za-z0-9_]*$/;
@@ -52,12 +49,22 @@ const btnVerwijderAnnuleren = document.querySelector('#btn-verwijder-annuleren')
 /**
  * Splitst een pad in zijn map en zijn naam.
  *
- * @param {string} pad - bv. classes/Persoon.cs
+ * @param {string} pad - bv. Classes/Persoon.cs
  * @returns {{map: string, naam: string}} '' voor de hoofdmap
  */
 function splits(pad) {
-   const slash = pad.indexOf('/');
+   const slash = pad.lastIndexOf('/');
    return slash === -1 ? { map: '', naam: pad } : { map: pad.slice(0, slash), naam: pad.slice(slash + 1) };
+}
+
+/**
+ * Geeft de naam van een map in de meldingen.
+ *
+ * @param {string} map - '' voor de hoofdmap
+ * @returns {string} bv. Classes/ of de hoofdmap
+ */
+function mapnaam(map) {
+   return map ? `${map}/` : 'de hoofdmap';
 }
 
 /**
@@ -87,7 +94,7 @@ function controleer(pad, map, naam) {
 
    // de extensie moet bij de map horen, en de naam de vorm volgen
    if (!Bestanden.isGeldigPad(pad)) {
-      return `Een naam bestaat uit letters, cijfers, punt, - en _, begint met een letter of cijfer, en eindigt in ${MAPNAMEN[map]} op ${Bestanden.extensiesVan(map).join(', ')}.`;
+      return `Een naam bestaat uit letters, cijfers, punt, - en _, begint met een letter of cijfer, en eindigt in ${mapnaam(map)} op ${Bestanden.extensiesVan(map).join(', ')}.`;
    }
 
    // Program.cs ligt vast, en een pad mag nog niet bestaan (enkel hoofdletters wijzigen mag)
@@ -115,7 +122,7 @@ function startcode(pad) {
  * Toont de toegelaten extensies van de map onder het naamveld.
  */
 function toonHint() {
-   lblHint.textContent = `Toegelaten in ${MAPNAMEN[huidigeMap]}: ${Bestanden.extensiesVan(huidigeMap).join(', ')}`;
+   lblHint.textContent = `Toegelaten in ${mapnaam(huidigeMap)}: ${Bestanden.extensiesVan(huidigeMap).join(', ')}`;
 }
 
 /**
@@ -149,14 +156,14 @@ function sluitDialoog() {
 /**
  * Opent de dialoog om een nieuw bestand toe te voegen in een map.
  *
- * @param {string} map - classes of files; een andere map kan niet
+ * @param {string} map - Classes of Files; in een project elke map
  */
 function openToevoegen(map) {
    if (!Bestanden.isToevoegbaar(map)) return;
    modus = 'toevoegen';
    huidigeMap = map;
    huidigPad = '';
-   lblTitel.textContent = `Nieuw bestand in ${MAPNAMEN[map]}`;
+   lblTitel.textContent = `Nieuw bestand in ${mapnaam(map)}`;
    btnOk.textContent = 'Toevoegen';
    inpNaam.value = '';
    openDialoog();

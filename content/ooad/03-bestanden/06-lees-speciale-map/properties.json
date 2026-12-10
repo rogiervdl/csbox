@@ -1,0 +1,9 @@
+{
+   "label": "06. Lees Speciale Map",
+   "type": "wpf",
+   "tests": [
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "Directory.GetFiles(", "caption": "Code", "description": "`Directory.GetFiles()` in `MainWindow.xaml.cs`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "FileInfo", "caption": "Code" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": ".Tag", "caption": "Code" }
+   ]
+}

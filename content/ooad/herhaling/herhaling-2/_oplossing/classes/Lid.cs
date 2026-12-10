@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-// Stap 2: schrijf in de map classes een klasse Lid
+// Stap 2: schrijf in de map Classes een klasse Lid
 // - property die bijhoudt hoeveel leden er momenteel actief zijn
 // - property met de naam van dit lid
 // - property met het lidtype van dit lid

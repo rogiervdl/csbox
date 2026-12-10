@@ -1,0 +1,14 @@
+{
+   "label": "11. Notepad App",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "DockPanel[LastChildFill=\"True\"]", "caption": "XAML", "description": "DockPanel met LastChildFill" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Menu[DockPanelDock=\"Top\"]", "caption": "XAML", "description": "Menu bovenaan" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "MenuItem[Header*=\"File\"]", "caption": "XAML", "description": "menu File" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "StatusBar[DockPanelDock=\"Bottom\"]", "caption": "XAML", "description": "StatusBar onderaan" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "StatusBar StatusBarItem", "min": 2, "caption": "XAML", "description": "StatusBar met items" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TabControl TabItem", "min": 2, "caption": "XAML", "description": "TabControl met tabbladen" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "ScrollViewer TextBox", "caption": "XAML", "description": "ScrollViewer met TextBox" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "MenuItem[Header*=\"About\"][Click]", "caption": "XAML", "description": "Help > About met Click-event" }
+   ]
+}

@@ -1,0 +1,12 @@
+{
+   "label": "14. Animal Sounds",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "StackPanel > Image:nth-of-type(4)", "caption": "XAML", "description": "StackPanel met 4 Images" },
+      { "assert": "xamlNotExists", "file": "MainWindow.xaml", "selector": "Image:not([Tag])", "condition": "Image", "caption": "XAML", "description": "alle afbeeldingen moeten een Tag attribuut hebben" },
+      { "assert": "xamlNotExists", "file": "MainWindow.xaml", "selector": "Image:not([MouseEnter])", "condition": "Image", "caption": "XAML", "description": "alle afbeeldingen moeten een MouseEnter event hebben" },
+      { "assert": "xamlNotExists", "file": "MainWindow.xaml", "selector": "Image:not([Width*=\"100\"][Height*=\"100\"])", "condition": "Image", "caption": "XAML", "description": "alle afbeeldingen moeten 100x100 zijn" },
+      { "assert": "csResourceIsContent", "include": "Media/**/*.png", "caption": "Project", "description": "afbeeldingen moeten als content ingesteld zijn" },
+      { "assert": "csResourceIsContent", "include": "Media/**/*.wav", "caption": "Project", "description": "geluiden moeten als content ingesteld zijn" }
+   ]
+}

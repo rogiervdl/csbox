@@ -33,15 +33,12 @@ const COMPILEER_TIMEOUT_MS = 30000;
 // wachttijd voor een gecrashte runner opnieuw start
 const HERSTART_MS = 2000;
 
-// grenzen aan de bestanden van één aanvraag: het aantal en de totale lengte
-const MAX_BESTANDEN = 50;
-const MAX_TOTAAL = 500000;
+// grenzen aan de bestanden van één aanvraag: het aantal en de totale lengte, zoals bij een geüploade projectmap
+const MAX_BESTANDEN = 100;
+const MAX_TOTAAL = 1024 * 1024;
 
 // de map voor de bestanden die de server zelf toevoegt; de runner toont er geen fouten van
 const EIGEN_MAP = '__csbox';
-
-// de map met de gegevensbestanden die het programma kan inlezen
-const GEGEVENSMAP = 'files/';
 
 // hulpklasse voor Console.ReadKey(): de student-DLL kan geen JSImport gebruiken,
 // dus Console.ReadKey() → CsBoxHelper.ReadKey() → Console.In.ReadLine()[0];
@@ -171,26 +168,28 @@ function controleer(bestanden) {
 }
 
 /**
- * Maakt de broncode die de gegevensbestanden (files/) aanmaakt zodra het
- * programma start, via een module-initializer. Zo vindt het programma ze in
- * zijn werkmap, zowel in WASM als in het afgeschermde proces. De inhoud gaat
- * als base64 mee, zodat geen enkel teken de C#-tekst kan breken.
+ * Maakt de broncode die de gegevensbestanden (.txt, .csv, .tsv, .json)
+ * aanmaakt zodra het programma start, via een module-initializer, met hun
+ * relatieve pad. Zo vindt het programma ze in zijn werkmap, zoals in Visual
+ * Studio, zowel in WASM als in het afgeschermde proces. De inhoud gaat als
+ * base64 mee, zodat geen enkel teken de C#-tekst kan breken.
  *
  * @param {Array<[string, string]>} gegevens - Pad en inhoud van elk gegevensbestand
  * @returns {string} De C#-code
  */
 function maakGegevensCode(gegevens) {
+   // de mappen van de bestanden, elk één keer
+   const mappen = [...new Set(gegevens.filter(([pad]) => pad.includes('/')).map(([pad]) => pad.slice(0, pad.lastIndexOf('/'))))];
+   const mapOpdrachten = mappen.map(map => `        System.IO.Directory.CreateDirectory(${JSON.stringify(map)});`);
+
    // een schrijfopdracht per bestand
-   const opdrachten = gegevens
-      .map(([pad, inhoud]) => `        System.IO.File.WriteAllBytes(${JSON.stringify(pad)}, System.Convert.FromBase64String("${Buffer.from(inhoud, 'utf8').toString('base64')}"));`)
-      .join('\n');
+   const schrijfOpdrachten = gegevens.map(([pad, inhoud]) => `        System.IO.File.WriteAllBytes(${JSON.stringify(pad)}, System.Convert.FromBase64String("${Buffer.from(inhoud, 'utf8').toString('base64')}"));`);
 
    // de klasse met de initializer
    return `internal static class CsBoxBestanden {
     [System.Runtime.CompilerServices.ModuleInitializer]
     internal static void Schrijf() {
-        System.IO.Directory.CreateDirectory("files");
-${opdrachten}
+${[...mapOpdrachten, ...schrijfOpdrachten].join('\n')}
     }
 }`;
 }
@@ -214,7 +213,7 @@ function bronbestanden(bestanden) {
    bron.push({ path: `${EIGEN_MAP}/Helper.cs`, code: HELPER_CS });
 
    // de gegevensbestanden
-   const gegevens = lijst.filter(([pad]) => pad.startsWith(GEGEVENSMAP));
+   const gegevens = lijst.filter(([pad]) => paden.isGegevens(pad));
    if (gegevens.length > 0) bron.push({ path: `${EIGEN_MAP}/Bestanden.cs`, code: maakGegevensCode(gegevens) });
 
    return bron;
@@ -419,7 +418,7 @@ function vraag(aanvraag) {
  * bestanden geven meteen een fout; de rest wordt eerst voorbereid (zie
  * bronbestanden). Een fout vermeldt haar bestand.
  *
- * @param {object} bestanden - Pad → inhoud, bv. { "Program.cs": "...", "classes/Persoon.cs": "..." }
+ * @param {object} bestanden - Pad → inhoud, bv. { "Program.cs": "...", "Classes/Persoon.cs": "..." }
  * @returns {Promise<{dll: string|null, errors: Array<object>}>} De DLL in base64, of null met de fouten
  */
 async function compileer(bestanden) {
@@ -459,9 +458,10 @@ async function controleerSyntax(bestanden) {
  *
  * @param {object} bestanden - Pad → inhoud
  * @param {Array<object>} tests - De cs*-tests uit properties.json
- * @returns {Promise<{dll: string|undefined, errors: Array<object>, style: Array<object>|undefined, tests: Array<object>|undefined}>} De DLL, de stijlfouten, en per test geslaagd, omschrijving en reden
+ * @param {{checkExceptions: boolean, pureMethods: Array<string>|null}} opties - Of de regels over exception handling meelopen, en welke hulpmethodes puur moeten zijn
+ * @returns {Promise<{dll: string|undefined, errors: Array<object>, style: Array<object>|undefined, tests: Array<object>|undefined}>} De DLL, de stijlmeldingen (error of warning), en per test geslaagd, omschrijving en reden
  */
-async function test(bestanden, tests) {
+async function test(bestanden, tests, opties = {}) {
    // ongeldige bestanden komen niet bij de runner
    const fout = controleer(bestanden);
    if (fout) return mislukt(fout);
@@ -470,7 +470,24 @@ async function test(bestanden, tests) {
    const sources = Object.entries(bestanden)
       .filter(([pad]) => pad.endsWith('.cs'))
       .map(([pad, inhoud]) => ({ path: pad, code: inhoud }));
-   return vraag({ type: 'test', files: bronbestanden(bestanden), sources, tests });
+   return vraag({ type: 'test', files: bronbestanden(bestanden), sources, tests, checkExceptions: opties.checkExceptions ?? false, pureMethods: opties.pureMethods ?? null });
+}
+
+/**
+ * Controleert de stijl van de .cs-bestanden van een WPF-project en voert de
+ * C#-tests uit, zonder te compileren. De route heeft de bestanden al
+ * gecontroleerd.
+ *
+ * @param {object} bestanden - Pad → inhoud, ook .xaml en .csproj
+ * @param {Array<object>} tests - De cs*-tests die in de runner lopen
+ * @param {{checkExceptions: boolean, pureMethods: Array<string>|null}} opties - Of de regels over exception handling meelopen, en welke hulpmethodes puur moeten zijn
+ * @returns {Promise<{errors: Array<object>, style: Array<object>|undefined, tests: Array<object>|undefined}>} De parseerfouten, de stijlmeldingen en per test het resultaat
+ */
+async function testWpf(bestanden, tests, opties = {}) {
+   const files = Object.entries(bestanden)
+      .filter(([pad]) => pad.endsWith('.cs'))
+      .map(([pad, inhoud]) => ({ path: pad, code: inhoud }));
+   return vraag({ type: 'wpftest', files, tests, checkExceptions: opties.checkExceptions ?? false, pureMethods: opties.pureMethods ?? null });
 }
 
 /**
@@ -480,4 +497,4 @@ function start() {
    for (let i = 0; i < MIN_RUNNERS; i++) voegRunnerToe();
 }
 
-module.exports = { start, compileer, controleerSyntax, test };
+module.exports = { start, compileer, controleerSyntax, test, testWpf };

@@ -1,0 +1,10 @@
+{
+   "label": "02. Welkom",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "RowDefinition:nth-child(4)", "caption": "XAML", "description": "Grid met vier rijen" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "ColumnDefinition:nth-child(2)", "caption": "XAML", "description": "Grid met twee kolommen" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock[Foreground*=\"900\"][FontStyle=\"Italic\"]", "caption": "XAML", "description": "foutmelding rood en schuin" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock[FontSize*=\"16\"][FontWeight=\"SemiBold\"]", "caption": "XAML", "description": "bericht 16px semibold" }
+   ]
+}

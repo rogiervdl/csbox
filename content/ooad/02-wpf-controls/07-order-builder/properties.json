@@ -1,0 +1,13 @@
+{
+   "label": "07. Order Builder",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "ColumnDefinition:nth-child(3)", "caption": "XAML", "description": "Grid met drie kolommen" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "ColumnDefinition:not([Width]) + ColumnDefinition:not([Width]) + ColumnDefinition:not([Width]), ColumnDefinition[Width=\"*\"] + ColumnDefinition[Width=\"*\"] + ColumnDefinition[Width=\"*\"]", "caption": "XAML", "description": "drie gelijke kolommen" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Grid > StackPanel[GridColumn]", "caption": "XAML", "description": "StackPanel in de kolommen" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Grid > StackPanel[GridColumn]", "caption": "XAML", "description": "StackPanel in de kolommen" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "CheckBox:nth-of-type(1)[IsChecked=\"True\"]", "caption": "XAML", "description": "eerste checkbox aangevinkt" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "CheckBox:nth-of-type(3)[IsChecked=\"True\"]", "caption": "XAML", "description": "derde checkbox aangevinkt" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "RadioButton + RadioButton + RadioButton[GroupName]", "caption": "XAML", "description": "GroupName gebruikt bij radiobuttons" }
+   ]
+}

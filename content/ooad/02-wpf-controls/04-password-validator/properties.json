@@ -1,0 +1,16 @@
+{
+   "label": "04. Password Validator",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBox[x\\:Name^=\"txt\"]", "caption": "XAML", "description": "TextBox heeft een naam in Hongaarse notatie (txt...)" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock[x\\:Name]", "caption": "XAML", "description": "TextBlock voor de fouten heeft een naam" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBox[TextChanged]", "caption": "XAML", "description": "TextBox met TextChanged-event" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "IsNullOrWhiteSpace(", "caption": "Code", "description": "leeg wachtwoord herkennen met `string.IsNullOrWhiteSpace()`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": ".Length", "caption": "Code", "description": "lengte van het wachtwoord controleren" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "IsUpper", "caption": "Code", "description": "hoofdletter controleren met `char.IsUpper()`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "IsDigit", "caption": "Code", "description": "cijfer controleren met `char.IsDigit()`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "IsLetter", "caption": "Code", "description": "speciaal teken controleren met `char.IsLetter()` en `char.IsDigit()`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "LightGreen", "caption": "Code", "description": "geldig wachtwoord: achtergrond `LightGreen`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "Coral", "caption": "Code", "description": "ongeldig wachtwoord: achtergrond `Coral`" }
+   ]
+}

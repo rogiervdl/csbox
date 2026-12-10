@@ -1,0 +1,7 @@
+{
+   "label": "05. Live Form Validation",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBox[TextChanged]", "caption": "XAML", "description": "TextBox bevat TextChanged event" }
+   ]
+}

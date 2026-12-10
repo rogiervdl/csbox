@@ -21,9 +21,27 @@ import { Bestanden } from './modules/bestanden.js';
 import { Aanvulling } from './modules/aanvulling.js';
 import { Feedback } from './modules/feedback.js';
 import { PrismKleuren } from './modules/prism-kleuren.js';
+import { Upload } from './modules/upload.js';
 
 // FUNCTIES
 // ========
+
+/**
+ * Laat de modules weten welke oefening gekozen is: de feedback, Run (uit bij
+ * WPF), de upload (een WPF-project bij WPF) en de terminal (een uitleg bij WPF).
+ *
+ * @param {{vak: string, module: string, oefening: string, feedback: boolean, type: string}|null} oefening - de oefening, of null
+ */
+function kiesOefening(oefening) {
+   // de feedback, Run en de upload
+   const isWpf = oefening?.type === 'wpf';
+   Feedback.kiesOefening(oefening);
+   Toolbar.zetUitvoerbaar(!isWpf);
+   Upload.kiesOefening(isWpf);
+
+   // een WPF-project draait niet in de terminal
+   Terminal.zetVasteTekst(isWpf ? 'Een WPF project kan niet weergegeven worden. Je kan wel feedback vragen met de knop rechtsonder.' : '');
+}
 
 /**
  * Zet de sneltoetsen op een editor: Ctrl+Enter voert uit, Ctrl+S slaat op
@@ -92,10 +110,11 @@ function initApp() {
    Bestandsbrowser.init();
    Bestandsbeheer.init();
 
-   // de feedback, en de oefeningen die haar laten weten welke oefening gekozen is;
+   // de feedback, de upload, en de oefeningen die laten weten welke oefening gekozen is;
    // laadt de standaardbestanden of de laatste oefening
    Feedback.init(Errors);
-   Exercises.init(Feedback.kiesOefening);
+   Upload.init(Exercises.laadProject);
+   Exercises.init(kiesOefening);
    document.addEventListener('keydown', handleDocumentKeydown);
 }
 

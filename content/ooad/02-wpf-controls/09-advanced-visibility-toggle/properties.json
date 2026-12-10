@@ -1,0 +1,16 @@
+{
+   "label": "09. Advanced Visibility Toggle",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Border[x\\:Name=\"brdDetails\"] TextBlock", "caption": "XAML", "description": "Border `brdDetails` met tekst erin" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "CheckBox[x\\:Name=\"chkUseHidden\"][Content*=\"Hidden\"]", "caption": "XAML", "description": "CheckBox `chkUseHidden` met tekst over Hidden" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Button[x\\:Name=\"btnCycle\"][Click]", "caption": "XAML", "description": "Button `btnCycle` met Click-event" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Button[x\\:Name=\"btnReset\"][Click]", "caption": "XAML", "description": "Button `btnReset` met Click-event" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock[x\\:Name=\"txtStatus\"]", "caption": "XAML", "description": "TextBlock `txtStatus` voor de toestand" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "Visibility.Hidden", "caption": "Code", "description": "verbergen met `Visibility.Hidden`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "Visibility.Collapsed", "caption": "Code", "description": "verbergen met `Visibility.Collapsed`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "Visibility.Visible", "caption": "Code", "description": "terug tonen met `Visibility.Visible`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "chkUseHidden.IsChecked", "caption": "Code", "description": "keuze Hidden of Collapsed met `chkUseHidden.IsChecked`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "txtStatus.Text", "caption": "Code", "description": "toestand tonen in `txtStatus`" }
+   ]
+}

@@ -25,8 +25,12 @@ const ASSERTS = {
    csMethodExists: { velden: ['class', 'name', 'modifiers', 'paramTypes', 'returnType'], verplicht: ['class', 'name'] },
    csConstructorExists: { velden: ['class', 'paramTypes', 'numParameters'], verplicht: ['class'] },
    csVariableExists: { velden: ['class', 'name', 'types', 'modifiers', 'value'], verplicht: ['class', 'name'] },
-   csContainsText: { velden: ['class', 'contains', 'min', 'count'], verplicht: ['contains'] },
-   csNotContainsText: { velden: ['class', 'contains'], verplicht: ['contains'] },
+   csContainsText: { velden: ['class', 'file', 'contains', 'min', 'count'], verplicht: ['contains'] },
+   csNotContainsText: { velden: ['class', 'file', 'contains'], verplicht: ['contains'] },
+   csResourceIsContent: { velden: ['include'], verplicht: ['include'] },
+   xamlExists: { velden: ['file', 'selector', 'contains', 'count', 'min', 'max', 'condition'], verplicht: ['file'] },
+   xamlNotExists: { velden: ['file', 'selector', 'contains', 'condition'], verplicht: ['file'] },
+   xamlChildren: { velden: ['file', 'selector', 'contains', 'allowed'], verplicht: ['file', 'allowed'] },
 };
 
 // een tekst in de vorm /patroon/vlaggen
@@ -53,6 +57,7 @@ function alsRegex(tekst) {
 function controleerTest(test) {
    // een object met een gekende assert
    if (!test || typeof test !== 'object' || Array.isArray(test)) return ['een test is geen object'];
+   if (typeof test.assert !== 'string') return ['een test zonder assert'];
    const schema = ASSERTS[test.assert];
    if (!schema) return [`onbekende assert "${test.assert}"`];
 
@@ -65,11 +70,13 @@ function controleerTest(test) {
    // points is een getal ≥ 0
    if (test.points !== undefined && (typeof test.points !== 'number' || !Number.isFinite(test.points) || test.points < 0)) meldingen.push(`${test.assert}: points moet een getal ≥ 0 zijn`);
 
-   // input is een lijst van regels
-   if (test.input !== undefined && (!Array.isArray(test.input) || test.input.some(regel => typeof regel !== 'string'))) meldingen.push(`${test.assert}: input moet een lijst van teksten zijn`);
+   // input en allowed zijn lijsten van teksten
+   for (const veld of ['input', 'allowed']) {
+      if (test[veld] !== undefined && (!Array.isArray(test[veld]) || test[veld].some(regel => typeof regel !== 'string'))) meldingen.push(`${test.assert}: ${veld} moet een lijst van teksten zijn`);
+   }
 
-   // een regex moet geldig zijn en heeft een eigen description
-   for (const veld of ['name', 'class', 'contains']) {
+   // een regex moet geldig zijn en heeft een eigen description; contains van een XAML-test is altijd gewone tekst
+   for (const veld of ['name', 'class', 'contains'].filter(v => !(v === 'contains' && test.assert.startsWith('xaml')))) {
       if (typeof test[veld] !== 'string') continue;
       try {
          if (alsRegex(test[veld]) && !test.description) meldingen.push(`${test.assert}: een regex in "${veld}" vraagt een description`);

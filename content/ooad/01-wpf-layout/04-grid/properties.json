@@ -1,0 +1,13 @@
+{
+   "label": "04. Grid",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Grid GridRowDefinitions RowDefinition, Grid GridColumnDefinitions ColumnDefinition", "caption": "XAML", "description": "Grid met rijen en kolommen gedefinieerd" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Grid RowDefinition[Height=\"40\"]", "caption": "XAML", "description": "rij met vaste hoogte 40px" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Grid RowDefinition[Height*=\"*\"], Grid RowDefinition[Height*=\"1*\"], Grid RowDefinition[Height*=\"2*\"]", "caption": "XAML", "description": "rij met resterende hoogte" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Grid ColumnDefinition[Width*=\"1*\"], Grid ColumnDefinition[Width*=\"3*\"]", "caption": "XAML", "description": "twee kolommen: één kwart en drie kwart" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock[GridColumnSpan=\"2\"], TextBlock[GridColumnSpan=\"2\"]", "contains": "HEADER", "caption": "XAML", "description": "header over twee kolommen (Grid.ColumnSpan)" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "[GridRow=\"0\"], [GridRow=\"1\"], [GridRow=\"2\"]", "caption": "XAML", "description": "controls met Grid.Row geplaatst" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock[GridColumnSpan=\"2\"]", "contains": "footer", "caption": "XAML", "description": "footer over twee kolommen" }
+   ]
+}

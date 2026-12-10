@@ -1,0 +1,13 @@
+{
+   "label": "02. Alignment",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Grid Button[Content*=\"Button 2\"][HorizontalAlignment=\"Center\"]", "caption": "XAML", "description": "Button 2 gecentreerd, verticaal uitgerokken, Margin 10" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock", "contains": "Voetnoot", "caption": "XAML", "description": "voetnoot aanwezig" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock[Width=\"200\"]", "contains": "Voetnoot", "caption": "XAML", "description": "voetnoot breedte 200px" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock[VerticalAlignment=\"Bottom\"]", "contains": "Voetnoot", "caption": "XAML", "description": "voetnoot linksonder" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "StackPanel Button[HorizontalAlignment=\"Left\"]", "caption": "XAML", "description": "tweede panel: items links" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "StackPanel Button[HorizontalAlignment=\"Center\"]", "caption": "XAML", "description": "derde panel: items gecentreerd" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "StackPanel Button[HorizontalAlignment=\"Right\"][Width=\"80\"]", "caption": "XAML", "description": "vierde panel: items 80px breed, rechts" }
+   ]
+}

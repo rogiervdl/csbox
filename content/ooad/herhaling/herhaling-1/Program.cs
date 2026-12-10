@@ -4,14 +4,14 @@ using System.Collections.Generic;
 // Herhalingsoefening 1: muziekalbum
 // =================================
 
-// Stap 1: schrijf in de map classes een klasse Nummer:
+// Stap 1: schrijf in de map Classes een klasse Nummer:
 // - Properties: Titel, DuurInSeconden
 // - Berekende property: DuurAlsTekst
 // - Constructor met 1 parameter: duurInSeconden
 // - Constructor met 3 parameters: titel, minuten, seconden
 // - ToString()
 
-// Stap 2: schrijf in de map classes een klasse Album:
+// Stap 2: schrijf in de map Classes een klasse Album:
 // - Properties: Titel, Jaar, Nummers
 // - Constructor met 2 parameters: titel, jaar
 // - Berekende property IsEp

@@ -54,6 +54,7 @@
    }
 
    & .bestandsboom,
+   & .bestandsbrowser__upload,
    & #btn-bestand-nieuw {
       display: none;
    }
@@ -63,10 +64,24 @@
    }
 }
 
-/* de boom */
+/* de discrete uploadknop onder de boom */
+
+.bestandsbrowser__upload {
+   align-self: center;
+   color: var(--text-muted);
+   flex-shrink: 0;
+   margin: 40px 10px 12px;
+   width: fit-content;
+
+   &:hover {
+      color: var(--text-primary);
+   }
+}
+
+/* de boom, die scrolt als hij hoger is dan de browser */
 
 .bestandsboom {
-   flex: 1;
+   flex: 0 1 auto;
    font-size: 13px;
    list-style: none;
    overflow: auto;
@@ -220,7 +235,8 @@ html[data-theme="light"] {
    /* de gele mapiconen blijven geel */
    & .bestandsboom__icoon:not(.bestandsboom__icoon--map),
    & .bestandsboom__actie img,
-   & .bestandsbrowser .btn-minimize img {
+   & .bestandsbrowser .btn-minimize img,
+   & .bestandsbrowser__upload img {
       filter: brightness(0.5);
    }
 }

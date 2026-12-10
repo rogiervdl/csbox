@@ -32,6 +32,9 @@ const LS_MODULE = 'csbox-module';
 const LS_EXERCISE = 'csbox-exercise';
 const LS_CODE_PREFIX = 'csbox-code';
 
+// achter de sleutel van de bestanden: de media van een upload; zonder die sleutel is de bewaarde versie geen upload
+const UPLOAD_SUFFIX = '/upload';
+
 // het bestand dat zonder geopend in de catalogus een paneel krijgt
 const HOOFDBESTAND = 'Program.cs';
 
@@ -114,7 +117,7 @@ function toSubjects(catalog) {
       modules: vak.modules.map(mod => ({
          id: mod.mapnaam,
          label: mod.label,
-         exercises: mod.oefeningen.map(oef => ({ id: oef.mapnaam, label: oef.label, geopend: oef.geopend ?? [HOOFDBESTAND], feedback: oef.feedback === true })),
+         exercises: mod.oefeningen.map(oef => ({ id: oef.mapnaam, label: oef.label, geopend: oef.geopend ?? [HOOFDBESTAND], feedback: oef.feedback === true, type: oef.type ?? 'console' })),
       })),
    }));
 }
@@ -122,7 +125,7 @@ function toSubjects(catalog) {
 /**
  * Meldt de gekozen oefening aan de luisteraar, of null zonder oefening.
  *
- * @param {{vak: string, module: string, oefening: string, feedback: boolean}|null} oefening
+ * @param {{vak: string, module: string, oefening: string, feedback: boolean, type: string}|null} oefening
  */
 function meldOefening(oefening) {
    if (oefeningLuisteraar) oefeningLuisteraar(oefening);
@@ -238,10 +241,25 @@ async function loadExercise(subjectId, moduleId, exerciseId, confirmIfSaved = fa
    // guard tegen race condition: selectie kan veranderd zijn tijdens fetch
    if (selSubject.value !== subjectId || selModule.value !== moduleId || selExercise.value !== exerciseId) return;
 
-   // de startcode, of de bewaarde versie daarover, met de panelen die de oefening aanwijst
-   const bestanden = voegBewaardSamen(exerciseData.bestanden, useSaved ? saved : null);
-   toonBestanden(bestanden, exerciseData.alleenLezen ?? [], currentExerciseBaseUrl, exercise?.geopend ?? [HOOFDBESTAND], codeKey(subjectId, moduleId, exerciseId));
-   meldOefening({ vak: subjectId, module: moduleId, oefening: exerciseId, feedback: exercise?.feedback === true });
+   // wie de startcode kiest, laat ook een vorige upload los
+   const key = codeKey(subjectId, moduleId, exerciseId);
+   if (!useSaved) Store.remove(`${key}${UPLOAD_SUFFIX}`);
+   const upload = useSaved ? leesUpload(key) : null;
+
+   // een geüploade map is een project met de bewaarde bestanden en de geüploade media
+   const isWpf = exercise?.type === 'wpf';
+   if (upload) {
+      toonBestanden(saved, [], '', geopendVanProject(saved), key, { isProject: true, media: upload });
+   } else if (isWpf) {
+      // een WPF-oefening is een project: de bewaarde of de startbestanden, met de startafbeeldingen
+      const bestanden = useSaved ? saved : exerciseData.bestanden;
+      const geopend = useSaved ? geopendVanProject(bestanden) : exercise?.geopend ?? [];
+      toonBestanden(bestanden, exerciseData.alleenLezen ?? [], currentExerciseBaseUrl, geopend, key, { isProject: true, media: [] });
+   } else {
+      const bestanden = voegBewaardSamen(exerciseData.bestanden, useSaved ? saved : null);
+      toonBestanden(bestanden, exerciseData.alleenLezen ?? [], currentExerciseBaseUrl, exercise?.geopend ?? [HOOFDBESTAND], key);
+   }
+   meldOefening({ vak: subjectId, module: moduleId, oefening: exerciseId, feedback: exercise?.feedback === true, type: exercise?.type ?? 'console' });
    const readme = exerciseData.readme ?? null;
 
    // toon de opgave meteen
@@ -285,24 +303,76 @@ function voegBewaardSamen(start, bewaard) {
 }
 
 /**
- * Vervangt de bestanden in de editors en de boom, en opent de panelen.
+ * Kiest de bestanden van een project die bij het laden een paneel krijgen:
+ * Program.cs, of anders MainWindow.xaml.
  *
  * @param {object} bestanden - pad → inhoud
- * @param {Array<string>} alleenLezen - de paden van de afbeeldingen
+ * @returns {Array<string>}
+ */
+function geopendVanProject(bestanden) {
+   return [HOOFDBESTAND, 'MainWindow.xaml'].filter(pad => bestanden[pad] !== undefined).slice(0, 1);
+}
+
+/**
+ * Vervangt de bestanden in de editors en de boom, en opent de panelen. Een
+ * project zonder bestanden vraagt om een upload.
+ *
+ * @param {object} bestanden - pad → inhoud
+ * @param {Array<string>} alleenLezen - de paden van de afbeeldingen op de server
  * @param {string} url - de map van de oefening op de server; leeg zonder oefening
  * @param {Array<string>} geopend - de bestanden die een paneel krijgen, in die volgorde
  * @param {string|null} [key] - de bewaarsleutel van de oefening; null zonder oefening
+ * @param {{isProject: boolean, media: Array<object>}} [opties] - een project, met de geüploade afbeeldingen en geluiden (zie Bestanden.laad)
  */
-function toonBestanden(bestanden, alleenLezen, url, geopend, key = null) {
+function toonBestanden(bestanden, alleenLezen, url, geopend, key = null, opties = {}) {
    // bewaar eerst wat nog gepland stond voor de vorige oefening
    saveCode();
    loadedKey = key;
 
    // dan de panelen dicht: hun editors gebruiken de modellen die nu vervallen
    Panelen.sluitAlle();
-   Bestanden.laad(bestanden, alleenLezen, url);
+   Bestanden.laad(bestanden, alleenLezen, url, opties);
    Bestandsbrowser.herbouw(true);
+
+   // de uitleg zonder panelen, en de panelen
+   const isLeeg = Object.keys(bestanden).length === 0;
+   Panelen.zetLeegTekst(isLeeg ? 'Upload de map van je project met de knop "Upload..." links.' : 'Kies een bestand in de boom links om het te openen.');
    geopend.forEach(Panelen.open);
+}
+
+/**
+ * Laadt een geüploade projectmap in de plaats van de huidige bestanden, en
+ * bewaart ze meteen bij de oefening, met de lijst van afbeeldingen en
+ * geluiden (zonder inhoud).
+ *
+ * @param {{bestanden: object, media: Array<object>}} project - de bevestigde map (zie Projectmap.leesMap)
+ */
+function laadProject(project) {
+   // de bestanden als project, onder de sleutel van de geladen oefening
+   toonBestanden(project.bestanden, [], '', geopendVanProject(project.bestanden), loadedKey, { isProject: true, media: project.media });
+
+   // meteen bewaren, met de lijst van media
+   if (!loadedKey) return;
+   bewaar();
+   Store.set(`${loadedKey}${UPLOAD_SUFFIX}`, JSON.stringify(Bestanden.media()));
+}
+
+/**
+ * Leest de afbeeldingen en geluiden van een bewaarde upload.
+ *
+ * @param {string} key - de bewaarsleutel van de oefening
+ * @returns {Array<{pad: string, grootte: number}>|null} de media, of null als de bewaarde versie geen upload is
+ */
+function leesUpload(key) {
+   // de lijst als JSON; onleesbaar telt als geen upload
+   const json = Store.get(`${key}${UPLOAD_SUFFIX}`);
+   if (json === null) return null;
+   try {
+      const lijst = JSON.parse(json);
+      return Array.isArray(lijst) ? lijst.filter(item => typeof item?.pad === 'string' && Number.isInteger(item.grootte)) : null;
+   } catch (e) {
+      return null;
+   }
 }
 
 /**
@@ -774,4 +844,4 @@ function init(bijOefening = null) {
    loadIndex();
 }
 
-export const Exercises = { init, bewaar };
+export const Exercises = { init, bewaar, laadProject };

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-// Stap 1: schrijf in de map classes een klasse Nummer (details zie opgave):
+// Stap 1: schrijf in de map Classes een klasse Nummer (details zie opgave):
 // - Properties: Titel, DuurInSeconden
 // - Berekende property: DuurAlsTekst
 // - Constructor met 1 parameter: duurInSeconden

@@ -2,7 +2,7 @@
  * Foutenpaneel
  *
  * Toont de compileerfouten en -waarschuwingen met hun bestand en regel, bv.
- * classes/Persoon.cs:12. Een klik op een fout met een bestand opent dat
+ * Classes/Persoon.cs:12. Een klik op een fout met een bestand opent dat
  * bestand op die positie.
  *
  * @author Rogier van der Linde <rogier@bitmatters.be>
@@ -31,7 +31,7 @@ const btnErrorsClear = document.querySelector('#errors-clear');
  * Geeft de plaats van een fout als tekst.
  *
  * @param {object} err - { file, line, col }
- * @returns {string} bv. classes/Persoon.cs:12:5; leeg zonder plaats
+ * @returns {string} bv. Classes/Persoon.cs:12:5; leeg zonder plaats
  */
 function plaatsVan(err) {
    if (!err.file) return '';

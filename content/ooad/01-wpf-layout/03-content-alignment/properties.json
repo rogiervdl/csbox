@@ -1,0 +1,11 @@
+{
+   "label": "03. Content Alignment",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock[TextAlignment=\"Center\"]", "contains": "reservatie", "caption": "XAML", "description": "titel gecentreerd" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBox[HorizontalContentAlignment=\"Right\"]", "caption": "XAML", "description": "Personen-veld rechts gealigneerd" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Label[VerticalContentAlignment=\"Center\"]", "contains": "Commentaar", "caption": "XAML", "description": "Commentaar-label verticaal gecentreerd" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock[TextAlignment=\"Justify\"]", "contains": "af streng", "caption": "XAML", "description": "tekst uitgelijnd (Justify)" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Button[HorizontalAlignment=\"Right\"]", "contains": "Verzenden", "caption": "XAML", "description": "Verzenden-knop rechts" }
+   ]
+}

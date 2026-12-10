@@ -1,0 +1,27 @@
+﻿<Window x:Class="Wpf04Grid.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+        xmlns:local="clr-namespace:Wpf04Grid"
+        mc:Ignorable="d" 
+        Height="450" Width="800"
+        Title="Grid">
+
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="1" Background="#F3F3F3" Width="500" Margin="10">
+            <!-- TODO: PAS HIERONDER DE XAML AAN -->
+            <TextBlock Background="#CDEFFD" Padding="5" FontWeight="SemiBold">HEADER - vaste hoogte van 40px, over 2 kolommen</TextBlock>
+            <TextBlock Background="#EFCDFD" Padding="10" TextWrapping="Wrap" FontSize="10">
+                ZIJBALK — neemt een kwart van de breedte in
+            </TextBlock>
+            <TextBlock Background="#FEEDFD" Padding="10" TextWrapping="Wrap" FontSize="10">
+                CONTENT — neemt driekwart van de breedte in
+            </TextBlock>
+            <TextBlock Background="#CDFDEF" Padding="5" FontSize="8" FontStyle="Italic" TextAlignment="Center">footer - passend, over 2 kolommen, gecentreerd</TextBlock>
+        </Grid>
+    </Grid>
+</Window>

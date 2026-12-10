@@ -1,0 +1,13 @@
+{
+   "label": "09. TabControl",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TabControl TabItem", "count": 3, "caption": "XAML", "description": "TabControl met drie tabbladen" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TabItem[Header*=\"Account\"] Grid", "caption": "XAML", "description": "eerste tabblad: Grid met twee kolommen" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "PasswordBox", "caption": "XAML", "description": "PasswordBox voor wachtwoord" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TabItem[Header*=\"Voorkeuren\"] StackPanel CheckBox", "caption": "XAML", "description": "tweede tabblad: StackPanel met CheckBoxes" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "CheckBox[Margin*=\"10\"]", "caption": "XAML", "description": "marge 10px tussen checkboxes" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock Run[FontWeight=\"Bold\"]", "caption": "XAML", "description": "derde tabblad: Run voor vet deel" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "LineBreak", "count": 2, "caption": "XAML", "description": "twee LineBreak voor open regels" }
+   ]
+}

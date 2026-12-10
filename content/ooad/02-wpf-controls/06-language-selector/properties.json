@@ -1,0 +1,10 @@
+{
+   "label": "06. Language Selector",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "ComboBoxItem[Content*=\"taal\"]", "caption": "XAML", "description": "ComboBoxItem met \"Kies je taal...\"" },
+      { "assert": "xamlNotExists", "file": "MainWindow.xaml", "selector": "ComboBoxItem + ComboBoxItem", "caption": "XAML", "description": "maar één ComboBoxItem mag in XAML, de rest via code-behind" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "ComboBoxItem:first-child[IsSelected=\"True\"]", "caption": "XAML", "description": "eerste ComboBoxItem moet IsSelected zijn" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "ComboBox[SelectionChanged]", "caption": "XAML", "description": "ComboBox bevat SelectionChanged event" }
+   ]
+}

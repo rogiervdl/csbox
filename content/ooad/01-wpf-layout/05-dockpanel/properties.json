@@ -1,0 +1,11 @@
+{
+   "label": "05. DockPanel",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "DockPanel[LastChildFill=\"True\"]", "caption": "XAML", "description": "DockPanel met LastChildFill" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Border[DockPanelDock=\"Top\"]", "contains": "HEADER", "caption": "XAML", "description": "header bovenaan gedocked" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Border[DockPanelDock=\"Left\"]", "contains": "MENU", "caption": "XAML", "description": "menu links gedocked" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Border[DockPanelDock=\"Bottom\"]", "contains": "FOOTER", "caption": "XAML", "description": "footer onderaan gedocked" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "DockPanel > Border", "contains": "CONTENT", "caption": "XAML", "description": "content vult resterende ruimte (laatste child zonder Dock)" }
+   ]
+}

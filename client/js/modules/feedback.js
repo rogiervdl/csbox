@@ -3,9 +3,11 @@
  *
  * Vraagt de server de tests van de oefening uit te voeren op de huidige
  * bestanden, en toont het resultaat: de compileerfouten, de stijlfouten, of per test ✓/✗
- * met de score als sterren. De knop verschijnt enkel bij een oefening met
- * tests. Bij ongewijzigde code toont de knop de vorige feedback opnieuw; de
- * verversknop vraagt altijd een nieuwe berekening, met een cooldown.
+ * met de score als sterren. Bij een WPF-oefening gaan ook de paden en de
+ * grootte van de geüploade afbeeldingen en geluiden mee. De knop verschijnt
+ * enkel bij een oefening met tests. Bij ongewijzigde code toont de knop de
+ * vorige feedback opnieuw; de verversknop vraagt altijd een nieuwe
+ * berekening, met een cooldown.
  *
  * @author Rogier van der Linde <rogier@bitmatters.be>
  */
@@ -16,8 +18,9 @@ import { Feedbacktekst } from './feedbacktekst.js';
 // DECLARATIES
 // ===========
 
-// de API en de cooldown tussen twee berekeningen
+// de API voor console- en WPF-oefeningen, en de cooldown tussen twee berekeningen
 const API = '/api/feedback';
+const API_WPF = '/api/feedback/wpf';
 const COOLDOWN_MS = 5000;
 const SECONDE_MS = 1000;
 
@@ -58,12 +61,13 @@ const VERVERS_TITEL = btnVervers.title;
 /**
  * Stuurt de bestanden naar de server en geeft het antwoord.
  *
- * @param {object} gegevens - vak, module, oefening en bestanden
+ * @param {string} url - API of API_WPF
+ * @param {object} gegevens - vak, module, oefening en bestanden (en bij WPF media)
  * @returns {Promise<{ok: boolean, data: object|null}>} of het lukte, met de JSON
  */
-async function vraagServer(gegevens) {
+async function vraagServer(url, gegevens) {
    try {
-      const antwoord = await fetch(API, {
+      const antwoord = await fetch(url, {
          method: 'POST',
          headers: { 'Content-Type': 'application/json' },
          body: JSON.stringify(gegevens),
@@ -139,16 +143,27 @@ function toonFouten(fouten) {
 }
 
 /**
- * Toont de stijlfouten: één regel per fout, met bestand en regel, zoals de
- * linting in WebBox.
+ * Geeft stijlmeldingen als markdown: één regel per melding, met een teken,
+ * bestand en regel.
+ *
+ * @param {Array<object>} meldingen - file, line en message per melding
+ * @param {string} teken - ✗ voor een fout, ⚠ voor een waarschuwing
+ * @returns {string} de regels als markdown
+ */
+function alsStijlRegels(meldingen, teken) {
+   return meldingen.map(melding => `${teken} ${melding.file}:${melding.line} — ${melding.message}`).join('\n');
+}
+
+/**
+ * Toont de stijlfouten die de feedback tegenhouden, zoals de linting in WebBox.
  *
  * @param {Array<object>} fouten - file, line en message per fout
  */
 function toonStijl(fouten) {
    // de uitleg en de fouten
-   toonMelding('Je code volgt de stijlregels nog niet; los eerst deze punten op:', 'bericht--controle');
-   const regels = fouten.map(fout => `⚠ ${fout.file}:${fout.line} — ${fout.message}`);
-   voegBerichtToe('melding', regels.join('\n')).classList.add('bericht--controle', 'bericht--controle-fouten');
+   toonMelding('Je code volgt de stijlregels nog niet; los eerst deze fouten op:', 'bericht--controle');
+   const bericht = voegBerichtToe('resultaat', alsStijlRegels(fouten, '✗'));
+   Feedbacktekst.kleurTekens(bericht);
 
    // ook in het foutenpaneel, waar een klik het bestand opent
    errors.clear();
@@ -168,16 +183,23 @@ function alsSterren(score) {
 }
 
 /**
- * Toont de resultaten van de tests, met de score als sterren eronder.
+ * Toont de resultaten van de tests, met de stijlwaarschuwingen eronder en de
+ * score als sterren onderaan.
  *
  * @param {Array<object>} resultaten - caption, description, tips, punten en geslaagd per test
  * @param {number} score - 0 tot 100
+ * @param {Array<object>} waarschuwingen - file, line en message per stijlwaarschuwing
  */
-function toonResultaten(resultaten, score) {
-   // de tests, met gekleurde tekens
+function toonResultaten(resultaten, score, waarschuwingen) {
+   // de tests, en de stijlwaarschuwingen in een eigen blok met de uitleg over de score
+   const stijl = waarschuwingen.length > 0 ? `\n\n**Stijl**\n${alsStijlRegels(waarschuwingen, '⚠')}\n_los de stijlpunten op voor vijf sterren_` : '';
    lstFeedback.replaceChildren();
-   const bericht = voegBerichtToe('resultaat', Feedbacktekst.bouwToetsTekst(resultaten));
+   const bericht = voegBerichtToe('resultaat', `${Feedbacktekst.bouwToetsTekst(resultaten)}${stijl}`);
    Feedbacktekst.kleurTekens(bericht);
+
+   // de waarschuwingen ook in het foutenpaneel
+   errors.clear();
+   errors.show(waarschuwingen);
 
    // de sterren, met het percentage als tooltip
    const lblSterren = document.createElement('div');
@@ -191,12 +213,12 @@ function toonResultaten(resultaten, score) {
  * Toont een resultaat van de server: de compileerfouten, de stijlfouten, of
  * de tests.
  *
- * @param {object} resultaat - { errors }, { stijl } of { resultaten, score }
+ * @param {object} resultaat - { errors }, { stijl } of { resultaten, score, waarschuwingen }
  */
 function toonResultaat(resultaat) {
    if (resultaat.errors) toonFouten(resultaat.errors);
    else if (resultaat.stijl) toonStijl(resultaat.stijl);
-   else toonResultaten(resultaat.resultaten, resultaat.score);
+   else toonResultaten(resultaat.resultaten, resultaat.score, resultaat.waarschuwingen ?? []);
 }
 
 /**
@@ -243,16 +265,25 @@ async function vraagFeedback() {
    // niet zonder oefening, niet tijdens een aanvraag of de cooldown
    if (!oefening || bezig || Date.now() < cooldownTot) return;
 
+   // een WPF-oefening zonder bestanden: eerst uploaden
+   const bestanden = Bestanden.alle();
+   const isWpf = oefening.type === 'wpf';
+   if (isWpf && Object.keys(bestanden).length === 0) {
+      pnlFeedback.classList.remove('is-hidden');
+      toonMelding('Upload eerst de map van je project met de knop "Upload..." bij Bestanden.');
+      return;
+   }
+
    // toon het venster met het animatietje
    const dezeKeuze = keuze;
-   const bestanden = Bestanden.alle();
    bezig = true;
    pnlFeedback.classList.remove('is-hidden');
    toonLaden();
    werkBij();
 
-   // de aanvraag; een andere oefening intussen maakt ze overbodig
-   const antwoord = await vraagServer({ vak: oefening.vak, module: oefening.module, oefening: oefening.oefening, bestanden });
+   // de aanvraag, bij WPF met de media; een andere oefening intussen maakt ze overbodig
+   const gegevens = { vak: oefening.vak, module: oefening.module, oefening: oefening.oefening, bestanden };
+   const antwoord = isWpf ? await vraagServer(API_WPF, { ...gegevens, media: Bestanden.media() }) : await vraagServer(API, gegevens);
    bezig = false;
    if (dezeKeuze !== keuze) return;
    startCooldown();
@@ -274,7 +305,7 @@ async function vraagFeedback() {
  * Kiest de oefening waarop de feedback slaat. Zonder tests verdwijnen de
  * knop en het venster.
  *
- * @param {{vak: string, module: string, oefening: string, feedback: boolean}|null} gekozen - de oefening, of null
+ * @param {{vak: string, module: string, oefening: string, feedback: boolean, type: string}|null} gekozen - de oefening, of null
  */
 function kiesOefening(gekozen) {
    // de oefening, als ze tests heeft; de vorige feedback vervalt

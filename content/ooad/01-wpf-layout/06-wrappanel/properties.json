@@ -1,0 +1,10 @@
+{
+   "label": "06. WrapPanel",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "WrapPanel[MaxWidth=\"400\"]", "caption": "XAML", "description": "WrapPanel MaxWidth 400" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Border[BorderBrush=\"White\"][BorderThickness=\"5\"] Image", "caption": "XAML", "description": "afbeeldingen in witte Border 5px" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Border[Margin=\"5\"]", "min": 9, "caption": "XAML", "description": "10px tussenruimte tussen afbeeldingen (Margin 5)" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Image[Source*=\"blazer\"]", "min": 9, "caption": "XAML", "description": "meerdere blazer-afbeeldingen" }
+   ]
+}

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-// Stap 2: schrijf in de map classes een klasse Album (details zie opgave):
+// Stap 2: schrijf in de map Classes een klasse Album (details zie opgave):
 // - Properties: Titel, Jaar, Nummers
 // - Constructor met 2 parameters: titel, jaar
 // - Berekende property IsEp

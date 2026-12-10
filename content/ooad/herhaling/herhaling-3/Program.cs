@@ -3,20 +3,20 @@ using System;
 // Herhalingsoefening 3: voertuigverhuur
 // =====================================
 
-// Stap 1: schrijf in de map classes een abstracte klasse Voertuig:
+// Stap 1: schrijf in de map Classes een abstracte klasse Voertuig:
 // - properties Merk en DagPrijs
 // - abstracte property MaxPassagiers
 // - constructor met merk en dagPrijs
 // - methode BerekenHuurprijs() met aantal dagen als parameter: geeft DagPrijs × dagen terug
 // - ToString(): "Toyota Yaris (max. 5 passagier(s)) — €45,00/dag"
 
-// Stap 2: schrijf in de map classes een klasse Auto (erft over van Voertuig):
+// Stap 2: schrijf in de map Classes een klasse Auto (erft over van Voertuig):
 // - extra property AantalDeuren
 // - MaxPassagiers: altijd 5
 // - constructor met merk, dagPrijs en aantalDeuren — roep base aan
 // - ToString(): roep ToString() van de basisklasse Voertuig op en vul aan: "... — 5 deuren"
 
-// Stap 3: schrijf in de map classes een klasse Bestelwagen (erft over van Voertuig):
+// Stap 3: schrijf in de map Classes een klasse Bestelwagen (erft over van Voertuig):
 // - extra property LaadruimteM3 (double)
 // - MaxPassagiers: altijd 2
 // - constructor met merk, dagPrijs en laadruimteM3 — roep base aan

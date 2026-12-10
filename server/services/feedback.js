@@ -2,20 +2,26 @@
  * CSBox — feedback op een oefening
  *
  * Voert de tests uit properties.json uit op de code van een student, volgens
- * docs/tests-schema.md: eerst compileren, dan de C#-tests in de runner, dan
- * de console-tests door het programma uit te voeren in een afgeschermd proces.
- * De server berekent de score; de client krijgt de resultaten en de score.
+ * docs/tests-schema.md: eerst compileren en de stijl controleren, dan de
+ * C#-tests in de runner, dan de console-tests door het programma uit te voeren
+ * in een afgeschermd proces. De server berekent de score; de client krijgt de
+ * resultaten, de score en de stijlwaarschuwingen.
  */
 
 const fs = require('fs');
+const path = require('path');
 const { spawn } = require('child_process');
 const runner = require('./runner');
 const sandbox = require('./sandbox');
 const testschema = require('./testschema');
+const xamltests = require('./xamltests');
 
 // grenzen voor één uitvoering van een console-test: de duur en de uitvoer
 const MAX_DUUR_MS = 10000;
 const MAX_UITVOER = 64 * 1024;
+
+// de hoogste score zolang er stijlwaarschuwingen zijn: vier sterren, geen beker
+const MAX_SCORE_MET_WAARSCHUWINGEN = 89;
 
 /**
  * Maakt van een tekst een code-span voor markdown, ook als er backticks in staan.
@@ -180,13 +186,14 @@ function berekenScore(resultaten) {
  *
  * @param {object} oefening - De oefening uit de catalogus, met haar tests
  * @param {object} bestanden - Pad → inhoud, van de client
- * @returns {Promise<{errors: Array<object>}|{stijl: Array<object>}|{resultaten: Array<object>, score: number}>} De compileerfouten, de stijlfouten, of de resultaten en de score
+ * @returns {Promise<{errors: Array<object>}|{stijl: Array<object>}|{resultaten: Array<object>, score: number, waarschuwingen: Array<object>}>} De compileerfouten, de stijlfouten, of de resultaten, de score en de stijlwaarschuwingen
  */
 async function geefFeedback(oefening, bestanden) {
-   // compileren, de stijlcontrole en de C#-tests; bij stijlfouten enkel die
+   // compileren, de stijlcontrole en de C#-tests; bij stijlfouten (error) enkel die
    const csTests = oefening.tests.filter(test => test.assert.startsWith('cs'));
-   const gecompileerd = await runner.test(bestanden, csTests);
-   if (gecompileerd.style?.length) return { stijl: gecompileerd.style };
+   const gecompileerd = await runner.test(bestanden, csTests, { checkExceptions: oefening.checkExceptions, pureMethods: oefening.pureMethods });
+   const stijlfouten = (gecompileerd.style ?? []).filter(melding => melding.severity === 'error');
+   if (stijlfouten.length > 0) return { stijl: stijlfouten };
 
    // bij compileerfouten enkel die
    if (!gecompileerd.dll) return { errors: (gecompileerd.errors ?? []).filter(fout => fout.severity === 'error') };
@@ -195,10 +202,25 @@ async function geefFeedback(oefening, bestanden) {
    const consoleTests = oefening.tests.filter(test => test.assert.startsWith('console'));
    const consoleResultaten = await voerConsoleTestsUit(gecompileerd.dll, consoleTests);
 
-   // de resultaten in de volgorde van de lijst, met de omschrijving uit de test als die er is
+   // de resultaten en de score, met de C#-tests uit de runner
    const csResultaten = new Map(csTests.map((test, index) => [test, gecompileerd.tests?.[index] ?? { geslaagd: false, omschrijving: test.assert, reden: 'de test kon niet lopen' }]));
-   const resultaten = oefening.tests.map(function (test) {
-      const resultaat = csResultaten.get(test) ?? consoleResultaten.get(test);
+   return bouwFeedback(oefening.tests, [csResultaten, consoleResultaten], gecompileerd.style ?? []);
+}
+
+/**
+ * Zet de resultaten in de volgorde van de lijst, met de omschrijving uit de
+ * test als die er is, en berekent de score; met stijlwaarschuwingen is die
+ * hoogstens 89 %: geen vijf sterren en geen beker.
+ *
+ * @param {Array<object>} tests - De tests uit properties.json
+ * @param {Array<Map<object, object>>} bronnen - Per soort test de resultaten
+ * @param {Array<object>} waarschuwingen - De stijlwaarschuwingen
+ * @returns {{resultaten: Array<object>, score: number, waarschuwingen: Array<object>}} De feedback
+ */
+function bouwFeedback(tests, bronnen, waarschuwingen) {
+   // per test het resultaat uit de bron waarin het zit
+   const resultaten = tests.map(function (test) {
+      const resultaat = bronnen.map(bron => bron.get(test)).find(r => r) ?? { geslaagd: false, omschrijving: test.assert, reden: 'de test kon niet lopen' };
       const reden = !resultaat.geslaagd && resultaat.reden ? ` — ${resultaat.reden}` : '';
       return {
          caption: test.caption ?? null,
@@ -209,7 +231,63 @@ async function geefFeedback(oefening, bestanden) {
       };
    });
 
-   return { resultaten, score: berekenScore(resultaten) };
+   // de score, begrensd met waarschuwingen
+   const score = berekenScore(resultaten);
+   return { resultaten, score: waarschuwingen.length > 0 ? Math.min(score, MAX_SCORE_MET_WAARSCHUWINGEN) : score, waarschuwingen };
 }
 
-module.exports = { geefFeedback };
+/**
+ * Geeft de .cs-bestanden waarop de stijlcontrole en de C#-tests van een
+ * WPF-oefening lopen. Noemen de tests bestanden (file), dan enkel die en de
+ * code-behind van de XAML-bestanden: een oefenblad bevat ook de andere
+ * deeloefeningen, en die tellen hier niet mee. Anders het hele project.
+ *
+ * @param {object} oefening - De oefening, met haar tests
+ * @param {object} bestanden - Pad → inhoud
+ * @returns {object} Pad → inhoud van de bestanden voor de runner
+ */
+function bestandenVanOefening(oefening, bestanden) {
+   // de bestandsnamen uit de tests, met de code-behind van elk XAML-bestand
+   const namen = new Set(oefening.tests.filter(test => typeof test.file === 'string').flatMap(test => {
+      const naam = test.file.toLowerCase();
+      return naam.endsWith('.xaml') ? [naam, `${naam}.cs`] : [naam];
+   }));
+   if (namen.size === 0) return bestanden;
+
+   // enkel die bestanden
+   return Object.fromEntries(Object.entries(bestanden).filter(([pad]) => namen.has(path.posix.basename(pad).toLowerCase())));
+}
+
+/**
+ * Geeft feedback op een WPF-project: de stijlcontrole en de C#-tests in de
+ * runner, de XAML-tests en de projecttests op de server. Er wordt niet
+ * gecompileerd; de student bouwt het project in Visual Studio.
+ *
+ * @param {object} oefening - De oefening uit de catalogus, met haar tests
+ * @param {object} bestanden - Pad → inhoud: de .cs-, .xaml- en .csproj-bestanden en de tekstbestanden
+ * @returns {Promise<{errors: Array<object>}|{stijl: Array<object>}|{resultaten: Array<object>, score: number, waarschuwingen: Array<object>}>} De parseerfouten, de stijlfouten, of de resultaten, de score en de stijlwaarschuwingen
+ */
+async function geefWpfFeedback(oefening, bestanden) {
+   // de soorten tests: in de runner, of op de server
+   const opServer = test => test.assert.startsWith('xaml') || test.assert === 'csResourceIsContent';
+   const csTests = oefening.tests.filter(test => test.assert.startsWith('cs') && !opServer(test));
+   const serverTests = oefening.tests.filter(opServer);
+
+   // de stijl en de C#-tests; zonder .cs-bestanden van de oefening (bv. een ander project) loopt de runner niet en falen de C#-tests
+   const teTesten = bestandenVanOefening(oefening, bestanden);
+   const heeftCode = Object.keys(teTesten).some(pad => pad.endsWith('.cs'));
+   const getest = heeftCode ? await runner.testWpf(teTesten, csTests, { checkExceptions: oefening.checkExceptions, pureMethods: oefening.pureMethods }) : { errors: [], style: [] };
+
+   // bij parseerfouten of stijlfouten enkel die
+   const fouten = (getest.errors ?? []).filter(fout => fout.severity === 'error');
+   if (fouten.length > 0) return { errors: fouten };
+   const stijlfouten = (getest.style ?? []).filter(melding => melding.severity === 'error');
+   if (stijlfouten.length > 0) return { stijl: stijlfouten };
+
+   // de XAML- en projecttests, en alles samen
+   const reden = heeftCode ? 'de test kon niet lopen' : 'de C#-bestanden van deze oefening ontbreken';
+   const csResultaten = new Map(csTests.map((test, index) => [test, getest.tests?.[index] ?? { geslaagd: false, omschrijving: test.description ?? test.assert, reden }]));
+   return bouwFeedback(oefening.tests, [csResultaten, xamltests.voerUit(serverTests, bestanden)], getest.style ?? []);
+}
+
+module.exports = { geefFeedback, geefWpfFeedback };

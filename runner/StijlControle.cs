@@ -71,11 +71,48 @@ static class StijlControle
         ["SA1121"] = "gebruik `{1}` in plaats van `{0}`",
     };
 
-    // de meldingen van de eigen regels
+    // de meldingen van de eigen regels; {0} is de naam of de code waarover het gaat
     static readonly Dictionary<string, string> EigenMeldingen = new()
     {
         [StijlRegels.GeenVar] = "gebruik het type in plaats van `var`",
         [StijlRegels.GeenUnderscore] = "`{0}`: gebruik geen underscore in een naam",
+        [StijlRegels.InitializeComponent] = "de constructor van `{0}` moet `InitializeComponent()` oproepen",
+        [StijlRegels.AutoProperty] = "property `{0}` doet niets extra met zijn veld: maak er een auto-property van (`{{ get; set; }}`)",
+        [StijlRegels.LegeMethode] = "methode `{0}()` is leeg",
+        [StijlRegels.HandlerNaam] = "geef event handler `{0}` de naam van het element, bv. `BtnOk_Click`",
+        [StijlRegels.Tuple] = "tuples zijn niet toegelaten: `{0}`",
+        [StijlRegels.CaseGuard] = "een case guard (`case … when`) is niet toegelaten",
+        [StijlRegels.OutParameter] = "een `out`-parameter is niet toegelaten: `{0}`",
+        [StijlRegels.Dynamic] = "`{0}` is niet toegelaten",
+        [StijlRegels.WhileTrue] = "gebruik geen `while (true)`: zet de voorwaarde in de lus",
+        [StijlRegels.BreakInLus] = "gebruik geen `break` in een lus: zet de voorwaarde in de lus",
+        [StijlRegels.VergelijkBool] = "vergelijk een bool niet met `true` of `false`: `{0}`",
+        [StijlRegels.NietPuur] = "{0}",
+        [StijlRegels.StringPlus] = "voeg strings samen met interpolatie (`$\"…{{x}}\"`), niet met `+`",
+        [StijlRegels.Ongebruikt] = "`{0}` wordt nergens gebruikt",
+        [StijlRegels.LangeMethode] = "`{0}` is te lang (meer dan 50 regels code): splits op in kleinere methodes",
+        [StijlRegels.DiepeNesting] = "`{0}` is te diep genest (meer dan 4 niveaus): splits op of keer voorwaarden om",
+        [StijlRegels.TryOntbreekt] = "zet `{0}` in een try-catch",
+        [StijlRegels.LegeCatch] = "een catch mag niet leeg zijn",
+        [StijlRegels.GeenIOException] = "vang bij bestandsbewerkingen een `IOException` op",
+        [StijlRegels.AlgemeneCatch] = "vang een specifieke exception op, niet `{0}`",
+        [StijlRegels.OnverwachteTry] = "dit try-blok bevat geen bestandsbewerking of omzetting die kan mislukken",
+        [StijlRegels.LangeTry] = "zet enkel de code die kan mislukken in het try-blok (hoogstens 5 regels)",
+    };
+
+    // de regels die de feedback tegenhouden; alle andere zijn waarschuwingen
+    static readonly HashSet<string> Fouten = [StijlRegels.GeenVar, StijlRegels.InitializeComponent, StijlRegels.TryOntbreekt];
+
+    // de waarschuwingen van de compiler die meetellen, met hun melding
+    static readonly Dictionary<string, string> CompilerMeldingen = new()
+    {
+        ["CS0168"] = "variabele `{0}` wordt nergens gebruikt",
+        ["CS0219"] = "variabele `{0}` krijgt een waarde maar wordt nergens gebruikt",
+        ["CS0169"] = "veld `{0}` wordt nergens gebruikt",
+        ["CS0414"] = "veld `{0}` krijgt een waarde maar wordt nergens gebruikt",
+        ["CS0162"] = "deze code wordt nooit uitgevoerd",
+        ["CS0108"] = "`{0}` verbergt een member van de basisklasse: gebruik `override` of `new`",
+        ["CS0114"] = "`{0}` verbergt een member van de basisklasse: gebruik `override` of `new`",
     };
 
     // de ingebouwde types voor SA1121
@@ -126,9 +163,12 @@ static class StijlControle
 
     /// <summary>
     /// Controleert de stijl van de bestanden van de student en geeft de
-    /// overtredingen, gesorteerd op bestand en regel.
+    /// overtredingen, gesorteerd op bestand en regel; elke overtreding is een
+    /// error (houdt de feedback tegen) of een warning. De regels over exception
+    /// handling lopen enkel met checkExceptions; pureMethods kiest de
+    /// hulpmethodes in Program en de code-behind die puur moeten zijn.
     /// </summary>
-    public static List<RunError> Controleer(List<SyntaxTree> trees, List<MetadataReference> references)
+    public static List<RunError> Controleer(List<SyntaxTree> trees, List<MetadataReference> references, bool checkExceptions, List<string>? pureMethods)
     {
         // enkel de regels uit de lijst; alle andere van StyleCop staan uit
         Dictionary<string, ReportDiagnostic> regels = Analyzers.Value
@@ -158,12 +198,22 @@ static class StijlControle
             fouten.Add(AlsFout(diagnostic.Id, diagnostic.Location, Vul(diagnostic.Id, melding, diagnostic.Location)));
         }
 
-        // de eigen regels
+        // de waarschuwingen van de compiler uit de lijst, met de naam op die plaats
+        foreach (Diagnostic diagnostic in compilation.GetDiagnostics())
+        {
+            if (diagnostic.Severity != DiagnosticSeverity.Warning || !CompilerMeldingen.TryGetValue(diagnostic.Id, out string? melding)) continue;
+            fouten.Add(AlsFout(diagnostic.Id, diagnostic.Location, Vul(diagnostic.Id, melding, diagnostic.Location)));
+        }
+
+        // de eigen regels, met het semantisch model per bestand
         foreach (SyntaxTree tree in trees)
         {
-            foreach ((string code, Location plaats, string naam) in StijlRegels.Controleer(tree))
+            SemanticModel model = compilation.GetSemanticModel(tree);
+            foreach ((string code, Location plaats, string naam) in StijlRegels.Controleer(tree, model, trees, checkExceptions, pureMethods))
             {
-                fouten.Add(AlsFout(code, plaats, string.Format(EigenMeldingen[code], naam)));
+                // een stuk code inkorten; de melding over pure methodes is al volledig
+                string ingevuld = code == StijlRegels.NietPuur ? naam : Inkorten(naam);
+                fouten.Add(AlsFout(code, plaats, string.Format(EigenMeldingen[code], ingevuld)));
             }
         }
 
@@ -205,12 +255,23 @@ static class StijlControle
     }
 
     /// <summary>
-    /// Maakt een waarschuwing met bestand, regel en kolom, en de code achteraan.
+    /// Kort een stuk code in tot één regel van hoogstens 60 tekens.
+    /// </summary>
+    static string Inkorten(string tekst)
+    {
+        string regel = string.Join(" ", tekst.Split((char[])['\r', '\n'], StringSplitOptions.RemoveEmptyEntries).Select(r => r.Trim()));
+        return regel.Length > 60 ? $"{regel[..57]}..." : regel;
+    }
+
+    /// <summary>
+    /// Maakt een melding met bestand, regel en kolom, het niveau (error of
+    /// warning) en de code achteraan.
     /// </summary>
     static RunError AlsFout(string code, Location plaats, string melding)
     {
         LinePosition start = plaats.GetLineSpan().StartLinePosition;
-        return new RunError(plaats.SourceTree?.FilePath, start.Line + 1, start.Character + 1, "warning", $"{melding} ({code})");
+        string niveau = Fouten.Contains(code) ? "error" : "warning";
+        return new RunError(plaats.SourceTree?.FilePath, start.Line + 1, start.Character + 1, niveau, $"{melding} ({code})");
     }
 
     /// <summary>

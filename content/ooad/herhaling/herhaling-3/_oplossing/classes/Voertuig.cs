@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-// Stap 1: schrijf in de map classes een abstracte klasse Voertuig:
+// Stap 1: schrijf in de map Classes een abstracte klasse Voertuig:
 // - properties Merk en DagPrijs
 // - abstracte property MaxPassagiers
 // - constructor met merk en dagPrijs

@@ -1,0 +1,11 @@
+{
+   "label": "03. Kies Afbeelding",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "StackPanel > Button + TextBlock + Image", "caption": "XAML", "description": "`StackPanel` met `Button`, `TextBlock` en `Image`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "OpenFileDialog", "caption": "Code", "description": "`OpenFileDialog` in `MainWindow.xaml.cs`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "Environment.SpecialFolder.MyPictures", "caption": "Code", "description": "startfolder op _MyPictures_" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "InitialDirectory", "caption": "Code", "description": "`InitialDirectory` ingesteld" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "Filter", "caption": "Code", "description": "`Filter` ingesteld" }
+   ]
+}

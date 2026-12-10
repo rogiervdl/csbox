@@ -12,8 +12,8 @@ const path = require('path');
 const catalogus = require('./catalogus');
 
 /**
- * Zet een relatief pad uit de asset-route om in een absoluut pad binnen de
- * oefeningmap, of geeft null als dat niet lukt. Vangt directory traversal op
+ * Zet een relatief pad om in een absoluut pad binnen de oefeningmap, of geeft
+ * null als dat niet lukt. Vangt directory traversal op
  * en weigert elk segment dat met _ begint, zoals _oplossing/.
  *
  * @param {string} map - De absolute map van de oefening
@@ -33,12 +33,34 @@ function veiligAssetPad(map, relatief) {
    return doel;
 }
 
+// de mappen die de asset-route serveert: de afbeeldingen van de opgave en de media van het project
+const ASSET_MAPPEN = ['readme-img', 'Media'];
+
 /**
- * Leest één bestand uit een oefeningmap, langs dezelfde controle als de
- * asset-route.
+ * Zet een pad uit de asset-route om zoals veiligAssetPad, maar enkel binnen
+ * readme-img/ en Media/. Zo gaan properties.json (met de tests) en andere
+ * bestanden van de oefening niet langs deze route naar de client.
  *
  * @param {string} map - De absolute map van de oefening
- * @param {string} pad - Het pad binnen de oefening, bv. classes/Persoon.cs
+ * @param {string} relatief - Het pad uit de URL, na /asset/
+ * @returns {string|null} Het absolute pad, of null als het geweigerd wordt
+ */
+function publiekAssetPad(map, relatief) {
+   // eerst de algemene controle: binnen de oefeningmap en geen _-segment
+   const doel = veiligAssetPad(map, relatief);
+   if (!doel) return null;
+
+   // het genormaliseerde pad moet in een van de toegelaten mappen liggen
+   const eersteDeel = path.relative(map, doel).split(path.sep)[0];
+   return ASSET_MAPPEN.includes(eersteDeel) ? doel : null;
+}
+
+/**
+ * Leest één bestand uit een oefeningmap, binnen de oefeningmap en buiten
+ * _-mappen.
+ *
+ * @param {string} map - De absolute map van de oefening
+ * @param {string} pad - Het pad binnen de oefening, bv. Classes/Persoon.cs
  * @returns {Promise<string|null>} De inhoud, of null als het bestand ontbreekt of geweigerd wordt
  */
 async function leesBestand(map, pad) {
@@ -74,4 +96,4 @@ async function leesOefening(oefening, map) {
    };
 }
 
-module.exports = { leesOefening, veiligAssetPad };
+module.exports = { leesOefening, publiekAssetPad };

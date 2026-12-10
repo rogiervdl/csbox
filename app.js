@@ -39,8 +39,8 @@ app.use(function (req, res, next) {
    next();
 });
 
-// de API
-app.use(express.json({ limit: '1mb' }));
+// de API; een geüploade projectmap mag 1 MB tekst bevatten, met de JSON errond iets meer
+app.use(express.json({ limit: '2mb' }));
 app.use('/api/content', contentRoutes);
 app.use('/api/compile', compileRoutes);
 app.use('/api/feedback', feedbackRoutes);

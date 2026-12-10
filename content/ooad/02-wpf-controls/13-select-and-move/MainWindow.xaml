@@ -1,0 +1,41 @@
+﻿<Window x:Class="Wpf13SelectAndMove.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:local="clr-namespace:Wpf13SelectAndMove"
+        mc:Ignorable="d"
+        Height="450" Width="800"
+        Title="Select And Move">
+
+    <Grid Background="#eeeeee">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Border Background="White">
+            <!-- HIERONDER BEGINT XAML VAN DE OEFENING -->
+            <Grid Margin="20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="140"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Beschikbaar" FontSize="16" FontWeight="SemiBold" Margin="10"/>
+                <!-- Listbox 1 -->
+
+                <StackPanel Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Button x:Name="btnToSelected" Content="→" Width="70" Height="30" Margin="10" />
+                    <Button x:Name="btnToAvailable" Content="←" Width="70" Height="30" />
+                </StackPanel>
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="Geselecteerd" FontSize="16" FontWeight="SemiBold" Margin="10"/>
+                <!-- Listbox 2 -->
+
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

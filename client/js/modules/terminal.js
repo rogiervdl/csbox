@@ -25,6 +25,7 @@ let inputPauseTimer = null;
 let isRunning      = false;
 let readKeyMode    = false;
 let sendInputFn    = null;
+let heeftVasteTekst = false;
 
 // private DOM
 const elmTermOutput = document.querySelector('#terminal-output');
@@ -149,6 +150,25 @@ function append(text) {
 function clear() {
    elmTermOutput.textContent = '';
    ansiState = { fg: null, bg: null };
+   heeftVasteTekst = false;
+}
+
+/**
+ * Toont een vaste tekst in een gewiste terminal, bv. bij een WPF-oefening.
+ * Een lege tekst wist alleen een eerder getoonde vaste tekst, zodat gewone
+ * uitvoer blijft staan.
+ *
+ * @param {string} tekst - de tekst, of '' voor geen
+ */
+function zetVasteTekst(tekst) {
+   // een vorige vaste tekst verdwijnt; gewone uitvoer blijft zonder nieuwe tekst staan
+   if (tekst === '' && !heeftVasteTekst) return;
+   clear();
+
+   // de nieuwe tekst
+   if (tekst === '') return;
+   append(tekst);
+   heeftVasteTekst = true;
 }
 
 function setStatus(text) {
@@ -167,4 +187,4 @@ function setReadKeyMode(isKey) {
    scheduleInputEnable();
 }
 
-export const Terminal = { init, handleRawOutput, append, clear, setStatus, setRunning, setReadKeyMode };
+export const Terminal = { init, handleRawOutput, append, clear, zetVasteTekst, setStatus, setRunning, setReadKeyMode };

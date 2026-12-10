@@ -1,0 +1,9 @@
+{
+   "label": "08. Volume Control",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Slider[Maximum=\"100\"][Value=\"40\"]", "caption": "XAML", "description": "Slider met waarde 40 en maximum 100" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Slider[IsSnapToTickEnabled=\"True\"][TickFrequency=\"5\"]", "caption": "XAML", "description": "Slider in stappen van 5 met `IsSnapToTickEnabled` en `TickFrequency`" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Slider[ValueChanged]", "caption": "XAML", "description": "Slider bevat ValueChanged event" }
+   ]
+}

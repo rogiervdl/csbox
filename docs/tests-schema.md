@@ -9,7 +9,8 @@ kleine letters.
 2. [Velden die bij elke test gelden](#velden-die-bij-elke-test-gelden)
 3. [Console-asserts](#console-asserts)
 4. [C#-asserts](#c-asserts)
-5. [Score](#score)
+5. [XAML-asserts](#xaml-asserts)
+6. [Score](#score)
 
 ## Structuur
 
@@ -30,7 +31,25 @@ feedback. De soort van een test volgt uit het voorvoegsel van `assert`:
 gegroepeerd per caption.
 
 Zolang de code niet compileert, lopen er geen tests; de feedback toont dan de
-compileerfouten.
+compileerfouten. Daarna volgt de stijlcontrole (zie het plan): een stijlfout
+houdt de tests tegen, stijlwaarschuwingen komen bij de feedback en houden de
+score op hoogstens 89 %.
+
+`"checkExceptions": true` naast `tests` zet de controles op exception handling
+aan (try-catch rond bestandsbewerkingen en omzettingen, de vorm van try en
+catch); zonder die sleutel lopen ze niet.
+
+`checkPureMethods` controleert of de hulpmethodes in `Program` en in de
+code-behind puur zijn (geen `Console`, geen WPF-controls, geen velden van
+buiten de methode). De eigen klassen worden altijd gecontroleerd; `Main`,
+constructors en event handlers nooit.
+
+| Waarde | Betekenis |
+|---|---|
+| ontbreekt of `false` | geen controle |
+| `true` | alle hulpmethodes |
+| `["Product.*", "Bereken"]` | enkel deze: `Klasse.Methode` of `Methode`, met `*` als joker of als `/regex/` |
+| `["*", "!Menu.*", "!ToonOverzicht"]` | alle, behalve die met `!` |
 
 **Geen gratis punten waar het te vermijden is.** Een test die al slaagt op de
 startcode, geeft punten zonder dat de student iets doet. Test daarom wat de
@@ -90,16 +109,41 @@ van de oefening samen, zonder de code uit te voeren.
 | `csMethodExists` | `class`, `name`, `modifiers`, `paramTypes`, `returnType` | methode bestaat |
 | `csConstructorExists` | `class`, `paramTypes` of `numParameters` | constructor met die parametertypes of dat aantal parameters |
 | `csVariableExists` | `class`, `name`, `types`, `modifiers`, `value` | veld bestaat; zonder `modifiers` telt ook een lokale variabele in een methode of constructor |
-| `csContainsText` | `class`, `contains`, `min`, `count` | de klasse bevat de tekst minstens `min` keer (standaard 1) of precies `count` keer |
-| `csNotContainsText` | `class`, `contains` | de klasse bevat de tekst niet |
+| `csContainsText` | `class` of `file`, `contains`, `min`, `count` | de klasse of het bestand bevat de tekst minstens `min` keer (standaard 1) of precies `count` keer |
+| `csNotContainsText` | `class` of `file`, `contains` | de klasse of het bestand bevat de tekst niet |
+| `csResourceIsContent` | `include` | WPF: de bestanden van het patroon (bv. `Exercises/**/*.png`) staan in de `.csproj` als `Content` of `None` met Copy to Output Directory `Always` of `PreserveNewest` |
 
 - `modifiers`: bv. `["public", "static"]`; de gevonden member moet ze allemaal
   hebben. Zonder `modifiers` telt elke toegankelijkheid.
 - `types`, `paramTypes`, `returnType`: zoals in de code geschreven, bv.
   `List<string>`, `decimal`, `string[]`.
 - `accessors`: bv. `["get", "private set"]`.
-- `class` ontbreekt bij `csContainsText`/`csNotContainsText`: de test loopt
-  op alle code samen.
+- `class` en `file` ontbreken bij `csContainsText`/`csNotContainsText`: de
+  test loopt op alle code samen. `file` is een bestandsnaam, bv.
+  `PadBuilder.xaml.cs`, of een `/regex/`.
+
+## XAML-asserts
+
+Enkel bij een WPF-oefening (`"type": "wpf"`). Het XAML-bestand wordt als XML
+gelezen en voorbereid zoals in reposchecker: `Grid.Row` wordt `GridRow`,
+`Grid.RowDefinitions` wordt `GridRowDefinitions`, `40px` wordt `40`, `Content`
+en `Text` gelden ook als tekst van het element, en de standaardwaarden van WPF
+worden ingevuld (`RowDefinition` `Height="1*"`, `StackPanel`
+`Orientation="Vertical"`, …).
+
+| Assert | Extra velden | Betekenis |
+|---|---|---|
+| `xamlExists` | `file`, `selector`, `contains`, `count`, `min`, `max`, `condition` | een element bestaat, eventueel precies `count`, minstens `min` of hoogstens `max` keer |
+| `xamlNotExists` | `file`, `selector`, `contains`, `condition` | zo'n element bestaat niet |
+| `xamlChildren` | `file`, `selector`, `contains`, `allowed` | het eerste gevonden element bevat enkel kinderen uit `allowed` |
+
+- `file`: de naam van het XAML-bestand, bv. `MarginPadding.xaml`; verplicht.
+- `selector`: een CSS-selector, bv. `Button[Margin*="30"][Margin*="20"]` of
+  `StackPanel > Image:nth-of-type(4)`.
+- `contains`: de tekst van het element bevat deze tekst (zonder hoofdletters).
+- `condition`: een selector; zonder zo'n element slaagt de test niet, zodat er
+  geen gratis punten zijn (bv. "alle afbeeldingen hebben een `Tag`" zonder
+  afbeeldingen).
 
 ## Score
 

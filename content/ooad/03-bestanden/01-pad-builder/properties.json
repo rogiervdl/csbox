@@ -1,0 +1,10 @@
+{
+   "label": "01. Pad Builder",
+   "type": "wpf",
+   "tests": [
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "Path.Combine(", "caption": "Code", "description": "`Path.Combine()` in `MainWindow.xaml.cs`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "Environment.GetFolderPath(", "caption": "Code", "description": "`Environment.GetFolderPath()` in `MainWindow.xaml.cs`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "Environment.SpecialFolder.", "caption": "Code", "description": "`Environment.SpecialFolder...` in `MainWindow.xaml.cs`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": ".Replace('\\\\', '/')", "caption": "Code" }
+   ]
+}

@@ -1,0 +1,16 @@
+{
+   "label": "11. Price Configurator",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "ComboBox[x\\:Name=\"cboProduct\"][SelectionChanged] ComboBoxItem", "count": 3, "caption": "XAML", "description": "ComboBox `cboProduct` met Basic, Plus en Pro, en SelectionChanged-event" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "CheckBox[x\\:Name=\"chkSupport\"][Checked][Unchecked]", "caption": "XAML", "description": "CheckBox `chkSupport` met Checked- en Unchecked-event" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "CheckBox[x\\:Name=\"chkGiftWrap\"][Checked][Unchecked]", "caption": "XAML", "description": "CheckBox `chkGiftWrap` met Checked- en Unchecked-event" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Slider[x\\:Name=\"sldQty\"][Minimum=\"1\"][Maximum=\"10\"][ValueChanged]", "caption": "XAML", "description": "Slider `sldQty` van 1 tot 10 met ValueChanged-event" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Button[x\\:Name=\"btnOrder\"][IsEnabled=\"False\"]", "caption": "XAML", "description": "Button `btnOrder`, start disabled" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock[x\\:Name=\"txtLine1\"], TextBlock[x\\:Name=\"txtLine2\"], TextBlock[x\\:Name=\"txtLine3\"]", "count": 3, "caption": "XAML", "description": "TextBlocks `txtLine1`, `txtLine2` en `txtLine3`" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock[x\\:Name=\"txtTotal\"], TextBlock[x\\:Name=\"txtDelta\"]", "count": 2, "caption": "XAML", "description": "TextBlocks `txtTotal` en `txtDelta`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "UpdatePrice()", "min": 2, "caption": "Code", "description": "één functie `UpdatePrice()` die de handlers oproepen" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "btnOrder.IsEnabled", "caption": "Code", "description": "`btnOrder` disabled zonder product" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "txtDelta.Text", "caption": "Code", "description": "verschil met de vorige berekening in `txtDelta`" }
+   ]
+}

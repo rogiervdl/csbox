@@ -5,8 +5,10 @@
  * bestanden, alfabetisch. Een klik op een bestand opent het in een paneel, ook
  * een afbeelding; de geopende bestanden zijn gemarkeerd. Mappen klappen open
  * en dicht, en de browser zelf klapt in tot een smalle strook. De vaste mappen
- * staan er altijd. Een klik op een map kiest ze; de + in de kop voegt een
- * bestand toe in de gekozen map (enkel classes/ en files/). Naast elk
+ * staan er altijd, behalve in een project. Een klik op een map kiest ze; de +
+ * in de kop voegt een bestand toe in de gekozen map (Classes/ en Files/, in
+ * een project elke map). De uploadknop staat ernaast (zie Upload); zonder
+ * bestanden staat er ook een grote uploadknop in de browser. Naast elk
  * beheerbaar bestand staan knoppen om het te hernoemen of te verwijderen (zie
  * Bestandsbeheer).
  *
@@ -54,7 +56,7 @@ const lstBestanden = document.querySelector('#lst-bestanden');
  * Zet een lijst paden om in een boom. De vaste mappen staan er altijd in,
  * ook als ze leeg zijn.
  *
- * @param {Array<string>} paden - bv. ["Program.cs", "classes/Persoon.cs"]
+ * @param {Array<string>} paden - bv. ["Program.cs", "Classes/Persoon.cs"]
  * @returns {{mappen: Map<string, object>, bestanden: Array<string>}} de boom; elke map heeft dezelfde vorm
  */
 function bouwBoom(paden) {
@@ -85,7 +87,7 @@ function maakBestand(pad) {
    // het icoon
    const icoon = document.createElement('img');
    icoon.className = 'bestandsboom__icoon';
-   icoon.src = Bestanden.isAfbeelding(pad) ? ICOON_AFBEELDING : ICOON_BESTAND;
+   icoon.src = Bestanden.isAfbeelding(pad) || Bestanden.isGeluid(pad) ? ICOON_AFBEELDING : ICOON_BESTAND;
    icoon.alt = '';
 
    // de knop met de naam
@@ -171,7 +173,7 @@ function maakMap(knoop, naam, mapPad) {
 
 /**
  * Kiest de map waarin de + een bestand toevoegt, markeert ze en zet de + aan
- * of uit: enkel in classes/ en files/ kan een bestand bij.
+ * of uit: enkel in Classes/ en Files/ kan een bestand bij.
  *
  * @param {string} map - de naam van de map; leeg om niets te kiezen
  */
@@ -182,10 +184,10 @@ function kiesMap(map) {
       btn.classList.toggle('is-gekozen', btn.dataset.map === `${map}/`);
    });
 
-   // de + met een uitleg
+   // de + met een uitleg; in een project kan het ook in de hoofdmap
    const kan = Bestanden.isToevoegbaar(map);
    btnNieuw.disabled = !kan;
-   btnNieuw.title = kan ? `Nieuw bestand in ${map}/` : 'Kies eerst een map: classes of files';
+   btnNieuw.title = kan ? `Nieuw bestand in ${map ? `${map}/` : 'de hoofdmap'}` : 'Kies eerst een map: Classes of Files';
 }
 
 /**

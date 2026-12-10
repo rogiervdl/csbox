@@ -8,7 +8,11 @@
 // eslint-disable-next-line no-var
 var require = { paths: { vs: '/vendor/monaco-editor/min/vs' } };
 
-// zet de basis en het kleurschema voor de eerste weergave, zonder te wachten op Monaco;
+// het standaardschema (licht), zoals STANDAARD in themeswitcher.js
+document.documentElement.dataset.theme = 'light';
+document.documentElement.dataset.schema = 'light';
+
+// zet de bewaarde basis en het bewaarde kleurschema voor de eerste weergave, zonder te wachten op Monaco;
 // geweigerde opslag (examenbrowser) betekent gewoon het standaardschema
 try {
    const csboxTheme = localStorage.getItem('csbox-theme');

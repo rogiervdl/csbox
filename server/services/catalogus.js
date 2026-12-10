@@ -22,6 +22,9 @@ const CONTENT_DIR = path.resolve(__dirname, '..', '..', 'content');
 const PROPERTIES = 'properties.json';
 const OPGAVE = 'readme.md';
 
+// het bestand dat bij een WPF-oefening standaard een paneel krijgt
+const WPF_HOOFDBESTAND = 'MainWindow.xaml';
+
 // de catalogus in het geheugen
 let catalogus = { vakken: [] };
 
@@ -70,7 +73,7 @@ async function leesSubmappen(map) {
  * een _- of .-segment staat.
  *
  * @param {string} map - De absolute map van de oefening
- * @returns {Promise<Array<string>>} Bv. ["Program.cs", "classes/Persoon.cs"]
+ * @returns {Promise<Array<string>>} Bv. ["Program.cs", "Classes/Persoon.cs"]
  */
 async function leesBestandspaden(map) {
    const items = await fs.readdir(map, { recursive: true, withFileTypes: true });
@@ -83,32 +86,51 @@ async function leesBestandspaden(map) {
 }
 
 /**
+ * Zet checkPureMethods uit properties.json om naar de lijst voor de runner:
+ * ontbreekt de sleutel of is ze false, dan null (geen controle); true wordt
+ * ["*"]; een lijst van teksten blijft die lijst.
+ *
+ * @param {*} waarde - checkPureMethods uit properties.json
+ * @returns {Array<string>|null} De gekozen hulpmethodes, of null
+ */
+function alsPureMethods(waarde) {
+   if (waarde === undefined || waarde === false) return null;
+   if (waarde === true) return ['*'];
+   if (Array.isArray(waarde) && waarde.every(element => typeof element === 'string')) return waarde;
+   console.warn(`Catalogus: checkPureMethods moet true, false of een lijst van teksten zijn`);
+   return null;
+}
+
+/**
  * Leest de bestanden van een oefening van schijf, behalve properties.json en
  * readme.md. Wat de padregel bewerkbaar noemt, is een startbestand; de
- * afbeeldingen in media/ zijn alleen-lezen. Welke bestanden bij het openen een
- * paneel krijgen, staat in geopend van properties.json, standaard Program.cs.
- * Al de rest, een ontbrekende Program.cs en een onbekend pad in geopend komen
- * als melding terug.
+ * afbeeldingen in Media/ zijn alleen-lezen. Welke bestanden bij het openen een
+ * paneel krijgen, staat in geopend van properties.json, standaard Program.cs,
+ * bij WPF MainWindow.xaml. Al de rest, een ontbrekende Program.cs bij een
+ * console-oefening en een onbekend pad in geopend komen als melding terug. Een
+ * WPF-oefening mag zonder startbestanden zijn.
  *
  * @param {object} props - De properties.json van de oefening
  * @param {string} map - De absolute map van de oefening
+ * @param {boolean} isWpf - Of het een WPF-oefening is
  * @returns {Promise<{startbestanden: Array<string>, alleenLezen: Array<string>, geopend: Array<string>, meldingen: Array<string>}>}
  */
-async function leesBestanden(props, map) {
+async function leesBestanden(props, map, isWpf) {
    const opSchijf = (await leesBestandspaden(map)).filter(pad => pad !== PROPERTIES && pad !== OPGAVE);
 
-   // indelen volgens de padregel
+   // indelen volgens de padregel; enkel de afbeeldingen in Media/ zijn startbestanden (readme-img/ hoort bij de opgave)
    const startbestanden = opSchijf.filter(paden.isBewerkbaar);
-   const alleenLezen = opSchijf.filter(paden.isMedia);
+   const alleenLezen = opSchijf.filter(pad => pad.startsWith('Media/') && paden.isMedia(pad));
 
-   // wat niet in de regel past, valt weg; Program.cs moet er zijn
+   // wat niet in de regel past, valt weg, behalve de afbeeldingen van de opgave; een console-oefening heeft Program.cs
    const meldingen = opSchijf
-      .filter(pad => !startbestanden.includes(pad) && !alleenLezen.includes(pad))
-      .map(pad => `"${pad}" past niet in de vaste mappen en wordt niet getoond`);
-   if (!startbestanden.includes(paden.HOOFDBESTAND)) meldingen.push(`${paden.HOOFDBESTAND} ontbreekt`);
+      .filter(pad => !startbestanden.includes(pad) && !alleenLezen.includes(pad) && !pad.startsWith('readme-img/'))
+      .map(pad => `"${pad}" past niet in de padregel en wordt niet getoond`);
+   if (!isWpf && !startbestanden.includes(paden.HOOFDBESTAND)) meldingen.push(`${paden.HOOFDBESTAND} ontbreekt`);
 
-   // de bestanden die meteen een paneel krijgen; enkel bestaande
-   const gevraagd = Array.isArray(props.geopend) ? props.geopend : [paden.HOOFDBESTAND];
+   // de bestanden die meteen een paneel krijgen; enkel bestaande, en zonder startbestanden geen
+   const standaard = isWpf ? WPF_HOOFDBESTAND : paden.HOOFDBESTAND;
+   const gevraagd = Array.isArray(props.geopend) ? props.geopend : (startbestanden.length > 0 ? [standaard] : []);
    const toonbaar = [...startbestanden, ...alleenLezen];
    const geopend = gevraagd.filter(pad => toonbaar.includes(pad));
    gevraagd.filter(pad => !toonbaar.includes(pad)).forEach(pad => meldingen.push(`"${pad}" in geopend bestaat niet`));
@@ -139,7 +161,9 @@ async function laad() {
 
          // de oefeningen binnen de module; een fout in de bestanden meldt zich, de oefening laadt toch
          for (const oef of await leesSubmappen(mod.pad)) {
-            const { startbestanden, alleenLezen, geopend, meldingen } = await leesBestanden(oef.props, oef.pad);
+            // de startbestanden, bij WPF de bestanden van het project waarin de student werkt; readme-img/ is enkel voor de opgave
+            const isWpf = oef.props.type === 'wpf';
+            const { startbestanden, alleenLezen, geopend, meldingen } = await leesBestanden(oef.props, oef.pad, isWpf);
             meldingen.forEach(melding => console.warn(`Catalogus: ${path.relative(CONTENT_DIR, oef.pad)}: ${melding}`));
 
             // de tests; een ongeldige test meldt zich en valt weg
@@ -153,6 +177,9 @@ async function laad() {
                alleenLezen,
                geopend,
                tests: controle.tests,
+               type: oef.props.type === 'wpf' ? 'wpf' : 'console',
+               checkExceptions: oef.props.checkExceptions === true,
+               pureMethods: alsPureMethods(oef.props.checkPureMethods),
                verborgen: oef.props.verborgen === true,
             });
             tellingen.oefeningen++;
@@ -170,7 +197,7 @@ async function laad() {
  * Geeft de catalogus voor de client: zonder verborgen oefeningen, en zonder
  * vakken of modules die daardoor leeg vallen.
  *
- * @returns {object} { vakken: [{ mapnaam, label, modules: [{ mapnaam, label, oefeningen: [{ mapnaam, label, geopend, feedback }] }] }] }
+ * @returns {object} { vakken: [{ mapnaam, label, modules: [{ mapnaam, label, oefeningen: [{ mapnaam, label, geopend, feedback, type }] }] }] }
  */
 function zichtbaar() {
    const vakken = catalogus.vakken
@@ -183,7 +210,7 @@ function zichtbaar() {
                label: mod.label,
                oefeningen: mod.oefeningen
                   .filter(oef => !oef.verborgen)
-                  .map(oef => ({ mapnaam: oef.mapnaam, label: oef.label, geopend: oef.geopend, feedback: oef.tests.length > 0 })),
+                  .map(oef => ({ mapnaam: oef.mapnaam, label: oef.label, geopend: oef.geopend, feedback: oef.tests.length > 0, type: oef.type })),
             }))
             .filter(mod => mod.oefeningen.length > 0),
       }))

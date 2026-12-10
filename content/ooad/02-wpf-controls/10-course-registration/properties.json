@@ -1,0 +1,21 @@
+{
+   "label": "10. Course Registration",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBox[x\\:Name=\"txtName\"][TextChanged]", "caption": "XAML", "description": "TextBox `txtName` met TextChanged-event" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "ComboBox[x\\:Name=\"cboCourse\"][SelectionChanged]", "caption": "XAML", "description": "ComboBox `cboCourse` met SelectionChanged-event" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "ComboBox[x\\:Name=\"cboCourse\"] ComboBoxItem", "count": 3, "caption": "XAML", "description": "`cboCourse` met de keuzes C#, JavaScript en Python" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "RadioButton[x\\:Name=\"rdoBeginner\"][GroupName][Checked]", "caption": "XAML", "description": "RadioButton `rdoBeginner` met GroupName en Checked-event" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "RadioButton[x\\:Name=\"rdoAdvanced\"][GroupName][Checked]", "caption": "XAML", "description": "RadioButton `rdoAdvanced` met GroupName en Checked-event" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "ListBox[x\\:Name=\"lstWorkshops\"][SelectionMode=\"Multiple\"][SelectionChanged]", "caption": "XAML", "description": "ListBox `lstWorkshops` met SelectionMode Multiple en SelectionChanged-event" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Slider[x\\:Name=\"sldDays\"][Minimum=\"1\"][Maximum=\"5\"][ValueChanged]", "caption": "XAML", "description": "Slider `sldDays` van 1 tot 5 met ValueChanged-event" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "CheckBox[x\\:Name=\"chkTerms\"][Checked][Unchecked]", "caption": "XAML", "description": "CheckBox `chkTerms` met Checked- en Unchecked-event" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Button[x\\:Name=\"btnRegister\"][IsEnabled=\"False\"][Click]", "caption": "XAML", "description": "Button `btnRegister`, start disabled, met Click-event" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock[x\\:Name=\"txtSummary\"][Text=\"...\"]", "caption": "XAML", "description": "TextBlock `txtSummary` start met ..." },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "UpdateUi()", "min": 2, "caption": "Code", "description": "één functie `UpdateUi()` die de handlers oproepen" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": ".Trim()", "caption": "Code", "description": "naam inlezen met `Trim()`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "btnRegister.IsEnabled", "caption": "Code", "description": "`btnRegister` enkel enabled als alles geldig is" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "SelectedItems", "caption": "Code", "description": "geselecteerde workshops uit `SelectedItems`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "Inschrijving voltooid", "caption": "Code", "description": "MessageBox met \"Inschrijving voltooid!\"" }
+   ]
+}

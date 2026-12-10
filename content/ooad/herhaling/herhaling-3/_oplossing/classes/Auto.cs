@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-// Stap 2: schrijf in de map classes een klasse Auto (erft over van Voertuig):
+// Stap 2: schrijf in de map Classes een klasse Auto (erft over van Voertuig):
 // - extra property AantalDeuren
 // - MaxPassagiers: altijd 5
 // - constructor met merk, dagPrijs en aantalDeuren — roep base aan

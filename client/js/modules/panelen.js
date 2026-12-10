@@ -46,6 +46,16 @@ function herschik() {
 }
 
 /**
+ * Zet de uitleg die verschijnt zolang er geen paneel open is, bv. een
+ * oproep om een projectmap te uploaden als er nog geen bestanden zijn.
+ *
+ * @param {string} tekst
+ */
+function zetLeegTekst(tekst) {
+   lblGeenPanelen.textContent = tekst;
+}
+
+/**
  * Verwittigt wie wil weten welke panelen open zijn.
  */
 function verwittig() {
@@ -96,6 +106,26 @@ function maakEditor(romp, pad) {
  * @param {string} pad
  */
 function maakAfbeelding(romp, lblPad, pad) {
+   // een upload die na herladen niet meer in de browser zit: enkel een melding
+   romp.classList.add('editor-pane__body--afbeelding');
+   const bron = Bestanden.url(pad);
+   if (!bron) {
+      const lblMelding = document.createElement('p');
+      lblMelding.className = 'editor-pane__melding';
+      lblMelding.textContent = 'Geen voorbeeld: upload de map opnieuw om dit bestand te bekijken.';
+      romp.append(lblMelding);
+      return;
+   }
+
+   // een geluid met de knoppen van de browser
+   if (Bestanden.isGeluid(pad)) {
+      const audio = document.createElement('audio');
+      audio.controls = true;
+      audio.src = bron;
+      romp.append(audio);
+      return;
+   }
+
    // de afmetingen zodra de afbeelding geladen is
    const img = document.createElement('img');
    function handleImgLoad() {
@@ -103,11 +133,10 @@ function maakAfbeelding(romp, lblPad, pad) {
    }
    img.addEventListener('load', handleImgLoad);
 
-   // de afbeelding van de server
+   // de afbeelding van de server of uit de upload
    img.className = 'editor-pane__afbeelding';
    img.alt = pad;
-   img.src = Bestanden.url(pad);
-   romp.classList.add('editor-pane__body--afbeelding');
+   img.src = bron;
    romp.append(img);
 }
 
@@ -268,4 +297,4 @@ function bijVerandering(luisteraar) {
 // EXPORTS
 // =======
 
-export const Panelen = { open, toonPositie, sluit, sluitAlle, openPaden, herschik, bijNieuweEditor, bijVerandering };
+export const Panelen = { open, toonPositie, sluit, sluitAlle, openPaden, herschik, bijNieuweEditor, bijVerandering, zetLeegTekst };

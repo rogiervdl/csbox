@@ -1,0 +1,29 @@
+﻿<Window x:Class="Wpf01MarginPadding.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+        xmlns:local="clr-namespace:Wpf01MarginPadding"
+        mc:Ignorable="d" 
+        Height="650" Width="800"
+        Title="Margin &amp; Padding">
+
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="250px"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <!-- TODO: PAS HIERONDER DE XAML AAN -->
+        <Grid Background="Beige" Margin="20">
+            <Button Content="Eerste button" FontSize="20" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Button Content="Tweede button" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        </Grid>
+        <StackPanel Grid.Row="1" Margin="20" Background="#FFC9E4FF">
+            <TextBlock FontSize="18" FontWeight="SemiBold">Welkom</TextBlock>
+            <TextBlock TextWrapping="Wrap" Background="#FFACCAE9">
+                Nu fransche afstands op verbouwd minstens onzuiver. Rente bezig te geval ad. Taiping tijdens zit aan zij regelen inhouds dit sneller vreezen. Alleen nog ruimte steeds bieden ook mei brusch men levert.
+            </TextBlock>
+            <TextBlock FontSize="14" FontStyle="Italic">👉🏻 random opmerking</TextBlock>
+        </StackPanel>
+    </Grid>
+</Window>

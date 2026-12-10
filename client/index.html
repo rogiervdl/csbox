@@ -61,6 +61,9 @@
       <aside id="bestandsbrowser" class="bestandsbrowser" aria-label="Bestanden">
          <div class="bestandsbrowser__header">
             <span class="bestandsbrowser__titel">Bestanden</span>
+            <button id="btn-upload" class="btn-minimize" type="button" title="Upload een projectmap uit Visual Studio" aria-label="Upload een projectmap">
+               <img src="img/icon-upload.svg" alt="">
+            </button>
             <button id="btn-bestand-nieuw" class="btn-minimize" type="button" title="Kies eerst een map: classes of files" aria-label="Nieuw bestand" disabled>
                <img src="img/icon-plus.svg" alt="">
             </button>
@@ -69,6 +72,10 @@
             </button>
          </div>
          <ul id="lst-bestanden" class="bestandsboom"></ul>
+         <button id="btn-upload-groot" class="btn bestandsbrowser__upload" type="button" title="Upload de map van je project uit Visual Studio">
+            <img src="img/icon-upload.svg" alt="">
+            <span>Upload...</span>
+         </button>
       </aside>
 
       <div id="browser-resizer" class="resizer resizer--browser"></div>
@@ -132,6 +139,9 @@
       </div>
 
    </main>
+
+   <!-- upload: de map kiezen -->
+   <input id="inp-upload" type="file" webkitdirectory hidden>
 
    <!-- footer -->
    <footer class="voettekst">CSBox · Rogier van der Linde · Odisee</footer>
@@ -197,6 +207,34 @@
                   <button id="btn-bestand-ok" class="btn btn--primary" type="submit">Toevoegen</button>
                </div>
             </form>
+         </div>
+      </div>
+   </div>
+
+   <!-- upload bevestigen -->
+   <div id="modal-upload" class="modal" aria-hidden="true">
+      <div class="modal__backdrop"></div>
+      <div class="modal__dialog modal__dialog--sm">
+         <div class="modal__body">
+            <p id="lbl-upload"></p>
+            <p id="lbl-upload-overgeslagen" class="bestandsdialoog__hint is-hidden"></p>
+            <div class="modal__actions">
+               <button id="btn-upload-annuleren" class="btn" type="button">Annuleren</button>
+               <button id="btn-upload-ok" class="btn btn--primary" type="button">Vervangen</button>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <!-- upload mislukt -->
+   <div id="modal-upload-fout" class="modal" aria-hidden="true">
+      <div class="modal__backdrop"></div>
+      <div class="modal__dialog modal__dialog--sm">
+         <div class="modal__body">
+            <p id="lbl-upload-fout"></p>
+            <div class="modal__actions">
+               <button id="btn-upload-fout-ok" class="btn btn--primary" type="button">OK</button>
+            </div>
          </div>
       </div>
    </div>

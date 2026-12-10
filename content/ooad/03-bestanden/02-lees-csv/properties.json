@@ -1,0 +1,10 @@
+{
+   "label": "02. Lees CSV",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "RowDefinition[Height=\"Auto\"] + RowDefinition[Height=\"*\"] + RowDefinition[Height=\"Auto\"]", "caption": "XAML", "description": "Grid rijen `Auto`, `*` en `Auto`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "File.ReadAllLines(", "caption": "Code", "description": "`File.ReadAllLines()` in `MainWindow.xaml.cs`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": ".Split(", "caption": "Code", "description": "regels splitsen met Split()" },
+      { "assert": "csResourceIsContent", "include": "Files/*.csv", "caption": "Project", "description": "CSV in Files moet als content naar output kopiëren" }
+   ]
+}

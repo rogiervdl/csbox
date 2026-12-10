@@ -1,0 +1,9 @@
+{
+   "label": "13. Select And Move",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "ListBox > ListBoxItem:nth-of-type(5)", "caption": "XAML", "description": "ListBox moet 5 ListBoxItems bevatten" },
+      { "assert": "xamlNotExists", "file": "MainWindow.xaml", "selector": "ListBox > :not(ListBoxItem)", "condition": "ListBox > *", "caption": "XAML", "description": "ListBox mag alleen ListBoxItem bevatten" },
+      { "assert": "xamlNotExists", "file": "MainWindow.xaml", "selector": "Button:not([IsEnabled=\"False\"])", "condition": "Button", "caption": "XAML", "description": "beide buttons moeten disabled zijn" }
+   ]
+}

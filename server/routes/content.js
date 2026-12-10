@@ -49,16 +49,17 @@ router.get('/:vak/:module/:oefening', async function (req, res) {
 });
 
 /*
- * Serveert afbeeldingen uit de oefeningmap, voor de opgave en media/.
+ * Serveert afbeeldingen uit de oefeningmap: enkel uit readme-img/ (de opgave)
+ * en Media/ (het project).
  */
 router.get('/:vak/:module/:oefening/asset/*', function (req, res) {
    // dezelfde regel als voor de oefening zelf
    const gevonden = zoekBestaand(req, res);
    if (!gevonden) return;
 
-   // normaliseer het pad en controleer dat het binnen de oefeningmap blijft
-   const bestand = content.veiligAssetPad(gevonden.map, String(req.params[0] ?? ''));
-   if (!bestand) return res.status(400).json({ fout: 'ongeldig pad' });
+   // normaliseer het pad; buiten readme-img/ en Media/ bestaat het voor de client niet
+   const bestand = content.publiekAssetPad(gevonden.map, String(req.params[0] ?? ''));
+   if (!bestand) return res.status(404).end();
 
    // stuur het bestand, of 404 als het niet bestaat
    res.sendFile(bestand, function (fout) {

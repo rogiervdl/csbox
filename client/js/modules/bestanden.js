@@ -4,10 +4,14 @@
  * Houdt de bestanden van de geladen oefening bij: per tekstbestand een
  * Monaco-model, los van de editors. Een paneel is enkel een editor op zo'n
  * model; sluiten verliest dus niets, en een bestand zonder paneel kan toch
- * gewijzigd worden (herstellen, ZIP). De afbeeldingen in media/ zijn
+ * gewijzigd worden (herstellen, ZIP). Afbeeldingen en geluiden zijn
  * alleen-lezen en hebben geen model.
  *
- * De padregel is dezelfde als op de server (server/services/paden.js).
+ * Er zijn twee modi. Een gewone oefening heeft de vaste mappen: Program.cs en
+ * andere .cs in de hoofdmap, Classes/ en Files/, en afbeeldingen in Media/.
+ * Een geüploade projectmap of een WPF-oefening volgt de structuur van het
+ * project, met diepere mappen. De vorm van een pad is in beide modi dezelfde
+ * als op de server (server/services/paden.js).
  *
  * @author Rogier van der Linde <rogier@bitmatters.be>
  */
@@ -17,32 +21,40 @@ import { Config } from '../config.js';
 // DECLARATIES
 // ===========
 
-// een segment: letters, cijfers, punt, liggend streepje en underscore, niet beginnend met een punt of _
-const SEGMENT = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
+// een deel: letters, cijfers, spatie, punt, liggend streepje en underscore, beginnend met een letter of cijfer
+const SEGMENT = /^[A-Za-z0-9][A-Za-z0-9 ._-]*$/;
 
-// hoogstens één map diep, en een begrensde lengte
-const MAX_SEGMENTEN = 2;
-const MAX_LENGTE = 100;
+// een begrensde diepte en lengte; in de vaste mappen hoogstens één map diep
+const MAX_SEGMENTEN = 6;
+const MAX_SEGMENTEN_VAST = 2;
+const MAX_LENGTE = 200;
 
-// de bewerkbare extensies per map; '' is de hoofdmap
+// de mappen van de build, die nooit meegaan
+const UITGESLOTEN_MAPPEN = ['bin', 'obj'];
+
+// de bewerkbare extensies in een project, de eerste is de standaard
+const TEKST_EXTENSIES = ['.cs', '.xaml', '.csproj', '.txt', '.csv', '.tsv', '.json'];
+
+// de bewerkbare extensies per vaste map; '' is de hoofdmap, met Program.cs en het projectbestand
 const BEWERKBAAR = {
-   '': ['.cs'],
-   classes: ['.cs'],
-   files: ['.txt', '.csv', '.tsv', '.json'],
+   '': ['.cs', '.csproj'],
+   Classes: ['.cs'],
+   Files: ['.txt', '.csv', '.tsv', '.json'],
 };
 
 // de vaste mappen, altijd zichtbaar in de boom, en die waarin de student bestanden kan toevoegen
-const VASTE_MAPPEN = ['classes', 'files', 'media'];
-const TOEVOEGBAAR = ['classes', 'files'];
+const VASTE_MAPPEN = ['Classes', 'Files', 'Media'];
+const TOEVOEGBAAR = ['Classes', 'Files'];
 
 // het bestand dat er altijd is; het kan niet hernoemd of verwijderd worden
 const HOOFDBESTAND = 'Program.cs';
 
-// welke bestanden afbeeldingen zijn, zoals op de server
-const AFBEELDING = /\.(png|jpe?g|gif|svg|webp|ico)$/i;
+// welke bestanden afbeeldingen en geluiden zijn, zoals op de server
+const AFBEELDING = /\.(png|jpe?g|gif|bmp|svg|webp|ico)$/i;
+const GELUID = /\.(wav|mp3)$/i;
 
 // de taal van Monaco per extensie
-const TALEN = { '.cs': 'csharp', '.txt': 'plaintext', '.csv': 'plaintext', '.tsv': 'plaintext', '.json': 'json' };
+const TALEN = { '.cs': 'csharp', '.xaml': 'xml', '.csproj': 'xml', '.txt': 'plaintext', '.csv': 'plaintext', '.tsv': 'plaintext', '.json': 'json' };
 
 // de modellen per pad, in de volgorde van het laden
 let modellen = new Map();
@@ -50,6 +62,12 @@ let modellen = new Map();
 // de alleen-lezen bestanden, en waar de bestanden van de oefening op de server staan
 let alleenLezenPaden = [];
 let baseUrl = '';
+
+// de modus: true voor een project, false voor de vaste mappen
+let isProjectModus = false;
+
+// de geüploade afbeeldingen en geluiden: pad → { grootte, url }; url is leeg na herladen
+let mediaInfo = new Map();
 
 // wie verwittigd wordt bij een wijziging
 const luisteraars = [];
@@ -60,64 +78,107 @@ const luisteraars = [];
 /**
  * Geeft de extensie van een pad, in kleine letters.
  *
- * @param {string} pad - bv. classes/Persoon.cs
+ * @param {string} pad - bv. Classes/Persoon.cs
  * @returns {string} bv. .cs; leeg zonder extensie
  */
 function extensieVan(pad) {
-   const punt = pad.lastIndexOf('.');
-   return punt === -1 ? '' : pad.slice(punt).toLowerCase();
+   const naam = pad.slice(pad.lastIndexOf('/') + 1);
+   const punt = naam.lastIndexOf('.');
+   return punt === -1 ? '' : naam.slice(punt).toLowerCase();
 }
 
 /**
- * Zegt of een pad een geldig bewerkbaar bestand is: in de hoofdmap, classes/
- * of files/, met een extensie die bij die map hoort.
+ * Zegt of een pad de vorm van de server heeft: tekst van een redelijke
+ * lengte, een begrensde diepte, elk deel volgens de regel, zonder spatie of
+ * punt achteraan, en niet in bin/ of obj/.
  *
- * @param {*} pad - bv. classes/Persoon.cs
+ * @param {*} pad - bv. Exercises/Layout/MarginPadding.xaml
+ * @param {number} maxSegmenten - de maximale diepte
  * @returns {boolean}
  */
-function isGeldigPad(pad) {
+function heeftVorm(pad, maxSegmenten) {
    // tekst van een redelijke lengte
    if (typeof pad !== 'string' || pad.length === 0 || pad.length > MAX_LENGTE) return false;
 
-   // hoogstens één map diep, elk segment volgens de regel
+   // een begrensde diepte, elk deel volgens de regel
    const segmenten = pad.split('/');
-   if (segmenten.length > MAX_SEGMENTEN) return false;
-   if (!segmenten.every(segment => SEGMENT.test(segment))) return false;
+   if (segmenten.length > maxSegmenten) return false;
+   if (!segmenten.every(segment => SEGMENT.test(segment) && !/[ .]$/.test(segment))) return false;
 
-   // de map moet in de vaste lijst staan, en de extensie erbij horen
-   const map = segmenten.length === 1 ? '' : segmenten[0];
+   // niet in de mappen van de build
+   return !segmenten.slice(0, -1).some(segment => UITGESLOTEN_MAPPEN.includes(segment.toLowerCase()));
+}
+
+/**
+ * Zegt of een pad een geldig bewerkbaar bestand is. In een project: de vorm en
+ * een tekstextensie. Anders: in de hoofdmap, Classes/ of Files/, met een
+ * extensie die bij die map hoort.
+ *
+ * @param {*} pad - bv. Classes/Persoon.cs
+ * @param {boolean} [inProject] - de regel van een project, ook buiten de projectmodus (bv. bij het inlezen van een map)
+ * @returns {boolean}
+ */
+function isGeldigPad(pad, inProject = isProjectModus) {
+   // een project: de vorm en een tekstextensie
+   if (inProject) return heeftVorm(pad, MAX_SEGMENTEN) && TEKST_EXTENSIES.includes(extensieVan(pad));
+
+   // de vaste mappen: hoogstens één map diep, en de extensie moet bij de map horen
+   if (!heeftVorm(pad, MAX_SEGMENTEN_VAST)) return false;
+   const map = pad.includes('/') ? pad.slice(0, pad.indexOf('/')) : '';
    const extensies = BEWERKBAAR[map];
    return Array.isArray(extensies) && extensies.includes(extensieVan(pad));
+}
+
+/**
+ * Zegt of een pad een geldige afbeelding of een geldig geluid in een project
+ * is.
+ *
+ * @param {*} pad - bv. Images/logo.png
+ * @returns {boolean}
+ */
+function isGeldigeMedia(pad) {
+   return heeftVorm(pad, MAX_SEGMENTEN) && (AFBEELDING.test(pad) || GELUID.test(pad));
 }
 
 /**
  * Geeft de toegelaten extensies van een map.
  *
  * @param {string} map - '' voor de hoofdmap
- * @returns {Array<string>} bv. ['.cs']; de eerste is de standaard; leeg voor media/
+ * @returns {Array<string>} bv. ['.cs']; de eerste is de standaard; leeg voor Media/
  */
 function extensiesVan(map) {
-   return [...(BEWERKBAAR[map] ?? [])];
+   return isProjectModus ? [...TEKST_EXTENSIES] : [...(BEWERKBAAR[map] ?? [])];
 }
 
 /**
- * Geeft de vaste mappen, die altijd in de boom staan.
+ * Geeft de vaste mappen, die altijd in de boom staan; een project heeft er
+ * geen.
  *
  * @returns {Array<string>}
  */
 function vasteMappen() {
-   return [...VASTE_MAPPEN];
+   return isProjectModus ? [] : [...VASTE_MAPPEN];
 }
 
 /**
- * Zegt of de student in een map bestanden kan toevoegen: classes/ en files/,
- * niet de hoofdmap of media/.
+ * Zegt of de student in een map bestanden kan toevoegen: in een project elke
+ * map, ook de hoofdmap; anders Classes/ en Files/.
  *
- * @param {string} map
+ * @param {string} map - '' voor de hoofdmap
  * @returns {boolean}
  */
 function isToevoegbaar(map) {
-   return TOEVOEGBAAR.includes(map);
+   return isProjectModus || TOEVOEGBAAR.includes(map);
+}
+
+/**
+ * Zegt of de geladen bestanden een project zijn (een geüploade map of een
+ * WPF-oefening).
+ *
+ * @returns {boolean}
+ */
+function isProject() {
+   return isProjectModus;
 }
 
 /**
@@ -161,21 +222,39 @@ function maakModel(pad, inhoud) {
 }
 
 /**
- * Vervangt de bestanden door die van een andere oefening. De vorige
- * modellen worden vrijgegeven: sluit dus eerst de panelen.
+ * Vervangt de bestanden door die van een andere oefening of een geüploade
+ * map. De vorige modellen en de adressen van de vorige uploads worden
+ * vrijgegeven: sluit dus eerst de panelen.
  *
  * @param {object} bestanden - pad → inhoud, in de gewenste volgorde
- * @param {Array<string>} [alleenLezen] - de paden van de alleen-lezen bestanden
+ * @param {Array<string>} [alleenLezen] - de paden van de afbeeldingen van de oefening op de server
  * @param {string} [url] - de map van de oefening op de server, met / achteraan
+ * @param {{isProject: boolean, media: Array<{pad: string, grootte: number, url: string}>}} [opties] - de modus, en de geüploade afbeeldingen en geluiden
  */
-function laad(bestanden, alleenLezen, url) {
-   // de vorige modellen weg
+function laad(bestanden, alleenLezen, url, opties = {}) {
+   // de vorige modellen en uploads weg
    modellen.forEach(model => model.dispose());
+   mediaInfo.forEach(info => { if (info.url) URL.revokeObjectURL(info.url); });
 
-   // de nieuwe, zonder wijzigingsmelding: laden is geen wijziging
-   modellen = new Map(Object.keys(bestanden).filter(isGeldigPad).map(pad => [pad, maakModel(pad, bestanden[pad])]));
-   alleenLezenPaden = [...(alleenLezen ?? [])];
+   // de modus, en de geüploade media die er geldig uitzien
+   isProjectModus = opties.isProject === true;
+   const media = (opties.media ?? []).filter(item => isGeldigeMedia(item.pad));
+   mediaInfo = new Map(media.map(item => [item.pad, { grootte: item.grootte, url: item.url ?? '' }]));
+
+   // de nieuwe modellen, zonder wijzigingsmelding: laden is geen wijziging
+   modellen = new Map(Object.keys(bestanden).filter(pad => isGeldigPad(pad)).map(pad => [pad, maakModel(pad, bestanden[pad])]));
+   alleenLezenPaden = [...(alleenLezen ?? []), ...mediaInfo.keys()];
    baseUrl = url ?? '';
+}
+
+/**
+ * Geeft de geüploade afbeeldingen en geluiden, zonder hun adres: zo gaan ze
+ * naar de server en naar de bewaarde versie.
+ *
+ * @returns {Array<{pad: string, grootte: number}>}
+ */
+function media() {
+   return [...mediaInfo].map(([pad, info]) => ({ pad, grootte: info.grootte }));
 }
 
 /**
@@ -301,13 +380,24 @@ function isAfbeelding(pad) {
 }
 
 /**
- * Geeft het adres van een bestand van de oefening op de server, bv. voor
- * een afbeelding.
+ * Zegt of een pad naar een geluid wijst.
  *
  * @param {string} pad
- * @returns {string}
+ * @returns {boolean}
+ */
+function isGeluid(pad) {
+   return GELUID.test(pad);
+}
+
+/**
+ * Geeft het adres van een afbeelding of geluid: van een upload in de
+ * browser, of anders van de oefening op de server.
+ *
+ * @param {string} pad
+ * @returns {string} leeg voor een upload die na herladen niet meer in de browser zit
  */
 function url(pad) {
+   if (mediaInfo.has(pad)) return mediaInfo.get(pad).url;
    return `${baseUrl}${pad.split('/').map(encodeURIComponent).join('/')}`;
 }
 
@@ -334,4 +424,4 @@ function bijWijziging(luisteraar) {
 // EXPORTS
 // =======
 
-export const Bestanden = { HOOFDBESTAND, isGeldigPad, extensiesVan, vasteMappen, isToevoegbaar, taalVan, laad, alle, zet, bestaat, isBeheerbaar, hernoem, verwijder, paden, alleenLezen, isAfbeelding, url, model, bijWijziging };
+export const Bestanden = { HOOFDBESTAND, isGeldigPad, isGeldigeMedia, extensiesVan, vasteMappen, isToevoegbaar, isProject, taalVan, laad, media, alle, zet, bestaat, isBeheerbaar, hernoem, verwijder, paden, alleenLezen, isAfbeelding, isGeluid, url, model, bijWijziging };

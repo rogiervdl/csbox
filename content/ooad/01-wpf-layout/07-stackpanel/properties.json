@@ -1,0 +1,14 @@
+{
+   "label": "07. StackPanel",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Grid[MaxWidth=\"500\"]", "caption": "XAML", "description": "Grid met MaxWidth 500" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Grid ColumnDefinition[Width=\"140\"]", "caption": "XAML", "description": "eerste kolom 140px" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "StackPanel[Orientation=\"Vertical\"]", "caption": "XAML", "description": "verticale StackPanels in cellen" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "StackPanel[Margin*=\"10\"], StackPanel[Margin*=\"20\"]", "caption": "XAML", "description": "tweede StackPanel met linkermarge 20px" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Label[FontWeight=\"Bold\"]", "caption": "XAML", "description": "Label vet" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Label[Margin*=\"10\"][Margin*=\"0\"][Padding*=\"5\"]", "caption": "XAML", "description": "Label 10px ondermarge, 5px padding" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBox[BorderBrush=\"LightBlue\"][Height=\"30\"][VerticalContentAlignment=\"Center\"]", "caption": "XAML", "description": "TextBox LightBlue rand, hoogte 30, verticaal gecentreerd" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock[Foreground*=\"666\"][FontStyle=\"Italic\"][TextAlignment=\"Right\"][FontSize=\"10\"]", "caption": "XAML", "description": "TextBlock #666, schuin, 10px, rechts, padding 5" }
+   ]
+}

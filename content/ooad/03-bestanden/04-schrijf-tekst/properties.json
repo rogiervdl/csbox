@@ -1,0 +1,16 @@
+{
+   "label": "04. Schrijf Tekst",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "StackPanel > Label + TextBox + Button", "caption": "XAML", "description": "`StackPanel` met `Label`, `TextBlock` en `Button`" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBox[AcceptsReturn=\"True\"]", "caption": "XAML", "description": "`AcceptsReturn=True` op `TextBox`" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBox[TextWrapping=\"Wrap\"]", "caption": "XAML", "description": "`TextWrapping=Wrap` op `TextBox`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "SaveFileDialog", "caption": "Code", "description": "`SaveFileDialog` in `MainWindow.xaml.cs`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "InitialDirectory", "caption": "Code", "description": "`InitialDirectory` ingesteld" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "Filter", "caption": "Code", "description": "`Filter` ingesteld" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "InitialDirectory", "caption": "Code", "description": "`InitialDirectory` ingesteld" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "Environment.SpecialFolder.MyDocuments", "caption": "Code", "description": "startfolder op _MyDocuments_" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "File.WriteAllText(", "caption": "Code", "description": "`File.WriteAllText()` in `MainWindow.xaml.cs`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "FileName = \"untitled.txt\"", "caption": "Code", "description": "`FileName` ingesteld op `\"untitled.txt\"`" }
+   ]
+}

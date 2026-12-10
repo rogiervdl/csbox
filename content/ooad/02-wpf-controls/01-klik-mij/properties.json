@@ -1,0 +1,7 @@
+{
+   "label": "01. Klik mij",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Button[Click]", "caption": "XAML", "description": "Button bevat Click event" }
+   ]
+}

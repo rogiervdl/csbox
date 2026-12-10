@@ -1,0 +1,10 @@
+{
+   "label": "03. Chatbox",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBox[AcceptsReturn=True]", "caption": "XAML", "description": "berichtvak moet returns accepteren" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBox[TextWrapping=Wrap]", "caption": "XAML", "description": "tekst in berichtvak moet wrappen met code `TextWrapping=\"Wrap\"`" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "ScrollViewer > TextBlock", "caption": "XAML", "description": "ScrollViewer rond TextBlock aanwezig" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "ScrollViewer[GridColumn]", "caption": "XAML", "description": "ScrollViewer bevat Grid.Column" }
+   ]
+}

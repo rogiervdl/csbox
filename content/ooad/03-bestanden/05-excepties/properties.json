@@ -1,0 +1,12 @@
+{
+   "label": "05. Excepties",
+   "type": "wpf",
+   "checkExceptions": true,
+   "tests": [
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "Directory.GetFiles(", "caption": "Code", "description": "`Directory.GetFiles()` in `MainWindow.xaml.cs`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "UnauthorizedAccessException", "caption": "Code" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "DirectoryNotFoundException", "caption": "Code" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "IOException", "caption": "Code" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "FileNotFoundException", "caption": "Code" }
+   ]
+}

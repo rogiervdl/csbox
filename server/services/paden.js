@@ -2,103 +2,108 @@
  * CSBox — paden van bestanden in een oefening
  *
  * Eén regel voor wat een geldig bestandspad is: voor de startbestanden op
- * schijf, en later voor wat een student bewaart, toevoegt of hernoemt. Een pad
- * is gebruikersinvoer, dus de regel is streng: een bestand staat in de hoofdmap
- * of in één van de vaste mappen, met een extensie die bij die map hoort. Zie
- * "Bestanden" in docs/plan-webbox.md.
+ * schijf, voor wat een student bewaart, toevoegt of hernoemt, en voor een
+ * geüploade projectmap. Een pad is gebruikersinvoer, dus de regel is streng:
+ * relatief, met /, een begrensde diepte en lengte, elk deel volgens de regel,
+ * niet in bin/ of obj/, en met een gekende extensie. Zie "Bestanden" in
+ * docs/plan-webbox.md.
  */
 
-// een segment: letters, cijfers, punt, liggend streepje en underscore, niet beginnend met een punt of _
-const SEGMENT = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
+// een deel: letters, cijfers, spatie, punt, liggend streepje en underscore, beginnend met een letter of cijfer
+const SEGMENT = /^[A-Za-z0-9][A-Za-z0-9 ._-]*$/;
 
-// een begrensde lengte
-const MAX_LENGTE = 100;
+// een begrensde diepte en lengte
+const MAX_SEGMENTEN = 6;
+const MAX_LENGTE = 200;
 
-// de bewerkbare extensies per map; '' is de hoofdmap
-const BEWERKBAAR = {
-   '': ['.cs'],
-   classes: ['.cs'],
-   files: ['.txt', '.csv', '.tsv', '.json'],
-};
+// de mappen van de build, die nooit meegaan
+const UITGESLOTEN_MAPPEN = ['bin', 'obj'];
 
-// de map met de afbeeldingen, en welke bestanden afbeeldingen zijn; die zijn alleen-lezen
-const MEDIAMAP = 'media';
-const AFBEELDING = /\.(png|jpe?g|gif|svg|webp|ico)$/i;
+// de bewerkbare extensies, en die van de alleen-lezen afbeeldingen en geluiden
+const TEKST_EXTENSIES = ['.cs', '.xaml', '.csproj', '.txt', '.csv', '.tsv', '.json'];
+const MEDIA_EXTENSIES = ['.png', '.jpg', '.jpeg', '.gif', '.bmp', '.ico', '.svg', '.webp', '.wav', '.mp3'];
 
 // de taal per extensie, voor Monaco
-const TALEN = { '.cs': 'csharp', '.txt': 'plaintext', '.csv': 'plaintext', '.tsv': 'plaintext', '.json': 'json' };
+const TALEN = { '.cs': 'csharp', '.xaml': 'xml', '.csproj': 'xml', '.txt': 'plaintext', '.csv': 'plaintext', '.tsv': 'plaintext', '.json': 'json' };
 
-// het bestand dat er altijd is
+// het bestand dat er bij een console-oefening altijd is
 const HOOFDBESTAND = 'Program.cs';
 
 /**
- * Splitst een pad in map en bestandsnaam, als het pad aan de vorm voldoet:
- * hoogstens één map diep, elk segment volgens de regel.
+ * Zegt of een pad de juiste vorm heeft: tekst van een redelijke lengte,
+ * hoogstens MAX_SEGMENTEN diep, elk deel volgens de regel, zonder spatie of
+ * punt achteraan, en niet in bin/ of obj/.
  *
- * @param {*} pad - Bv. classes/Persoon.cs
- * @returns {{map: string, naam: string}|null} De map ('' voor de hoofdmap) en de naam; of null
+ * @param {*} pad - Bv. Exercises/Layout/MarginPadding.xaml
+ * @returns {boolean}
  */
-function splits(pad) {
+function heeftVorm(pad) {
    // tekst van een redelijke lengte
-   if (typeof pad !== 'string' || pad.length === 0 || pad.length > MAX_LENGTE) return null;
+   if (typeof pad !== 'string' || pad.length === 0 || pad.length > MAX_LENGTE) return false;
 
-   // hoogstens één map diep, elk segment volgens de regel
+   // een begrensde diepte, elk deel volgens de regel
    const segmenten = pad.split('/');
-   if (segmenten.length > 2) return null;
-   if (!segmenten.every(segment => SEGMENT.test(segment))) return null;
+   if (segmenten.length > MAX_SEGMENTEN) return false;
+   if (!segmenten.every(segment => SEGMENT.test(segment) && !/[ .]$/.test(segment))) return false;
 
-   return segmenten.length === 1 ? { map: '', naam: segmenten[0] } : { map: segmenten[0], naam: segmenten[1] };
+   // niet in de mappen van de build
+   return !segmenten.slice(0, -1).some(segment => UITGESLOTEN_MAPPEN.includes(segment.toLowerCase()));
 }
 
 /**
- * Geeft de extensie van een bestandsnaam, in kleine letters.
+ * Geeft de extensie van een pad, in kleine letters.
  *
- * @param {string} naam - Bv. Persoon.cs
+ * @param {string} pad - Bv. Classes/Persoon.cs
  * @returns {string} Bv. .cs; leeg zonder extensie
  */
-function extensieVan(naam) {
+function extensieVan(pad) {
+   const naam = pad.slice(pad.lastIndexOf('/') + 1);
    const punt = naam.lastIndexOf('.');
 
    return punt === -1 ? '' : naam.slice(punt).toLowerCase();
 }
 
 /**
- * Zegt of een pad een geldig bewerkbaar bestand is: in de hoofdmap, classes/
- * of files/, met een extensie die bij die map hoort.
+ * Zegt of een pad een geldig bewerkbaar bestand is: de juiste vorm en een
+ * tekstextensie.
  *
- * @param {*} pad - Bv. classes/Persoon.cs
+ * @param {*} pad - Bv. Classes/Persoon.cs
  * @returns {boolean}
  */
 function isBewerkbaar(pad) {
-   const delen = splits(pad);
-   if (!delen) return false;
-
-   // de map moet bestaan in de vaste lijst, en de extensie erbij horen
-   const extensies = BEWERKBAAR[delen.map];
-
-   return Array.isArray(extensies) && extensies.includes(extensieVan(delen.naam));
+   return heeftVorm(pad) && TEKST_EXTENSIES.includes(extensieVan(pad));
 }
 
 /**
- * Zegt of een pad een geldige afbeelding in media/ is.
+ * Zegt of een pad een geldige afbeelding of een geldig geluid is: de juiste
+ * vorm en een media-extensie.
  *
- * @param {*} pad - Bv. media/logo.png
+ * @param {*} pad - Bv. Media/logo.png
  * @returns {boolean}
  */
 function isMedia(pad) {
-   const delen = splits(pad);
+   return heeftVorm(pad) && MEDIA_EXTENSIES.includes(extensieVan(pad));
+}
 
-   return delen !== null && delen.map === MEDIAMAP && AFBEELDING.test(delen.naam);
+/**
+ * Zegt of een bewerkbaar bestand een gegevensbestand is dat het programma kan
+ * inlezen: geen code en geen project.
+ *
+ * @param {string} pad - Bv. Files/data.csv
+ * @returns {boolean}
+ */
+function isGegevens(pad) {
+   return ['.txt', '.csv', '.tsv', '.json'].includes(extensieVan(pad));
 }
 
 /**
  * Geeft de taal van een bestand volgens zijn extensie.
  *
- * @param {string} pad - Bv. classes/Persoon.cs
- * @returns {string|null} csharp, plaintext of json; null bij een onbekende extensie
+ * @param {string} pad - Bv. Classes/Persoon.cs
+ * @returns {string|null} csharp, xml, plaintext of json; null bij een onbekende extensie
  */
 function taalVan(pad) {
    return TALEN[extensieVan(pad)] ?? null;
 }
 
-module.exports = { isBewerkbaar, isMedia, taalVan, HOOFDBESTAND };
+module.exports = { isBewerkbaar, isMedia, isGegevens, taalVan, HOOFDBESTAND };

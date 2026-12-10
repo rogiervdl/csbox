@@ -1,0 +1,12 @@
+{
+   "label": "12. OXO",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Button[Click=\"OxoButton_Click\"]", "count": 9, "caption": "XAML", "description": "de 9 buttons gebruiken dezelfde handler `OxoButton_Click`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "OxoButton_Click(object sender", "caption": "Code", "description": "event handler `OxoButton_Click`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "(Button)sender", "caption": "Code", "description": "de geklikte button opvragen via `sender`" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "\"X\"", "caption": "Code", "description": "een X tonen" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "\"O\"", "caption": "Code", "description": "een O tonen" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": ".IsEnabled = false", "caption": "Code", "description": "de geklikte button disablen" }
+   ]
+}

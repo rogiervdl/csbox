@@ -48,7 +48,8 @@ while (true)
     WriteCompileResult(request.Type switch
     {
         "syntax" => CheckSyntax(ParseFiles(request.Files)),
-        "test" => CompileAndTest(request.Files, request.Sources ?? [], request.Tests ?? []),
+        "test" => CompileAndTest(request.Files, request.Sources ?? [], request.Tests ?? [], request.CheckExceptions ?? false, request.PureMethods),
+        "wpftest" => TestWpf(request.Files, request.Tests ?? [], request.CheckExceptions ?? false, request.PureMethods),
         _ => CompileCode(request.Files),
     });
 }
@@ -58,30 +59,65 @@ while (true)
 /// <summary>
 /// Compileert de bronbestanden en controleert, als dat lukt, de stijl van de
 /// bestanden zoals de student ze schreef (sources), zonder de omzettingen van
-/// de server. Zonder stijlfouten lopen de C#-tests, en gaat de DLL mee terug
-/// voor de console-tests; met stijlfouten komen enkel die terug.
+/// de server. Met een stijlfout (error) komen enkel de stijlmeldingen terug;
+/// anders lopen de C#-tests, en gaan de DLL voor de console-tests en de
+/// stijlwaarschuwingen mee terug.
 /// </summary>
-static CompileResult CompileAndTest(List<SourceFile> files, List<SourceFile> sources, List<CsTest> tests)
+static CompileResult CompileAndTest(List<SourceFile> files, List<SourceFile> sources, List<CsTest> tests, bool checkExceptions, List<string>? pureMethods)
 {
     // compileren; bij fouten geen stijlcontrole en geen tests
     CompileResult compiled = CompileCode(files);
     if (compiled.Dll == null) return compiled;
 
-    // de stijl van de oorspronkelijke bestanden; bij stijlfouten geen tests, en een fout in de controle zelf houdt de tests niet tegen
+    // de stijl van de oorspronkelijke bestanden; een fout in de controle zelf houdt de tests niet tegen
     List<SyntaxTree> trees = ParseFiles(sources);
     List<RunError> style = [];
     try
     {
-        style = StijlControle.Controleer(trees, GetReferences());
+        style = StijlControle.Controleer(trees, GetReferences(), checkExceptions, pureMethods);
     }
     catch (Exception ex)
     {
         Console.Error.WriteLine($"Stijlcontrole mislukt: {ex.Message}");
     }
-    if (style.Count > 0) return new CompileResult(null, [], Style: style);
 
-    // de tests op de oorspronkelijke bestanden
-    return compiled with { Tests = CsTests.Run(trees, tests) };
+    // met een stijlfout geen tests
+    if (style.Any(melding => melding.Severity == "error")) return new CompileResult(null, [], Style: style);
+
+    // de tests op de oorspronkelijke bestanden, met de waarschuwingen erbij
+    return compiled with { Tests = CsTests.Run(trees, tests), Style = style };
+}
+
+/// <summary>
+/// De stijlcontrole en de C#-tests op de .cs-bestanden van een WPF-project,
+/// zonder te compileren: de student bouwt en voert het project uit in Visual
+/// Studio. App.xaml.cs en AssemblyInfo.cs vallen buiten de stijlcontrole.
+/// Met een stijlfout (error) komen enkel de stijlmeldingen terug.
+/// </summary>
+static CompileResult TestWpf(List<SourceFile> files, List<CsTest> tests, bool checkExceptions, List<string>? pureMethods)
+{
+    // de syntax; bij parseerfouten geen stijlcontrole en geen tests
+    List<SyntaxTree> trees = ParseFiles(files);
+    CompileResult syntax = CheckSyntax(trees);
+    if (syntax.Errors.Any(error => error.Severity == "error")) return syntax;
+
+    // de stijl van de bestanden van de student; een fout in de controle zelf houdt de tests niet tegen
+    List<SyntaxTree> eigen = trees.Where(tree => Path.GetFileName(tree.FilePath) is not ("App.xaml.cs" or "AssemblyInfo.cs")).ToList();
+    List<RunError> style = [];
+    try
+    {
+        style = StijlControle.Controleer(eigen, GetReferences(), checkExceptions, pureMethods);
+    }
+    catch (Exception ex)
+    {
+        Console.Error.WriteLine($"Stijlcontrole mislukt: {ex.Message}");
+    }
+
+    // met een stijlfout geen tests
+    if (style.Any(melding => melding.Severity == "error")) return new CompileResult(null, [], Style: style);
+
+    // de tests, met de waarschuwingen erbij
+    return new CompileResult(null, [], CsTests.Run(trees, tests), style);
 }
 
 // ── Compileren ────────────────────────────────────────────────────────────────
@@ -193,8 +229,9 @@ static List<MetadataReference> GetReferences()
 static List<SyntaxTree> ParseFiles(List<SourceFile> files)
 {
     CSharpParseOptions parseOptions = CSharpParseOptions.Default.WithLanguageVersion(LanguageVersion.Preview);
+    // zonder BOM (Visual Studio zet die vooraan), anders lijkt de eerste regel anders in te springen
     return files
-        .Select(file => CSharpSyntaxTree.ParseText(file.Code ?? "", parseOptions, path: file.Path ?? ""))
+        .Select(file => CSharpSyntaxTree.ParseText((file.Code ?? "").TrimStart('﻿'), parseOptions, path: file.Path ?? ""))
         .ToList();
 }
 
@@ -229,7 +266,7 @@ void WriteCompileResult(CompileResult result)
     Console.Out.Flush();
 }
 
-record RunRequest(string? Type, List<SourceFile>? Files, List<SourceFile>? Sources, List<CsTest>? Tests);
+record RunRequest(string? Type, List<SourceFile>? Files, List<SourceFile>? Sources, List<CsTest>? Tests, bool? CheckExceptions, List<string>? PureMethods);
 record SourceFile(string? Path, string? Code);
 record RunError(string? File, int Line, int Col, string Severity, string Message);
 record CompileResult(string? Dll, List<RunError> Errors, List<CsTestResult>? Tests = null, List<RunError>? Style = null);

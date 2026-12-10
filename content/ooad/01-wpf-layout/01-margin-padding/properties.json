@@ -1,0 +1,13 @@
+{
+   "label": "01. Margin & Padding",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Button[Padding*=\"8,3\"]", "caption": "XAML", "description": "padding 8px links/rechts, 3px boven/onder op buttons" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Button[Padding*=\"8\"][Padding*=\"3\"]", "caption": "XAML", "description": "buttons met padding 8px links/rechts, 3px boven/onder" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Button[Margin*=\"30\"][Margin*=\"20\"]", "contains": "Eerste", "caption": "XAML", "description": "eerste button Margin 30,20" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Button[Margin*=\"200\"][Margin*=\"50\"]", "contains": "Tweede", "caption": "XAML", "description": "tweede button Margin 200,50" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock[Margin*=\"20\"][Margin*=\"10\"]", "contains": "Welkom", "caption": "XAML", "description": "titel margin 20 rondom, 10 onder" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock[Padding=\"10\"]", "contains": "fransche", "caption": "XAML", "description": "tekst padding 10px" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock[Margin*=\"40\"][Margin*=\"20\"]", "contains": "opmerking", "caption": "XAML", "description": "opmerking margin 40 links, 20 van tekst, 10 onder" }
+   ]
+}

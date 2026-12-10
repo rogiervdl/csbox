@@ -45,13 +45,15 @@ static class CsTests
     /// </summary>
     static CsTestResult RunTest(CsTest test, List<TypeDeclarationSyntax> types, List<EnumDeclarationSyntax> enums, List<SyntaxNode> roots)
     {
-        // de testen zonder klasse
+        // de testen zonder klasse; met file enkel op dat bestand
+        List<SyntaxNode> inBestand = string.IsNullOrEmpty(test.File) ? roots : roots.Where(root => MatchesName(test.File, Path.GetFileName(root.SyntaxTree.FilePath))).ToList();
+        string waar = string.IsNullOrEmpty(test.File) ? "de code" : $"`{Leesbaar(test.File)}`";
         switch (test.Assert)
         {
             case "csClassExists": return ClassExists(test, types);
             case "csEnumExists": return EnumExists(test, enums);
-            case "csContainsText" when string.IsNullOrEmpty(test.Class): return ContainsText(test, roots, "de code");
-            case "csNotContainsText" when string.IsNullOrEmpty(test.Class): return NotContainsText(test, roots, "de code");
+            case "csContainsText" when string.IsNullOrEmpty(test.Class): return ContainsText(test, inBestand, waar);
+            case "csNotContainsText" when string.IsNullOrEmpty(test.Class): return NotContainsText(test, inBestand, waar);
         }
 
         // de testen op een klasse: zonder die klasse falen ze meteen
@@ -493,6 +495,7 @@ record CsTest(
     string? Assert,
     string? Name,
     string? Class,
+    string? File,
     string? Base,
     string? Description,
     string? ReturnType,
