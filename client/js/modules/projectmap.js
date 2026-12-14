@@ -25,7 +25,7 @@ const MAX_TEKST = 1024 * 1024;
 const MAX_MEDIA = 500;
 
 // de extensies die meegaan als hun naam aan de regel voldoet; een andere naam wordt gemeld
-const GEKENDE_EXTENSIE = /\.(cs|xaml|csproj|txt|csv|tsv|json|png|jpe?g|gif|bmp|ico|svg|webp|wav|mp3)$/i;
+const GEKENDE_EXTENSIE = /\.(cs|xaml|csproj|txt|csv|tsv|json|sql|png|jpe?g|gif|bmp|ico|svg|webp|wav|mp3)$/i;
 
 // de mappen die niet meegaan
 const UITGESLOTEN_MAPPEN = ['bin', 'obj'];

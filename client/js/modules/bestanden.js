@@ -33,13 +33,13 @@ const MAX_LENGTE = 200;
 const UITGESLOTEN_MAPPEN = ['bin', 'obj'];
 
 // de bewerkbare extensies in een project, de eerste is de standaard
-const TEKST_EXTENSIES = ['.cs', '.xaml', '.csproj', '.txt', '.csv', '.tsv', '.json'];
+const TEKST_EXTENSIES = ['.cs', '.xaml', '.csproj', '.txt', '.csv', '.tsv', '.json', '.sql'];
 
 // de bewerkbare extensies per vaste map; '' is de hoofdmap, met Program.cs en het projectbestand
 const BEWERKBAAR = {
    '': ['.cs', '.csproj'],
    Classes: ['.cs'],
-   Files: ['.txt', '.csv', '.tsv', '.json'],
+   Files: ['.txt', '.csv', '.tsv', '.json', '.sql'],
 };
 
 // de vaste mappen, altijd zichtbaar in de boom, en die waarin de student bestanden kan toevoegen
@@ -54,7 +54,7 @@ const AFBEELDING = /\.(png|jpe?g|gif|bmp|svg|webp|ico)$/i;
 const GELUID = /\.(wav|mp3)$/i;
 
 // de taal van Monaco per extensie
-const TALEN = { '.cs': 'csharp', '.xaml': 'xml', '.csproj': 'xml', '.txt': 'plaintext', '.csv': 'plaintext', '.tsv': 'plaintext', '.json': 'json' };
+const TALEN = { '.cs': 'csharp', '.xaml': 'xml', '.csproj': 'xml', '.txt': 'plaintext', '.csv': 'plaintext', '.tsv': 'plaintext', '.json': 'json', '.sql': 'sql' };
 
 // de modellen per pad, in de volgorde van het laden
 let modellen = new Map();
@@ -185,7 +185,7 @@ function isProject() {
  * Geeft de taal van Monaco voor een pad, volgens de extensie.
  *
  * @param {string} pad
- * @returns {string} csharp, json of plaintext
+ * @returns {string} csharp, json, sql of plaintext
  */
 function taalVan(pad) {
    return TALEN[extensieVan(pad)] ?? 'plaintext';

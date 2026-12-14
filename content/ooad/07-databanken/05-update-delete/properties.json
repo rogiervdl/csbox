@@ -1,0 +1,11 @@
+{
+   "label": "05. Update en delete",
+   "tests": [
+      { "assert": "csMethodExists", "class": "Taak", "name": "UpdateInDb", "modifiers": ["public"], "paramTypes": [], "returnType": "void", "caption": "Code" },
+      { "assert": "csMethodExists", "class": "Taak", "name": "DeleteFromDb", "modifiers": ["public"], "paramTypes": [], "returnType": "void", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Taak", "contains": "ExecuteNonQuery(", "min": 2, "description": "beide methodes voeren hun query uit met `ExecuteNonQuery`", "caption": "Code" },
+      { "assert": "consoleContains", "input": ["2", "4"], "contains": "/Na de wijzigingen:\\s+1\\. \\[ \\] Boodschappen doen\\s+2\\. \\[x\\] Verslag schrijven/", "description": "taak 2 is afgevinkt, de andere taken niet", "points": 2, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "input": ["2", "4"], "contains": "/Na de wijzigingen:\\s+1\\. .+\\s+2\\. .+\\s+3\\. \\[x\\] Fiets herstellen\\s+5\\. \\[ \\] Belastingaangifte indienen/", "description": "taak 4 is verwijderd, de andere taken niet", "points": 2, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "input": ["5", "1"], "contains": "/Na de wijzigingen:\\s+2\\. \\[ \\] Verslag schrijven[\\s\\S]*5\\. \\[x\\] Belastingaangifte indienen/", "description": "ook met andere id's: taak 5 afgevinkt en taak 1 verwijderd", "points": 2, "caption": "Uitvoer" }
+   ]
+}

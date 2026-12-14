@@ -1,5 +1,5 @@
 /*
- * CSBox — Express-server
+ * CSBox â€” Express-server
  *
  * Serveert de statische client uit client/, de WASM-runtime, de API onder /api
  * en de WebSocket voor uitvoering op de server.
@@ -19,7 +19,7 @@ const runner = require('./server/services/runner');
 const uitvoering = require('./server/services/uitvoering');
 
 // de gepubliceerde WASM-runtime (na: dotnet publish wasm-host/ -c Release)
-const WASM_DIST = path.join(__dirname, 'wasm-host', 'bin', 'Release', 'net10.0', 'browser-wasm', 'AppBundle', '_framework');
+const WASM_DIST = path.join(__dirname, 'wasm-host', 'bin', 'publish', 'wwwroot', '_framework');
 
 const app = express();
 
@@ -39,7 +39,7 @@ app.use(function (req, res, next) {
    next();
 });
 
-// de API; een geüploade projectmap mag 1 MB tekst bevatten, met de JSON errond iets meer
+// de API; een geÃ¼ploade projectmap mag 1 MB tekst bevatten, met de JSON errond iets meer
 app.use(express.json({ limit: '2mb' }));
 app.use('/api/content', contentRoutes);
 app.use('/api/compile', compileRoutes);
@@ -88,7 +88,7 @@ async function start() {
    const poort = process.env.PORT || 3003;
    const server = app.listen(poort, function () {
       console.log(`CSBox draait op http://localhost:${poort}`);
-      if (!fs.existsSync(WASM_DIST)) console.warn('⚠ WASM dist niet gevonden. Voer uit: dotnet publish wasm-host/ -c Release');
+      if (!fs.existsSync(WASM_DIST)) console.warn('âš  WASM dist niet gevonden. Voer uit: dotnet publish wasm-host/ -c Release');
    });
    uitvoering.koppel(server);
 }

@@ -1,0 +1,11 @@
+{
+   "label": "06. Relaties",
+   "tests": [
+      { "assert": "csMethodExists", "class": "Speler", "name": "GetByTeamId", "modifiers": ["static"], "paramTypes": ["int"], "returnType": "List<Speler>", "caption": "Code" },
+      { "assert": "csMethodExists", "class": "Team", "name": "DeleteFromDb", "modifiers": ["public"], "paramTypes": [], "returnType": "void", "caption": "Code" },
+      { "assert": "consoleContains", "input": ["2"], "contains": "/De Kangoeroes\\s+4 - Lotte\\s+7 - Jens\\s+10 - Sara\\s+De Zeehonden\\s+1 - Tom\\s+9 - Nina\\s+De Panters\\s+5 - Emma\\s+8 - Lucas\\s+11 - Wout/", "description": "elk team toont zijn eigen spelers, volgens rugnummer", "points": 2, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "input": ["2"], "contains": "/Na het verwijderen:\\s+De Kangoeroes\\s+4 - Lotte\\s+7 - Jens\\s+10 - Sara\\s+De Panters\\s+5 - Emma/", "description": "team 2 is verwijderd, de andere teams niet", "points": 2, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "input": ["2"], "contains": "Spelers van team 2 in de databank: 0", "description": "de spelers van het team zijn mee verwijderd", "points": 2, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "input": ["3"], "contains": "/Na het verwijderen:\\s+De Kangoeroes\\s+4 - Lotte\\s+7 - Jens\\s+10 - Sara\\s+De Zeehonden\\s+1 - Tom\\s+9 - Nina\\s+Spelers van team 3 in de databank: 0/", "description": "ook met een ander team: team 3 en zijn spelers zijn verwijderd", "caption": "Uitvoer" }
+   ]
+}

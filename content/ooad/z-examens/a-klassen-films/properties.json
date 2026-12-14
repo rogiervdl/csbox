@@ -1,0 +1,28 @@
+{
+   "label": "A.Klassen.Code: films",
+   "tests": [
+      { "assert": "csPropertyExists", "class": "Regisseur", "name": "Naam", "types": ["string"], "isAuto": true, "points": 0.25, "caption": "Regisseur" },
+      { "assert": "csContainsText", "class": "Regisseur", "contains": "\"onbekend\"", "points": 0.25, "caption": "Regisseur", "description": "Naam heeft standaardwaarde \"onbekend\"" },
+      { "assert": "csPropertyExists", "class": "Regisseur", "name": "GeboorteJaar", "types": ["int"], "points": 0.5, "caption": "Regisseur" },
+      { "assert": "csSetterThrowsException", "class": "Regisseur", "name": "GeboorteJaar", "points": 1, "caption": "Regisseur", "description": "GeboorteJaar gooit een ArgumentException bij een ongeldige waarde" },
+      { "assert": "csConstructorExists", "class": "Regisseur", "paramTypes": [], "points": 0.75, "caption": "Regisseur", "description": "constructor Regisseur()" },
+      { "assert": "csConstructorExists", "class": "Regisseur", "paramTypes": ["string", "int"], "points": 0.75, "caption": "Regisseur", "description": "constructor Regisseur(string, int)" },
+      { "assert": "consoleContains", "contains": "Inception → Christopher Nolan (1970)", "points": 0.25, "caption": "Uitvoer", "description": "ToString van Regisseur met geboortejaar" },
+      { "assert": "consoleContains", "contains": "Korte test → onbekend", "points": 0.25, "caption": "Uitvoer", "description": "ToString van Regisseur zonder geboortejaar" },
+      { "assert": "csPropertyExists", "class": "Film", "name": "Titel", "types": ["string"], "isAuto": true, "points": 0.25, "caption": "Film" },
+      { "assert": "csContainsText", "class": "Film", "contains": "\"naamloos\"", "points": 0.25, "caption": "Film", "description": "Titel heeft standaardwaarde \"naamloos\"" },
+      { "assert": "csPropertyExists", "class": "Film", "name": "Score", "types": ["int"], "points": 0.25, "caption": "Film" },
+      { "assert": "csSetterThrowsException", "class": "Film", "name": "Score", "points": 0.75, "caption": "Film", "description": "Score gooit een ArgumentException bij een ongeldige waarde" },
+      { "assert": "csPropertyExists", "class": "Film", "name": "Quotering", "types": ["string"], "accessors": ["get"], "points": 0.5, "caption": "Film" },
+      { "assert": "consoleContains", "contains": "88/100 (uitstekend)", "points": 0.25, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "69/100 (goed)", "points": 0.25, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "45/100 (matig)", "points": 0.25, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "22/100 (zwak)", "points": 0.25, "caption": "Uitvoer" },
+      { "assert": "csPropertyExists", "class": "Film", "name": "Regisseur", "types": ["Regisseur"], "points": 0.5, "caption": "Film" },
+      { "assert": "consoleContains", "contains": "door Christopher Nolan (1970)", "points": 0.5, "caption": "Uitvoer", "description": "Film.ToString() gebruikt de ToString() van de regisseur" },
+      { "assert": "csConstructorExists", "class": "Film", "paramTypes": ["string", "int", "Regisseur"], "points": 0.5, "caption": "Film", "description": "constructor Film(string, int, Regisseur)" },
+      { "assert": "csConstructorExists", "class": "Film", "paramTypes": ["string", "int"], "points": 0.5, "caption": "Film", "description": "constructor Film(string, int)" },
+      { "assert": "csContainsText", "class": "Film", "contains": "/:\\s*this\\s*\\(/", "points": 0.5, "caption": "Film", "description": "constructor roept een andere constructor aan via :this(...)" },
+      { "assert": "consoleContains", "contains": "Inception — 88/100 (uitstekend) — door Christopher Nolan (1970)", "points": 0.5, "caption": "Uitvoer", "description": "ToString van Film" }
+   ]
+}

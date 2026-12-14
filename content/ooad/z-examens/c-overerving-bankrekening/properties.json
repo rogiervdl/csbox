@@ -1,0 +1,29 @@
+{
+   "label": "C.Overerving.Code: bankrekening",
+   "tests": [
+      { "assert": "csClassExists", "name": "Rekening", "modifiers": ["abstract"], "points": 0.5, "caption": "Rekening" },
+      { "assert": "csPropertyExists", "class": "Rekening", "name": "Nummer", "types": ["string"], "points": 0.25, "caption": "Rekening" },
+      { "assert": "csPropertyExists", "class": "Rekening", "name": "Saldo", "types": ["decimal"], "points": 0.25, "caption": "Rekening" },
+      { "assert": "csConstructorExists", "class": "Rekening", "paramTypes": ["string", "decimal"], "points": 0.5, "caption": "Rekening", "description": "constructor Rekening(string, decimal)" },
+      { "assert": "csPropertyExists", "class": "Rekening", "name": "Soort", "types": ["string"], "modifiers": ["abstract"], "accessors": ["get"], "points": 0.5, "caption": "Rekening" },
+      { "assert": "csMethodExists", "class": "Rekening", "name": "Storten", "paramTypes": ["decimal"], "points": 0.5, "caption": "Rekening" },
+      { "assert": "csMethodExists", "class": "Rekening", "name": "Afhalen", "modifiers": ["virtual"], "paramTypes": ["decimal"], "returnType": "bool", "points": 0.5, "caption": "Rekening" },
+      { "assert": "consoleContains", "contains": "Spaarrekening haalt €1500,00 af: geweigerd", "points": 0.5, "caption": "Uitvoer", "description": "afhalen zonder genoeg saldo wordt geweigerd" },
+      { "assert": "consoleContains", "contains": "BE20-0012-3456-7890 (zichtrekening): €500,00", "points": 0.5, "caption": "Uitvoer", "description": "ToString van Rekening" },
+      { "assert": "consoleContains", "contains": "BE44-9876-5432-1098 (spaarrekening): €1000,00", "points": 0.5, "caption": "Uitvoer", "description": "ToString van Rekening" },
+      { "assert": "csClassExists", "name": "Zichtrekening", "base": "Rekening", "points": 0.25, "caption": "Zichtrekening" },
+      { "assert": "csPropertyExists", "class": "Zichtrekening", "name": "Kredietlimiet", "types": ["decimal"], "points": 0.25, "caption": "Zichtrekening" },
+      { "assert": "csContainsText", "class": "Zichtrekening", "contains": "/:\\s*base\\s*\\(/", "points": 0.5, "caption": "Zichtrekening", "description": "constructor roept de basisconstructor aan via :base(...)" },
+      { "assert": "csPropertyExists", "class": "Zichtrekening", "name": "Soort", "types": ["string"], "modifiers": ["override"], "points": 0.5, "caption": "Zichtrekening" },
+      { "assert": "csMethodExists", "class": "Zichtrekening", "name": "Afhalen", "modifiers": ["override"], "points": 0.5, "caption": "Zichtrekening" },
+      { "assert": "consoleContains", "contains": "Zichtrekening haalt €700,00 af: gelukt", "points": 0.5, "caption": "Uitvoer", "description": "afhalen binnen de kredietlimiet" },
+      { "assert": "consoleContains", "contains": "(zichtrekening): €-200,00", "points": 0.5, "caption": "Uitvoer", "description": "saldo zakt onder nul" },
+      { "assert": "csClassExists", "name": "Spaarrekening", "base": "Rekening", "points": 0.25, "caption": "Spaarrekening" },
+      { "assert": "csPropertyExists", "class": "Spaarrekening", "name": "Rentevoet", "types": ["decimal"], "points": 0.25, "caption": "Spaarrekening" },
+      { "assert": "csContainsText", "class": "Spaarrekening", "contains": "/:\\s*base\\s*\\(/", "points": 0.5, "caption": "Spaarrekening", "description": "constructor roept de basisconstructor aan via :base(...)" },
+      { "assert": "csPropertyExists", "class": "Spaarrekening", "name": "Soort", "types": ["string"], "modifiers": ["override"], "points": 0.5, "caption": "Spaarrekening" },
+      { "assert": "csNotContainsText", "class": "Spaarrekening", "contains": "Afhalen", "points": 0.5, "caption": "Spaarrekening", "description": "Spaarrekening overschrijft Afhalen() niet" },
+      { "assert": "csMethodExists", "class": "Spaarrekening", "name": "VoegRenteToe", "points": 0.25, "caption": "Spaarrekening" },
+      { "assert": "consoleContains", "contains": "(spaarrekening): €1020,00", "points": 0.25, "caption": "Uitvoer", "description": "rente toegevoegd" }
+   ]
+}

@@ -20,11 +20,11 @@ const MAX_LENGTE = 200;
 const UITGESLOTEN_MAPPEN = ['bin', 'obj'];
 
 // de bewerkbare extensies, en die van de alleen-lezen afbeeldingen en geluiden
-const TEKST_EXTENSIES = ['.cs', '.xaml', '.csproj', '.txt', '.csv', '.tsv', '.json'];
+const TEKST_EXTENSIES = ['.cs', '.xaml', '.csproj', '.txt', '.csv', '.tsv', '.json', '.sql'];
 const MEDIA_EXTENSIES = ['.png', '.jpg', '.jpeg', '.gif', '.bmp', '.ico', '.svg', '.webp', '.wav', '.mp3'];
 
 // de taal per extensie, voor Monaco
-const TALEN = { '.cs': 'csharp', '.xaml': 'xml', '.csproj': 'xml', '.txt': 'plaintext', '.csv': 'plaintext', '.tsv': 'plaintext', '.json': 'json' };
+const TALEN = { '.cs': 'csharp', '.xaml': 'xml', '.csproj': 'xml', '.txt': 'plaintext', '.csv': 'plaintext', '.tsv': 'plaintext', '.json': 'json', '.sql': 'sql' };
 
 // het bestand dat er bij een console-oefening altijd is
 const HOOFDBESTAND = 'Program.cs';
@@ -93,14 +93,14 @@ function isMedia(pad) {
  * @returns {boolean}
  */
 function isGegevens(pad) {
-   return ['.txt', '.csv', '.tsv', '.json'].includes(extensieVan(pad));
+   return ['.txt', '.csv', '.tsv', '.json', '.sql'].includes(extensieVan(pad));
 }
 
 /**
  * Geeft de taal van een bestand volgens zijn extensie.
  *
  * @param {string} pad - Bv. Classes/Persoon.cs
- * @returns {string|null} csharp, xml, plaintext of json; null bij een onbekende extensie
+ * @returns {string|null} csharp, xml, plaintext, json of sql; null bij een onbekende extensie
  */
 function taalVan(pad) {
    return TALEN[extensieVan(pad)] ?? null;

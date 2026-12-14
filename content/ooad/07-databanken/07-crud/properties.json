@@ -1,0 +1,15 @@
+{
+   "label": "07. CRUD",
+   "tests": [
+      { "assert": "csMethodExists", "class": "Vak", "name": "GetAll", "modifiers": ["static"], "paramTypes": [], "returnType": "List<Vak>", "caption": "Code" },
+      { "assert": "csMethodExists", "class": "Vak", "name": "GetById", "modifiers": ["static"], "paramTypes": ["int"], "caption": "Code" },
+      { "assert": "csMethodExists", "class": "Vak", "name": "InsertInDb", "modifiers": ["public"], "paramTypes": [], "returnType": "void", "caption": "Code" },
+      { "assert": "csMethodExists", "class": "Vak", "name": "UpdateInDb", "modifiers": ["public"], "paramTypes": [], "returnType": "void", "caption": "Code" },
+      { "assert": "csMethodExists", "class": "Vak", "name": "DeleteFromDb", "modifiers": ["public"], "paramTypes": [], "returnType": "void", "caption": "Code" },
+      { "assert": "consoleContains", "input": ["1", "0"], "contains": "/5\\. Communicatie \\(3 SP\\) - docent onbekend\\s+2\\. Databanken \\(6 SP\\) - Koen Vermeulen\\s+1\\. Programmeren \\(6 SP\\) - An Janssens\\s+3\\. Web Development \\(6 SP\\) - docent onbekend\\s+4\\. Wiskunde \\(4 SP\\) - Els Wouters/", "description": "keuze 1 toont alle vakken, alfabetisch op naam", "points": 2, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "input": ["2", "Netwerken", "5", "", "1", "0"], "contains": "/Vak toegevoegd met id 6\\.[\\s\\S]*Databanken \\(6 SP\\) - Koen Vermeulen\\s+6\\. Netwerken \\(5 SP\\) - docent onbekend\\s+1\\. Programmeren/", "description": "keuze 2 voegt een vak toe, ook zonder docent", "points": 2, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "input": ["3", "4", "5", "1", "0"], "contains": "/Vak aangepast\\.[\\s\\S]*2\\. Databanken \\(6 SP\\) - Koen Vermeulen\\s+1\\. Programmeren \\(6 SP\\)[\\s\\S]*4\\. Wiskunde \\(5 SP\\) - Els Wouters/", "description": "keuze 3 past de studiepunten van enkel dat vak aan", "points": 2, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "input": ["4", "3", "1", "0"], "contains": "/Vak verwijderd\\.[\\s\\S]*1\\. Programmeren \\(6 SP\\) - An Janssens\\s+4\\. Wiskunde/", "description": "keuze 4 verwijdert enkel dat vak", "points": 2, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "input": ["3", "99", "4", "99", "0"], "contains": "/Geen vak met die id\\.[\\s\\S]*Geen vak met die id\\./", "description": "een onbestaande id geeft bij keuze 3 en 4 een melding", "caption": "Uitvoer" }
+   ]
+}

@@ -1,0 +1,11 @@
+{
+   "label": "04. Insert",
+   "tests": [
+      { "assert": "csMethodExists", "class": "Contact", "name": "InsertInDb", "modifiers": ["public"], "paramTypes": [], "returnType": "void", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Contact", "contains": "ExecuteScalar(", "description": "de nieuwe id wordt opgehaald met `ExecuteScalar`", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Contact", "contains": "AddWithValue(", "min": 3, "description": "de waarden worden meegegeven met `AddWithValue`", "caption": "Code" },
+      { "assert": "consoleContains", "input": ["Mieke D'hondt", "mieke.dhondt@mail.be", "0499 11 22 33"], "contains": "Contact toegevoegd met id 4.", "description": "het nieuwe contact krijgt id 4", "points": 2, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "input": ["Mieke D'hondt", "mieke.dhondt@mail.be", "0499 11 22 33"], "contains": "/4 contacten:[\\s\\S]*Mieke D'hondt \\(mieke\\.dhondt@mail\\.be\\) - 0499 11 22 33/", "description": "het contact staat in de databank, ook met een `'` in de naam", "points": 2, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "input": ["Mieke D'hondt", "mieke.dhondt@mail.be", ""], "contains": "Mieke D'hondt (mieke.dhondt@mail.be) - geen telefoon", "description": "een lege telefoon wordt `NULL` in de databank (`DBNull.Value`)", "points": 2, "caption": "Uitvoer" }
+   ]
+}

@@ -1,0 +1,22 @@
+{
+   "label": "B.StaticEnum.Code: sportclubleden",
+   "tests": [
+      { "assert": "csEnumExists", "name": "Lidtype", "values": ["Junior", "Senior", "Veteraan"], "points": 0.5, "caption": "Lidtype" },
+      { "assert": "csPropertyExists", "class": "Lid", "name": "AantalActief", "types": ["int"], "modifiers": ["static"], "accessors": ["get", "private set"], "points": 1.5, "caption": "Lid" },
+      { "assert": "csMethodExists", "class": "Lid", "name": "BerekenKortingsPercentage", "modifiers": ["static"], "paramTypes": ["Lidtype"], "returnType": "int", "points": 1, "caption": "Lid" },
+      { "assert": "csPropertyExists", "class": "Lid", "name": "Naam", "types": ["string"], "points": 0.25, "caption": "Lid" },
+      { "assert": "csPropertyExists", "class": "Lid", "name": "Lidtype", "types": ["Lidtype"], "points": 0.25, "caption": "Lid" },
+      { "assert": "csPropertyExists", "class": "Lid", "name": "IsActief", "types": ["bool"], "points": 0.25, "caption": "Lid" },
+      { "assert": "csNotContainsText", "class": "Lid", "contains": "/static[^;{]*\\b(Naam|Lidtype|IsActief)\\s*\\{/", "points": 0.25, "caption": "Lid", "description": "Naam, Lidtype, IsActief zijn niet static" },
+      { "assert": "csPropertyExists", "class": "Lid", "name": "IsActief", "types": ["bool"], "accessors": ["get", "private set"], "points": 0.25, "caption": "Lid" },
+      { "assert": "csContainsText", "class": "Lid", "contains": "/IsActief\\s*\\{[^}]*\\}\\s*=\\s*true/", "points": 0.25, "caption": "Lid", "description": "IsActief heeft standaardwaarde true" },
+      { "assert": "consoleContains", "contains": "Actief: 5", "points": 1, "caption": "Uitvoer", "description": "de constructor verhoogt AantalActief" },
+      { "assert": "consoleContains", "contains": "Korting Junior: 50%", "points": 0.5, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Korting Senior: 10%", "points": 0.5, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Korting Veteraan: 30%", "points": 0.5, "caption": "Uitvoer" },
+      { "assert": "csMethodExists", "class": "Lid", "name": "Deactiveer", "points": 0.5, "caption": "Lid" },
+      { "assert": "consoleContains", "contains": "Actief na wijzigingen: 3", "points": 1.5, "caption": "Uitvoer", "description": "Deactiveer() verlaagt AantalActief, maar niet als het lid al inactief is" },
+      { "assert": "consoleContains", "contains": "Jana Peeters | Senior | actief", "points": 0.5, "caption": "Uitvoer", "description": "ToString van een actief lid" },
+      { "assert": "consoleContains", "contains": "Mathis Dubois | Junior | inactief", "points": 0.5, "caption": "Uitvoer", "description": "ToString van een inactief lid" }
+   ]
+}

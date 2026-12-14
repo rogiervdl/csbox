@@ -21,6 +21,10 @@ var jsonOptions = new JsonSerializerOptions
 // CompileCode als referenties meegeeft
 try { await CSharpScript.RunAsync("", ScriptOptions.Default); } catch { }
 
+// laad ook Microsoft.Data.Sqlite (met System.Data.Common), zodat de studenten
+// SqliteConnection en co. kunnen gebruiken; de runner zelf opent geen databank
+_ = typeof(Microsoft.Data.Sqlite.SqliteConnection).Assembly;
+
 // laad de analyzers van de stijlcontrole alvast
 try { StijlControle.Warmop(); } catch (Exception ex) { Console.Error.WriteLine($"Stijlcontrole niet geladen: {ex.Message}"); }
 

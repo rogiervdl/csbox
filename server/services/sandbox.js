@@ -30,6 +30,13 @@ const RUNTIMECONFIG = JSON.stringify({
    },
 }, null, 2);
 
+// SQLite voor programma's die Microsoft.Data.Sqlite gebruiken: de DLL's en de native bibliotheek uit runner-bin
+const RUNNER_BIN = path.resolve(__dirname, '..', '..', 'runner-bin');
+const SQLITE_DLLS = ['Microsoft.Data.Sqlite.dll', 'SQLitePCLRaw.core.dll', 'SQLitePCLRaw.batteries_v2.dll', 'SQLitePCLRaw.provider.e_sqlite3.dll'];
+const SQLITE_NATIEF = process.platform === 'win32'
+   ? path.join('runtimes', 'win-x64', 'native', 'e_sqlite3.dll')
+   : path.join('runtimes', `linux-${process.arch === 'arm64' ? 'arm64' : 'x64'}`, 'native', 'libe_sqlite3.so');
+
 /**
  * Bouwt een minimale omgeving voor een studentenprogramma, zonder sleutels of
  * connectiestrings uit process.env.
@@ -97,8 +104,23 @@ function spawnOpties(werkmap) {
 }
 
 /**
+ * Kopieert SQLite naast het programma: de DLL's en de native bibliotheek. Zonder
+ * deps.json zoekt dotnet exec ze in de map van het programma.
+ *
+ * @param {string} werkmap - De tijdelijke map van het programma
+ */
+function kopieerSqlite(werkmap) {
+   for (const bestand of [...SQLITE_DLLS, SQLITE_NATIEF]) {
+      const doel = path.join(werkmap, path.basename(bestand));
+      fs.copyFileSync(path.join(RUNNER_BIN, bestand), doel);
+      if (SANDBOX_UID !== null) fs.chownSync(doel, SANDBOX_UID, SANDBOX_GID);
+   }
+}
+
+/**
  * Schrijft een gecompileerde DLL met haar runtimeconfig naar een nieuwe
- * afgeschermde werkmap, klaar voor dotnet exec.
+ * afgeschermde werkmap, klaar voor dotnet exec. Een programma dat naar
+ * Microsoft.Data.Sqlite verwijst, krijgt SQLite erbij.
  *
  * @param {string} dll - De DLL in base64
  * @returns {{werkmap: string, dllPad: string}} De werkmap en het pad van de DLL
@@ -107,8 +129,12 @@ function schrijfProgramma(dll) {
    // de werkmap, de DLL en de runtimeconfig
    const werkmap = maakWerkmap();
    const dllPad = path.join(werkmap, 'StudentCode.dll');
-   fs.writeFileSync(dllPad, Buffer.from(dll, 'base64'));
+   const bytes = Buffer.from(dll, 'base64');
+   fs.writeFileSync(dllPad, bytes);
    fs.writeFileSync(path.join(werkmap, 'StudentCode.runtimeconfig.json'), RUNTIMECONFIG, 'utf8');
+
+   // SQLite enkel voor programma's die het gebruiken: de naam staat dan in de metadata van de DLL
+   if (bytes.includes('Microsoft.Data.Sqlite')) kopieerSqlite(werkmap);
 
    return { werkmap, dllPad };
 }

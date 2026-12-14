@@ -2,5 +2,5 @@
 public class Stretching : Workout
 {
    // automatische properties
-   public LichaamsDeel LichaamsDeel { get; set; }
+   public LichaamsDeelType LichaamsDeel { get; set; }
 }

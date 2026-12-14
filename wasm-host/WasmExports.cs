@@ -17,6 +17,15 @@ public static partial class WasmExports
     private static SemaphoreSlim _inputSemaphore = new SemaphoreSlim(0, 1);
 
     /// <summary>
+    /// Koppelt Microsoft.Data.Sqlite eenmalig aan de SQLite die mee in
+    /// dotnet.native.wasm gelinkt is, nog voor er studentcode draait.
+    /// </summary>
+    static WasmExports()
+    {
+        SQLitePCL.raw.SetProvider(new SQLitePCL.SQLite3Provider_e_sqlite3());
+    }
+
+    /// <summary>
     /// Laad en voer het gecompileerde studentassembly uit op een thread pool thread.
     /// Keert direct terug zodat de main JS thread vrij blijft voor I/O.
     /// </summary>
@@ -63,6 +72,11 @@ public static partial class WasmExports
             catch (TargetInvocationException ex)
             {
                 var inner = ex.InnerException;
+
+                // een fout in een initializer (bv. de databank uit Files/*.sql): toon de oorzaak
+                if (inner is TypeInitializationException { InnerException: not null } tie)
+                    inner = tie.InnerException;
+
                 if (inner is OperationCanceledException)
                     JsInterop.SendDone(-1);
                 else
@@ -70,6 +84,12 @@ public static partial class WasmExports
                     JsInterop.SendError(inner?.Message ?? ex.Message);
                     JsInterop.SendDone(1);
                 }
+            }
+            catch (TypeInitializationException ex)
+            {
+                // een fout in een initializer (bv. de databank uit Files/*.sql): toon de oorzaak
+                JsInterop.SendError(ex.InnerException?.Message ?? ex.Message);
+                JsInterop.SendDone(1);
             }
             catch (Exception ex)
             {

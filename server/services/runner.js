@@ -168,7 +168,7 @@ function controleer(bestanden) {
 }
 
 /**
- * Maakt de broncode die de gegevensbestanden (.txt, .csv, .tsv, .json)
+ * Maakt de broncode die de gegevensbestanden (.txt, .csv, .tsv, .json, .sql)
  * aanmaakt zodra het programma start, via een module-initializer, met hun
  * relatieve pad. Zo vindt het programma ze in zijn werkmap, zoals in Visual
  * Studio, zowel in WASM als in het afgeschermde proces. De inhoud gaat als
@@ -185,13 +185,57 @@ function maakGegevensCode(gegevens) {
    // een schrijfopdracht per bestand
    const schrijfOpdrachten = gegevens.map(([pad, inhoud]) => `        System.IO.File.WriteAllBytes(${JSON.stringify(pad)}, System.Convert.FromBase64String("${Buffer.from(inhoud, 'utf8').toString('base64')}"));`);
 
+   // een verse SQLite-databank per .sql-script
+   const databankOpdrachten = maakDatabankOpdrachten(gegevens.map(([pad]) => pad).filter(pad => pad.endsWith('.sql')));
+
    // de klasse met de initializer
    return `internal static class CsBoxBestanden {
     [System.Runtime.CompilerServices.ModuleInitializer]
     internal static void Schrijf() {
-${[...mapOpdrachten, ...schrijfOpdrachten].join('\n')}
+${[...mapOpdrachten, ...schrijfOpdrachten, ...databankOpdrachten].join('\n')}
     }
 }`;
+}
+
+/**
+ * Maakt de C#-opdrachten die van elk script Files/<naam>.sql een nieuwe
+ * databank <naam>.db maken, zodat elke run met dezelfde gegevens begint. In
+ * Visual Studio zit die databank als bestand in het project; hier kan dat niet,
+ * want CsBox bewaart enkel tekstbestanden. De pool gaat eerst leeg: in WASM
+ * leeft ze over de runs heen en houdt ze anders de vorige databank open. Een
+ * fout in het script stopt het programma met de naam van het script in de
+ * foutmelding.
+ *
+ * @param {Array<string>} scripts - De paden van de .sql-bestanden, bv. Files/films.sql
+ * @returns {Array<string>} De C#-opdrachten; leeg zonder scripts
+ */
+function maakDatabankOpdrachten(scripts) {
+   // zonder scripts geen SQLite
+   if (scripts.length === 0) return [];
+
+   // sluit de verbindingen van een vorige run
+   const opdrachten = ['        Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();'];
+
+   // per script: oude databank weg, script uitvoeren op een nieuwe
+   for (const script of scripts) {
+      const databank = JSON.stringify(`${path.posix.basename(script, '.sql')}.db`);
+      opdrachten.push(`        System.IO.File.Delete(${databank});
+        System.IO.File.Delete(${databank} + "-journal");
+        try {
+            using Microsoft.Data.Sqlite.SqliteConnection conn = new("Data Source=" + ${databank});
+            conn.Open();
+            using Microsoft.Data.Sqlite.SqliteCommand comm = conn.CreateCommand();
+            comm.CommandText = System.IO.File.ReadAllText(${JSON.stringify(script)});
+            comm.ExecuteNonQuery();
+        }
+        catch (Microsoft.Data.Sqlite.SqliteException ex) {
+            throw new System.InvalidOperationException("Fout in ${script}: " + ex.Message);
+        }`);
+   }
+
+   // ook de verbinding van het script blijft niet in de pool hangen
+   opdrachten.push('        Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();');
+   return opdrachten;
 }
 
 /**

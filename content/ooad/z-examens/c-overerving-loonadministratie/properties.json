@@ -1,0 +1,25 @@
+{
+   "label": "C.Overerving.Code: loonadministratie",
+   "tests": [
+      { "assert": "csClassExists", "name": "Werknemer", "modifiers": ["abstract"], "points": 0.5, "caption": "Werknemer" },
+      { "assert": "csPropertyExists", "class": "Werknemer", "name": "Naam", "types": ["string"], "points": 0.25, "caption": "Werknemer" },
+      { "assert": "csConstructorExists", "class": "Werknemer", "paramTypes": ["string"], "points": 0.25, "caption": "Werknemer", "description": "constructor Werknemer(string)" },
+      { "assert": "csMethodExists", "class": "Werknemer", "name": "BerekenMaandloon", "modifiers": ["abstract"], "returnType": "decimal", "points": 1, "caption": "Werknemer" },
+      { "assert": "consoleContains", "contains": "Jan Janssens — €2500,00/maand", "points": 1, "caption": "Uitvoer", "description": "ToString van Werknemer" },
+      { "assert": "csClassExists", "name": "Bediende", "base": "Werknemer", "points": 0.25, "caption": "Bediende" },
+      { "assert": "csPropertyExists", "class": "Bediende", "name": "MaandSalaris", "types": ["decimal"], "points": 0.25, "caption": "Bediende" },
+      { "assert": "csContainsText", "class": "Bediende", "contains": "/:\\s*base\\s*\\(/", "points": 0.5, "caption": "Bediende", "description": "constructor roept de basisconstructor aan via :base(...)" },
+      { "assert": "csMethodExists", "class": "Bediende", "name": "BerekenMaandloon", "modifiers": ["override"], "returnType": "decimal", "points": 1, "caption": "Bediende" },
+      { "assert": "csClassExists", "name": "Arbeider", "base": "Werknemer", "points": 0.25, "caption": "Arbeider" },
+      { "assert": "csPropertyExists", "class": "Arbeider", "name": "Uurloon", "types": ["decimal"], "points": 0.125, "caption": "Arbeider" },
+      { "assert": "csPropertyExists", "class": "Arbeider", "name": "GewerkteUren", "types": ["int"], "points": 0.125, "caption": "Arbeider" },
+      { "assert": "csContainsText", "class": "Arbeider", "contains": "/:\\s*base\\s*\\(/", "points": 0.5, "caption": "Arbeider", "description": "constructor roept de basisconstructor aan via :base(...)" },
+      { "assert": "csMethodExists", "class": "Arbeider", "name": "BerekenMaandloon", "modifiers": ["override"], "returnType": "decimal", "points": 0.5, "caption": "Arbeider" },
+      { "assert": "consoleContains", "contains": "Piet Peeters — €2880,00/maand", "points": 0.5, "caption": "Uitvoer", "description": "maandloon van een arbeider" },
+      { "assert": "csClassExists", "name": "Verkoper", "base": "Bediende", "points": 0.75, "caption": "Verkoper" },
+      { "assert": "csPropertyExists", "class": "Verkoper", "name": "Commissie", "types": ["decimal"], "points": 0.25, "caption": "Verkoper" },
+      { "assert": "csContainsText", "class": "Verkoper", "contains": "/:\\s*base\\s*\\(\\s*\\w+\\s*,\\s*\\w+\\s*\\)/", "points": 1, "caption": "Verkoper", "description": "constructor roept base(naam, maandSalaris) aan" },
+      { "assert": "csContainsText", "class": "Verkoper", "contains": "base.BerekenMaandloon()", "points": 0.5, "caption": "Verkoper" },
+      { "assert": "consoleContains", "contains": "An Aerts — €2750,00/maand", "points": 0.5, "caption": "Uitvoer", "description": "maandloon van een verkoper" }
+   ]
+}

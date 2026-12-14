@@ -1,0 +1,25 @@
+{
+   "label": "A.Klassen.Code: webshop",
+   "tests": [
+      { "assert": "csPropertyExists", "class": "Artikel", "name": "Naam", "types": ["string"], "isAuto": true, "points": 0.5, "caption": "Artikel" },
+      { "assert": "csContainsText", "class": "Artikel", "contains": "\"onbekend artikel\"", "points": 0.5, "caption": "Artikel", "description": "Naam heeft standaardwaarde \"onbekend artikel\"" },
+      { "assert": "csPropertyExists", "class": "Artikel", "name": "Prijs", "types": ["decimal"], "points": 0.5, "caption": "Artikel" },
+      { "assert": "csSetterThrowsException", "class": "Artikel", "name": "Prijs", "points": 1.5, "caption": "Artikel", "description": "Prijs gooit een ArgumentException bij een ongeldige waarde" },
+      { "assert": "csConstructorExists", "class": "Artikel", "paramTypes": ["decimal"], "points": 0.5, "caption": "Artikel", "description": "constructor Artikel(decimal)" },
+      { "assert": "csConstructorExists", "class": "Artikel", "paramTypes": ["string", "decimal"], "points": 0.5, "caption": "Artikel", "description": "constructor Artikel(string, decimal)" },
+      { "assert": "csContainsText", "class": "Artikel", "contains": "/:\\s*this\\s*\\(/", "points": 1, "caption": "Artikel", "description": "constructor roept een andere constructor aan via :this(...)" },
+      { "assert": "consoleContains", "contains": "Koptelefoon (€49,99)", "points": 0.5, "caption": "Uitvoer", "description": "ToString van Artikel" },
+      { "assert": "consoleContains", "contains": "onbekend artikel (€12,50)", "points": 0.5, "caption": "Uitvoer", "description": "ToString van Artikel zonder naam" },
+      { "assert": "csPropertyExists", "class": "Winkelwagen", "name": "Eigenaar", "types": ["string"], "points": 0.125, "caption": "Winkelwagen" },
+      { "assert": "csPropertyExists", "class": "Winkelwagen", "name": "MaxArtikels", "types": ["int"], "points": 0.125, "caption": "Winkelwagen" },
+      { "assert": "csPropertyExists", "class": "Winkelwagen", "name": "Artikels", "types": ["List<Artikel>"], "points": 0.25, "caption": "Winkelwagen" },
+      { "assert": "csConstructorExists", "class": "Winkelwagen", "paramTypes": ["string", "int"], "points": 0.5, "caption": "Winkelwagen", "description": "constructor Winkelwagen(string, int)" },
+      { "assert": "csPropertyExists", "class": "Winkelwagen", "name": "Totaal", "types": ["decimal"], "accessors": ["get"], "points": 0.25, "caption": "Winkelwagen" },
+      { "assert": "consoleContains", "contains": "| €92,43 |", "points": 0.25, "caption": "Uitvoer", "description": "totaal van de prijzen" },
+      { "assert": "csPropertyExists", "class": "Winkelwagen", "name": "IsVol", "types": ["bool"], "accessors": ["get"], "points": 0.25, "caption": "Winkelwagen" },
+      { "assert": "consoleContains", "contains": "| niet vol", "points": 0.25, "caption": "Uitvoer", "description": "een winkelwagen die niet vol is" },
+      { "assert": "csMethodExists", "class": "Winkelwagen", "name": "VoegArtikelToe", "paramTypes": ["Artikel"], "points": 0.5, "caption": "Winkelwagen" },
+      { "assert": "consoleContains", "contains": "Winkelwagen van Jan | 3 artikel(en) | €92,43 | vol", "points": 0.75, "caption": "Uitvoer", "description": "ToString van een volle winkelwagen" },
+      { "assert": "consoleContains", "contains": "Winkelwagen van Marie | 2 artikel(en) | €18,49 | niet vol", "points": 0.75, "caption": "Uitvoer", "description": "ToString van een winkelwagen die niet vol is" }
+   ]
+}

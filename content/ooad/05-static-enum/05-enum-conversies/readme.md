@@ -43,14 +43,14 @@ foreach (SeizoenType s in Enum.GetValues<SeizoenType>())
 
 ## Opgave
 
-1. Maak een enum `Prioriteit` met de waarden:
+1. Maak een enum `PrioriteitType` met de waarden:
    `Laag`, `Normaal`, `Hoog`, `Kritiek`.
 
-2. Zet `Prioriteit.Hoog` om naar een `int` en toon het resultaat.
+2. Zet `PrioriteitType.Hoog` om naar een `int` en toon het resultaat.
 
-3. Zet het getal `0` om naar een `Prioriteit` en toon het resultaat.
+3. Zet het getal `0` om naar een `PrioriteitType` en toon het resultaat.
 
-4. Zet de tekst `"Kritiek"` om naar een `Prioriteit` met `Enum.Parse` en toon het resultaat.
+4. Zet de tekst `"Kritiek"` om naar een `PrioriteitType` met `Enum.Parse` en toon het resultaat.
 
 5. Overloop alle prioriteiten met `Enum.GetValues` en toon van elke prioriteit het getal en de naam.
 

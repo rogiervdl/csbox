@@ -1,0 +1,11 @@
+{
+   "label": "02. DBNull en enums",
+   "tests": [
+      { "assert": "csMethodExists", "class": "Dier", "name": "GetAll", "modifiers": ["static"], "returnType": "List<Dier>", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Dier", "contains": "DBNull.Value", "description": "een lege kolom herkennen met `DBNull.Value`", "points": 2, "caption": "Code" },
+      { "assert": "csContainsText", "class": "Dier", "contains": "/\\(\\s*SoortType\\s*\\)/", "description": "het getal omzetten naar de enum met `(SoortType)`", "points": 2, "caption": "Code" },
+      { "assert": "consoleContains", "contains": "6 dieren:", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "/Bella \\(Hond\\), geboren in 2020\\s+Felix \\(Kat\\), geboortejaar onbekend\\s+Max \\(Hond\\), geboren in 2016/", "description": "de eerste drie dieren, alfabetisch op naam", "points": 2, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Pluis (Konijn), geboortejaar onbekend", "caption": "Uitvoer" }
+   ]
+}

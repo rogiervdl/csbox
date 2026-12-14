@@ -1,0 +1,23 @@
+{
+   "label": "B.StaticEnum.Code: btw",
+   "tests": [
+      { "assert": "csEnumExists", "name": "Tarief", "values": ["Verlaagd", "Standaard", "Nul"], "points": 0.5, "caption": "Tarief" },
+      { "assert": "csClassExists", "name": "Btw", "modifiers": ["static"], "points": 1.5, "caption": "Btw" },
+      { "assert": "csMethodExists", "class": "Btw", "name": "Percentage", "modifiers": ["static"], "paramTypes": ["Tarief"], "returnType": "int", "points": 0.75, "caption": "Btw" },
+      { "assert": "consoleContains", "contains": "Verlaagd: 6%", "points": 0.25, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Standaard: 21%", "points": 0.25, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Nul: 0%", "points": 0.25, "caption": "Uitvoer" },
+      { "assert": "csMethodExists", "class": "Btw", "name": "Inclusief", "modifiers": ["static"], "paramTypes": ["decimal", "Tarief"], "returnType": "decimal", "points": 0.5, "caption": "Btw" },
+      { "assert": "consoleContains", "contains": "€302,50 incl.", "points": 0.5, "caption": "Uitvoer", "description": "prijs inclusief btw" },
+      { "assert": "csPropertyExists", "class": "Product", "name": "Naam", "types": ["string"], "points": 0.25, "caption": "Product" },
+      { "assert": "csPropertyExists", "class": "Product", "name": "PrijsExclusief", "types": ["decimal"], "points": 0.25, "caption": "Product" },
+      { "assert": "csPropertyExists", "class": "Product", "name": "Tarief", "types": ["Tarief"], "points": 0.25, "caption": "Product" },
+      { "assert": "csNotContainsText", "class": "Product", "contains": "/static[^;{]*\\b(Naam|PrijsExclusief|Tarief)\\s*\\{/", "points": 0.25, "caption": "Product", "description": "Naam, PrijsExclusief, Tarief zijn niet static" },
+      { "assert": "csPropertyExists", "class": "Product", "name": "AantalVerkocht", "types": ["int"], "modifiers": ["static"], "accessors": ["get", "private set"], "points": 1, "caption": "Product" },
+      { "assert": "csPropertyExists", "class": "Product", "name": "IsVerkocht", "types": ["bool"], "points": 0.5, "caption": "Product" },
+      { "assert": "consoleContains", "contains": "Aantal verkocht: 2", "points": 1.5, "caption": "Uitvoer", "description": "IsVerkocht verhoogt AantalVerkocht, en een verkocht product blijft verkocht" },
+      { "assert": "csConstructorExists", "class": "Product", "paramTypes": ["string", "decimal", "Tarief"], "points": 0.5, "caption": "Product", "description": "constructor Product(string, decimal, Tarief)" },
+      { "assert": "consoleContains", "contains": "Chinese vaas: €250,00 excl. → €302,50 incl. (21%)", "points": 0.5, "caption": "Uitvoer", "description": "ToString van Product" },
+      { "assert": "consoleContains", "contains": "Schilderij: €2000,00 excl. → €2000,00 incl. (0%)", "points": 0.5, "caption": "Uitvoer", "description": "ToString van Product met nultarief" }
+   ]
+}

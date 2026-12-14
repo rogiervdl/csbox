@@ -1,0 +1,12 @@
+{
+   "label": "03. Parameters",
+   "tests": [
+      { "assert": "csMethodExists", "class": "Spel", "name": "GetById", "modifiers": ["static"], "paramTypes": ["int"], "caption": "Code" },
+      { "assert": "csMethodExists", "class": "Spel", "name": "ZoekOpNaam", "modifiers": ["static"], "paramTypes": ["string"], "returnType": "List<Spel>", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Spel", "contains": "AddWithValue(", "min": 2, "description": "beide methodes geven hun waarde mee met `AddWithValue`", "points": 2, "caption": "Code" },
+      { "assert": "consoleContains", "input": ["3", "mario"], "contains": "Stardew Valley (2016) - ConcernedApe, PEGI 3", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "input": ["99", "mario"], "contains": "Geen spel met die id.", "description": "een onbestaande id geeft `null`", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "input": ["3", "mario"], "contains": "/2 spellen gevonden:\\s+Mario Kart 8 Deluxe \\(2017\\) - Nintendo, PEGI 3\\s+Super Mario Odyssey/", "description": "zoeken op `mario` vindt Mario Kart 8 Deluxe en Super Mario Odyssey", "points": 2, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "input": ["3", "' OR 1=1 OR naam LIKE '"], "contains": "0 spellen gevonden:", "description": "geen SQL-injectie: de zoekterm `' OR 1=1 OR naam LIKE '` vindt niets", "points": 2, "caption": "Uitvoer" }
+   ]
+}

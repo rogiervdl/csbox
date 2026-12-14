@@ -10,6 +10,9 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="4.*" />
+    <!-- Microsoft.Data.Sqlite als referentie voor de oefeningen over databanken, dezelfde versie als in de wasm-host;
+         met de bundle staan ook de provider en de native SQLite in runner-bin, voor de programma's in de sandbox -->
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
     <!-- StyleCop voor de stijlcontrole: enkel de DLL naast de runner, niet als analyzer op de runner zelf -->
     <PackageReference Include="StyleCop.Analyzers.Unstable" Version="1.2.0.556" IncludeAssets="none" PrivateAssets="all" GeneratePathProperty="true" />
   </ItemGroup>

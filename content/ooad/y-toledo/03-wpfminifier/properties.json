@@ -1,0 +1,25 @@
+{
+   "label": "03. WpfMinifier",
+   "type": "wpf",
+   "tests": [
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "OpenFolderDialog", "caption": "Code", "description": "map kiezen met OpenFolderDialog" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "Environment.SpecialFolder.MyDocuments", "caption": "Code", "description": "dialoogvenster start in Mijn documenten" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "Directory.GetFiles(", "caption": "Code", "description": "bestanden van de map lezen met Directory.GetFiles" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "Path.GetExtension(", "caption": "Code", "description": "filteren op extensie met Path.GetExtension" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "Path.GetFileName(", "caption": "Code", "description": "enkel de bestandsnaam tonen met Path.GetFileName" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "IsEnabled", "min": 2, "caption": "Code", "description": "knoppen aanzetten zodra een bestand geselecteerd is" },
+      { "assert": "csMethodExists", "class": "MainWindow", "name": "Minify", "returnType": "string", "paramTypes": ["string[]"], "points": 2, "caption": "Code", "description": "methode string Minify(string[] regels)" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": ".Trim()", "caption": "Code", "description": "inspringing verwijderen met Trim" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "StartsWith(", "min": 3, "caption": "Code", "description": "commentaarregels (//, /* en <!--) overslaan" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "File.ReadAllLines(", "caption": "Code", "description": "bronbestand lezen met File.ReadAllLines" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "File.WriteAllText(", "caption": "Code", "description": "resultaat schrijven met File.WriteAllText" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "Path.Combine(", "caption": "Code", "description": "paden samenstellen met Path.Combine" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": ".min", "caption": "Code", "description": "doelbestand krijgt .min voor de extensie" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "SaveFileDialog", "caption": "Code", "description": "minify als... met SaveFileDialog" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "*.html;*.css;*.js", "caption": "Code", "description": "filter op html-, css- en js-bestanden" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "catch (FileNotFoundException", "caption": "Code", "description": "FileNotFoundException opvangen" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "catch (IOException", "caption": "Code", "description": "IOException opvangen" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "DarkRed", "caption": "Code", "description": "foutmelding in het rood" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "DarkGreen", "caption": "Code", "description": "bevestiging in het groen" }
+   ]
+}

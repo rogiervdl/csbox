@@ -45,7 +45,7 @@ public class Program
          Titel = "C# in een notendop",
          InventarisNummer = "E-00003",
          BestandsgrootteMB = 4.2,
-         Formaat = EBoekFormaat.Pdf
+         Formaat = EBoekFormaatType.Pdf
       };
 
       // toon het boek

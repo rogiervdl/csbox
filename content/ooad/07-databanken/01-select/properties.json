@@ -1,0 +1,13 @@
+{
+   "label": "01. SELECT",
+   "tests": [
+      { "assert": "csContainsText", "class": "Film", "contains": "Data Source=films.db", "description": "connectiestring `Data Source=films.db` in `Film`", "caption": "Code" },
+      { "assert": "csMethodExists", "class": "Film", "name": "GetAll", "modifiers": ["static"], "returnType": "List<Film>", "points": 2, "caption": "Code" },
+      { "assert": "csContainsText", "class": "Film", "contains": "/using\\s*\\(?\\s*SqliteConnection/", "description": "de verbinding staat in een `using`", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Film", "contains": ".Open()", "description": "de verbinding wordt geopend met `Open()`", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Film", "contains": "ExecuteReader(", "description": "de query wordt uitgevoerd met `ExecuteReader()`", "caption": "Code" },
+      { "assert": "consoleContains", "contains": "7 films:", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "/Amélie \\(2001\\) - Jean-Pierre Jeunet, 122 min\\s+Spirited Away \\(2001\\) - Hayao Miyazaki, 125 min\\s+Rundskop \\(2011\\)/", "description": "de films zijn gesorteerd op jaar en daarna op titel", "points": 2, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Close (2022) - Lukas Dhont, 104 min", "caption": "Uitvoer" }
+   ]
+}

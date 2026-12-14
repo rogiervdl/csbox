@@ -74,7 +74,7 @@ Gebruik `is` en `as` enkel wanneer je echt iets van een specifieke subklasse nod
 
 ## Opgave
 
-De klassen `Workout`, `Cardio`, `Krachttraining`, `Stretching` en de enum `LichaamsDeel` zijn al gegeven.
+De klassen `Workout`, `Cardio`, `Krachttraining`, `Stretching` en de enum `LichaamsDeelType` zijn al gegeven.
 
 1. Voeg aan `Workout` een abstracte property `Punten` (`int`) toe, en override ze in elke subklasse:
    - `Cardio`: `AfstandInKm * 6`, omgezet naar `int` met `(int)`

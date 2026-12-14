@@ -6,7 +6,7 @@
 
 ## Theorie
 
-Een `MessageBox` is een dialoogvenster; voor een kort overzicht zie de [online cursus](https://rogiervdl.github.io/CS-course/08_layout.html#scrollviewer). Let op: gebruik ze zo weinig mogelijk in praktijk, want ze zijn _UI-blocking_ (je kan niks anders doen tot je ze wegklikt). Gebruik waar mogelijk liever een `TextBlock` voor de mededeling.
+Een `MessageBox` is een dialoogvenster; voor een kort overzicht zie de [online cursus](https://rogiervdl.github.io/CS-course/08_layout.html#messagebox). Let op: gebruik ze zo weinig mogelijk in praktijk, want ze zijn _UI-blocking_ (je kan niks anders doen tot je ze wegklikt). Gebruik waar mogelijk liever een `TextBlock` voor de mededeling.
 
 ## Opgave
 

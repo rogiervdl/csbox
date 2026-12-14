@@ -20,7 +20,7 @@ public enum SeizoenType
 }
 ```
 
-Een enum is geen klasse, maar we zetten hem samen met de klassen in de map `Classes`.
+Een enum is geen klasse, maar we zetten hem samen met de klassen in de map `Classes`. Om het verschil met klassen duidelijk te maken, geven we een enum de suffix `Type`, bv. `SeizoenType`.
 
 Je gebruikt een enum zoals elk ander gegevenstype, b.v. voor een property in een klasse:
 
@@ -46,11 +46,11 @@ if (a.BesteSeizoen == SeizoenType.Zomer)
 
 ## Opgave
 
-1. Maak een enum `BestelStatus` met de waarden:
+1. Maak een enum `BestelStatusType` met de waarden:
    `Nieuw`, `InBehandeling`, `Verzonden`, `Geleverd`, `Geannuleerd`.
 
 2. Maak een klasse `Bestelling` met properties:
-   `KlantNaam`, `ProductNaam` en `Status` (van type `BestelStatus`).
+   `KlantNaam`, `ProductNaam` en `Status` (van type `BestelStatusType`).
 
 3. Voeg een berekende property `KanNogGewijzigdWorden` toe die `true` geeft zolang de status `Nieuw` of `InBehandeling` is.
 

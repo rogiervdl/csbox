@@ -1,0 +1,22 @@
+{
+   "label": "B.StaticEnum.Code: parkeergarage",
+   "tests": [
+      { "assert": "csEnumExists", "name": "Voertuigklasse", "values": ["Motor", "Auto", "Bestelwagen"], "points": 0.5, "caption": "Voertuigklasse" },
+      { "assert": "csPropertyExists", "class": "Parkeerticket", "name": "AantalBezet", "types": ["int"], "modifiers": ["static"], "accessors": ["get", "private set"], "points": 1.5, "caption": "Parkeerticket" },
+      { "assert": "csMethodExists", "class": "Parkeerticket", "name": "BerekenTarief", "modifiers": ["static"], "paramTypes": ["Voertuigklasse"], "returnType": "int", "points": 1, "caption": "Parkeerticket" },
+      { "assert": "csPropertyExists", "class": "Parkeerticket", "name": "Nummerplaat", "types": ["string"], "points": 0.25, "caption": "Parkeerticket" },
+      { "assert": "csPropertyExists", "class": "Parkeerticket", "name": "Klasse", "types": ["Voertuigklasse"], "points": 0.25, "caption": "Parkeerticket" },
+      { "assert": "csPropertyExists", "class": "Parkeerticket", "name": "IsBinnen", "types": ["bool"], "points": 0.25, "caption": "Parkeerticket" },
+      { "assert": "csNotContainsText", "class": "Parkeerticket", "contains": "/static[^;{]*\\b(Nummerplaat|Klasse|IsBinnen)\\s*\\{/", "points": 0.25, "caption": "Parkeerticket", "description": "Nummerplaat, Klasse, IsBinnen zijn niet static" },
+      { "assert": "csPropertyExists", "class": "Parkeerticket", "name": "IsBinnen", "types": ["bool"], "accessors": ["get", "private set"], "points": 0.25, "caption": "Parkeerticket" },
+      { "assert": "csContainsText", "class": "Parkeerticket", "contains": "/IsBinnen\\s*\\{[^}]*\\}\\s*=\\s*true/", "points": 0.25, "caption": "Parkeerticket", "description": "IsBinnen heeft standaardwaarde true" },
+      { "assert": "consoleContains", "contains": "Bezet: 5", "points": 1, "caption": "Uitvoer", "description": "de constructor verhoogt AantalBezet" },
+      { "assert": "consoleContains", "contains": "Tarief Motor: €2/u", "points": 0.5, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Tarief Auto: €4/u", "points": 0.5, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Tarief Bestelwagen: €6/u", "points": 0.5, "caption": "Uitvoer" },
+      { "assert": "csMethodExists", "class": "Parkeerticket", "name": "Verlaat", "points": 0.5, "caption": "Parkeerticket" },
+      { "assert": "consoleContains", "contains": "Bezet na vertrek: 3", "points": 1.5, "caption": "Uitvoer", "description": "Verlaat() verlaagt AantalBezet, maar niet als het voertuig al weg is" },
+      { "assert": "consoleContains", "contains": "1-ABC-123 | Auto | binnen", "points": 0.5, "caption": "Uitvoer", "description": "ToString van een voertuig binnen" },
+      { "assert": "consoleContains", "contains": "2-XYZ-987 | Motor | buiten", "points": 0.5, "caption": "Uitvoer", "description": "ToString van een voertuig buiten" }
+   ]
+}

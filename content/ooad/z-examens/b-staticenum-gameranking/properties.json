@@ -1,0 +1,19 @@
+{
+   "label": "B.StaticEnum.Code: gameranking",
+   "tests": [
+      { "assert": "csEnumExists", "name": "Rang", "values": ["Brons", "Zilver", "Goud", "Platina"], "points": 0.5, "caption": "Rang" },
+      { "assert": "csPropertyExists", "class": "Speler", "name": "HoogsteScore", "types": ["int"], "modifiers": ["static"], "accessors": ["get", "private set"], "points": 1.5, "caption": "Speler" },
+      { "assert": "csMethodExists", "class": "Speler", "name": "ScoreNaarRang", "modifiers": ["static"], "paramTypes": ["int"], "returnType": "Rang", "points": 1, "caption": "Speler" },
+      { "assert": "csPropertyExists", "class": "Speler", "name": "Naam", "types": ["string"], "points": 0.25, "caption": "Speler" },
+      { "assert": "csPropertyExists", "class": "Speler", "name": "Score", "types": ["int"], "points": 0.25, "caption": "Speler" },
+      { "assert": "csNotContainsText", "class": "Speler", "contains": "/static[^;{]*\\b(Naam|Score)\\s*\\{/", "points": 0.5, "caption": "Speler", "description": "Naam, Score zijn niet static" },
+      { "assert": "csSetterThrowsException", "class": "Speler", "name": "Score", "points": 1, "caption": "Speler", "description": "Score gooit een ArgumentException bij een ongeldige waarde" },
+      { "assert": "consoleContains", "contains": "Hoogste score ooit: 340", "points": 1.5, "caption": "Uitvoer", "description": "HoogsteScore wordt bijgewerkt bij een hogere score" },
+      { "assert": "consoleContains", "contains": "Score 50 komt overeen met rang: Brons", "points": 0.5, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Score 500 komt overeen met rang: Platina", "points": 0.5, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Sven (150 punten) — Zilver", "points": 0.5, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Lina (250 punten) — Goud", "points": 0.5, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Tom (80 punten) — Brons", "points": 0.75, "caption": "Uitvoer", "description": "ToString van Speler" },
+      { "assert": "consoleContains", "contains": "Aya (340 punten) — Platina", "points": 0.75, "caption": "Uitvoer", "description": "ToString van Speler" }
+   ]
+}

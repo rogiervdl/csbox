@@ -1,0 +1,25 @@
+{
+   "label": "C.Overerving.Code: mediatheek",
+   "tests": [
+      { "assert": "csClassExists", "name": "MediaItem", "modifiers": ["abstract"], "points": 0.25, "caption": "MediaItem" },
+      { "assert": "csPropertyExists", "class": "MediaItem", "name": "Titel", "types": ["string"], "points": 0.125, "caption": "MediaItem" },
+      { "assert": "csPropertyExists", "class": "MediaItem", "name": "DagBoete", "types": ["decimal"], "points": 0.125, "caption": "MediaItem" },
+      { "assert": "csPropertyExists", "class": "MediaItem", "name": "MaxUitleenDagen", "types": ["int"], "modifiers": ["abstract"], "accessors": ["get"], "points": 1, "caption": "MediaItem" },
+      { "assert": "csConstructorExists", "class": "MediaItem", "paramTypes": ["string", "decimal"], "points": 0.5, "caption": "MediaItem", "description": "constructor MediaItem(string, decimal)" },
+      { "assert": "csMethodExists", "class": "MediaItem", "name": "BerekenBoete", "paramTypes": ["int"], "returnType": "decimal", "points": 0.25, "caption": "MediaItem" },
+      { "assert": "consoleContains", "contains": "Inception: €5,00", "points": 0.25, "caption": "Uitvoer", "description": "boete bij 5 dagen te laat" },
+      { "assert": "consoleContains", "contains": "1984 (max. 21 dagen) — €0,50/dag te laat", "points": 1.5, "caption": "Uitvoer", "description": "ToString van MediaItem" },
+      { "assert": "csClassExists", "name": "Boek", "base": "MediaItem", "points": 0.25, "caption": "Boek" },
+      { "assert": "csPropertyExists", "class": "Boek", "name": "AantalPaginas", "types": ["int"], "points": 0.25, "caption": "Boek" },
+      { "assert": "csPropertyExists", "class": "Boek", "name": "MaxUitleenDagen", "types": ["int"], "modifiers": ["override"], "points": 0.5, "caption": "Boek" },
+      { "assert": "csContainsText", "class": "Boek", "contains": "/:\\s*base\\s*\\(/", "points": 0.5, "caption": "Boek", "description": "constructor roept de basisconstructor aan via :base(...)" },
+      { "assert": "csContainsText", "class": "Boek", "contains": "base.ToString()", "points": 0.75, "caption": "Boek" },
+      { "assert": "consoleContains", "contains": "— 880 pagina's", "points": 0.75, "caption": "Uitvoer", "description": "ToString van Boek" },
+      { "assert": "csClassExists", "name": "Dvd", "base": "MediaItem", "points": 0.25, "caption": "Dvd" },
+      { "assert": "csPropertyExists", "class": "Dvd", "name": "SpeelduurMinuten", "types": ["int"], "points": 0.25, "caption": "Dvd" },
+      { "assert": "csPropertyExists", "class": "Dvd", "name": "MaxUitleenDagen", "types": ["int"], "modifiers": ["override"], "points": 0.5, "caption": "Dvd" },
+      { "assert": "csContainsText", "class": "Dvd", "contains": "/:\\s*base\\s*\\(/", "points": 0.5, "caption": "Dvd", "description": "constructor roept de basisconstructor aan via :base(...)" },
+      { "assert": "csContainsText", "class": "Dvd", "contains": "base.ToString()", "points": 0.75, "caption": "Dvd" },
+      { "assert": "consoleContains", "contains": "— 148 min", "points": 0.75, "caption": "Uitvoer", "description": "ToString van Dvd" }
+   ]
+}

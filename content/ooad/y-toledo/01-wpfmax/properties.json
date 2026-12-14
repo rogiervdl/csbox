@@ -1,0 +1,21 @@
+{
+   "label": "01. WpfMax",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Window > DockPanel", "caption": "XAML", "description": "hoofdlayout met een DockPanel" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "DockPanel > [DockPanelDock=\"Top\"]", "caption": "XAML", "description": "header bovenaan gedockt" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "[DockPanelDock=\"Top\"] Button", "contains": "LOGIN", "caption": "XAML", "description": "LOGIN-knop in de header" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "DockPanel > [DockPanelDock=\"Bottom\"]", "contains": "2026", "caption": "XAML", "description": "footer onderaan gedockt" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "DockPanel > ScrollViewer", "caption": "XAML", "description": "inhoud in een ScrollViewer die de rest van het DockPanel vult" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "WrapPanel > Image", "min": 4, "caption": "XAML", "description": "vier foto's in een WrapPanel" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "WrapPanel > Image[Stretch=\"UniformToFill\"]", "min": 4, "caption": "XAML", "description": "foto's bijgesneden met Stretch UniformToFill" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock > Run[FontWeight=\"Bold\"]", "min": 3, "caption": "XAML", "description": "gegevens van Max in één TextBlock met vette Runs" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock > LineBreak", "min": 2, "caption": "XAML", "description": "regels gescheiden met LineBreak" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Grid[MaxWidth=\"500\"]", "caption": "XAML", "description": "contactformulier in een Grid van maximaal 500 breed" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Grid ColumnDefinition[Width=\"100\"]", "caption": "XAML", "description": "eerste kolom van het formulier 100 breed" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Grid > Label", "min": 3, "caption": "XAML", "description": "veldnamen als Label" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBox[Width=\"150\"][HorizontalAlignment=\"Left\"]", "caption": "XAML", "description": "smal GSM-veld, links uitgelijnd" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBox[AcceptsReturn=\"True\"][TextWrapping=\"Wrap\"]", "caption": "XAML", "description": "berichtveld over meerdere regels" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Button[HorizontalAlignment=\"Right\"]", "contains": "VERZENDEN", "caption": "XAML", "description": "VERZENDEN-knop rechts" }
+   ]
+}

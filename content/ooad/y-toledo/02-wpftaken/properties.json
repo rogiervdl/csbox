@@ -1,0 +1,27 @@
+{
+   "label": "02. WpfTaken",
+   "type": "wpf",
+   "tests": [
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Window > Grid > GridColumnDefinitions > ColumnDefinition", "count": 2, "points": 2, "caption": "XAML", "description": "hoofdlayout: Grid met twee kolommen" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBox", "caption": "XAML", "description": "TextBox voor de taak" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "ComboBox > ComboBoxItem", "min": 4, "caption": "XAML", "description": "ComboBox met een lege keuze en drie prioriteiten" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "DatePicker", "caption": "XAML", "description": "DatePicker voor de deadline" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "StackPanel[Orientation=\"Horizontal\"] > RadioButton", "min": 3, "caption": "XAML", "description": "drie RadioButtons naast elkaar" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Label", "min": 4, "caption": "XAML", "description": "veldnamen als Label" },
+      { "assert": "xamlNotExists", "file": "MainWindow.xaml", "selector": "Label[Foreground]", "condition": "Label", "caption": "XAML", "description": "Label enkel voor veldnamen, niet voor foutmeldingen" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock", "caption": "XAML", "description": "TextBlock voor de foutmeldingen" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "ListBox", "caption": "XAML", "description": "ListBox voor de taken" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Button[IsEnabled=\"False\"]", "min": 2, "caption": "XAML", "description": "knoppen terugzetten en verwijderen staan eerst uit" },
+      { "assert": "csMethodExists", "class": "MainWindow", "name": "ControleerFormulier", "points": 2, "caption": "Code", "description": "methode ControleerFormulier()" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "ControleerFormulier(", "min": 3, "points": 2, "caption": "Code", "description": "ControleerFormulier() opgeroepen bij toevoegen en bij wijzigingen in het formulier" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "ListBoxItem", "min": 3, "caption": "Code", "description": "taken als ListBoxItem toegevoegd" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "Background", "caption": "Code", "description": "achtergrondkleur van de taak" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "LightSeaGreen", "caption": "Code", "description": "kleur LightSeaGreen voor lage prioriteit" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "LightYellow", "caption": "Code", "description": "kleur LightYellow voor gemiddelde prioriteit" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "LightCoral", "caption": "Code", "description": "kleur LightCoral voor hoge prioriteit" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "Stack<ListBoxItem>", "points": 2, "caption": "Code", "description": "verwijderde taken bijgehouden in een Stack<ListBoxItem>" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": ".Push(", "caption": "Code", "description": "verwijderde taak op de stapel met Push" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": ".Pop(", "caption": "Code", "description": "taak terugzetten met Pop" },
+      { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "IsEnabled", "min": 2, "caption": "Code", "description": "knoppen aan- en uitzetten met IsEnabled" }
+   ]
+}

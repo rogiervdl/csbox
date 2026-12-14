@@ -1,0 +1,31 @@
+﻿<Window x:Class="WpfMinifier.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MINIFIER" Height="450" Width="600" MinWidth="400" MinHeight="300">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- map kiezen -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal">
+            <Button x:Name="btnKiesMap" Content="Kies map..." Width="100" Height="30" Click="BtnKiesMap_Click" />
+            <TextBlock x:Name="tblMap" Margin="10,0,0,0" VerticalAlignment="Center" Text="(geen map gekozen)" />
+        </StackPanel>
+
+        <!-- bestanden van de map -->
+        <ListBox x:Name="lstBestanden" Grid.Row="1" Margin="0,10" SelectionChanged="LstBestanden_SelectionChanged" />
+
+        <!-- knoppen -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal">
+            <Button x:Name="btnMinify" Content="Minify!" Width="100" Height="30" Margin="0,0,10,0" IsEnabled="False" Click="BtnMinify_Click" />
+            <Button x:Name="btnMinifyAls" Content="Minify als..." Width="100" Height="30" IsEnabled="False" Click="BtnMinifyAls_Click" />
+        </StackPanel>
+
+        <!-- melding -->
+        <TextBlock x:Name="tblMelding" Grid.Row="3" Margin="0,10,0,0" FontStyle="Italic" TextWrapping="Wrap" />
+    </Grid>
+</Window>

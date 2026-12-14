@@ -1,0 +1,25 @@
+{
+   "label": "C.Overerving.Code: voertuigverhuur",
+   "tests": [
+      { "assert": "csClassExists", "name": "Voertuig", "modifiers": ["abstract"], "points": 0.25, "caption": "Voertuig" },
+      { "assert": "csPropertyExists", "class": "Voertuig", "name": "Merk", "types": ["string"], "points": 0.125, "caption": "Voertuig" },
+      { "assert": "csPropertyExists", "class": "Voertuig", "name": "DagPrijs", "types": ["decimal"], "points": 0.125, "caption": "Voertuig" },
+      { "assert": "csPropertyExists", "class": "Voertuig", "name": "MaxPassagiers", "types": ["int"], "modifiers": ["abstract"], "accessors": ["get"], "points": 1, "caption": "Voertuig" },
+      { "assert": "csConstructorExists", "class": "Voertuig", "paramTypes": ["string", "decimal"], "points": 0.5, "caption": "Voertuig", "description": "constructor Voertuig(string, decimal)" },
+      { "assert": "csMethodExists", "class": "Voertuig", "name": "BerekenHuurprijs", "paramTypes": ["int"], "returnType": "decimal", "points": 0.25, "caption": "Voertuig" },
+      { "assert": "consoleContains", "contains": "Toyota Yaris: €135,00", "points": 0.25, "caption": "Uitvoer", "description": "huurprijs voor 3 dagen" },
+      { "assert": "consoleContains", "contains": "Toyota Yaris (max. 5 passagier(s)) — €45,00/dag", "points": 1.5, "caption": "Uitvoer", "description": "ToString van Voertuig" },
+      { "assert": "csClassExists", "name": "Auto", "base": "Voertuig", "points": 0.25, "caption": "Auto" },
+      { "assert": "csPropertyExists", "class": "Auto", "name": "AantalDeuren", "types": ["int"], "points": 0.25, "caption": "Auto" },
+      { "assert": "csPropertyExists", "class": "Auto", "name": "MaxPassagiers", "types": ["int"], "modifiers": ["override"], "points": 0.5, "caption": "Auto" },
+      { "assert": "csContainsText", "class": "Auto", "contains": "/:\\s*base\\s*\\(/", "points": 0.5, "caption": "Auto", "description": "constructor roept de basisconstructor aan via :base(...)" },
+      { "assert": "csContainsText", "class": "Auto", "contains": "base.ToString()", "points": 0.75, "caption": "Auto" },
+      { "assert": "consoleContains", "contains": "— 5 deuren", "points": 0.75, "caption": "Uitvoer", "description": "ToString van Auto" },
+      { "assert": "csClassExists", "name": "Bestelwagen", "base": "Voertuig", "points": 0.25, "caption": "Bestelwagen" },
+      { "assert": "csPropertyExists", "class": "Bestelwagen", "name": "LaadruimteM3", "types": ["double"], "points": 0.25, "caption": "Bestelwagen" },
+      { "assert": "csPropertyExists", "class": "Bestelwagen", "name": "MaxPassagiers", "types": ["int"], "modifiers": ["override"], "points": 0.5, "caption": "Bestelwagen" },
+      { "assert": "csContainsText", "class": "Bestelwagen", "contains": "/:\\s*base\\s*\\(/", "points": 0.5, "caption": "Bestelwagen", "description": "constructor roept de basisconstructor aan via :base(...)" },
+      { "assert": "csContainsText", "class": "Bestelwagen", "contains": "base.ToString()", "points": 0.75, "caption": "Bestelwagen" },
+      { "assert": "consoleContains", "contains": "— 8,5 m³ laadruimte", "points": 0.75, "caption": "Uitvoer", "description": "ToString van Bestelwagen" }
+   ]
+}

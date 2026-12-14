@@ -1,0 +1,28 @@
+{
+   "label": "A.Klassen.Code: voetbalteam",
+   "tests": [
+      { "assert": "csPropertyExists", "class": "Speler", "name": "Naam", "types": ["string"], "isAuto": true, "points": 0.25, "caption": "Speler" },
+      { "assert": "csContainsText", "class": "Speler", "contains": "\"onbekend\"", "points": 0.25, "caption": "Speler", "description": "Naam heeft standaardwaarde \"onbekend\"" },
+      { "assert": "csPropertyExists", "class": "Speler", "name": "RugNummer", "types": ["int"], "points": 0.5, "caption": "Speler" },
+      { "assert": "csSetterThrowsException", "class": "Speler", "name": "RugNummer", "points": 1, "caption": "Speler", "description": "RugNummer gooit een ArgumentException bij een ongeldige waarde" },
+      { "assert": "csPropertyExists", "class": "Speler", "name": "Doelpunten", "types": ["int"], "points": 0.25, "caption": "Speler" },
+      { "assert": "csSetterThrowsException", "class": "Speler", "name": "Doelpunten", "points": 0.75, "caption": "Speler", "description": "Doelpunten gooit een ArgumentException bij een ongeldige waarde" },
+      { "assert": "csConstructorExists", "class": "Speler", "paramTypes": ["string", "int", "int"], "points": 0.5, "caption": "Speler", "description": "constructor Speler(string, int, int)" },
+      { "assert": "csConstructorExists", "class": "Speler", "paramTypes": ["string", "int"], "points": 0.5, "caption": "Speler", "description": "constructor Speler(string, int)" },
+      { "assert": "csContainsText", "class": "Speler", "contains": "/:\\s*this\\s*\\(/", "points": 1, "caption": "Speler", "description": "constructor roept een andere constructor aan via :this(...)" },
+      { "assert": "consoleContains", "contains": "Hans Vanaken (#20) — 7 doelpunt(en)", "points": 1, "caption": "Uitvoer", "description": "ToString van Speler" },
+      { "assert": "csPropertyExists", "class": "Team", "name": "Naam", "types": ["string"], "points": 0.25, "caption": "Team" },
+      { "assert": "csContainsText", "class": "Team", "contains": "\"naamloos\"", "points": 0.25, "caption": "Team", "description": "Naam heeft standaardwaarde \"naamloos\"" },
+      { "assert": "csPropertyExists", "class": "Team", "name": "Spelers", "types": ["List<Speler>"], "points": 0.25, "caption": "Team" },
+      { "assert": "csPropertyExists", "class": "Team", "name": "Aanvoerder", "types": ["Speler", "Speler?"], "points": 0.25, "caption": "Team" },
+      { "assert": "consoleContains", "contains": "aanvoerder: Jan Vertonghen (#5) — 0 doelpunt(en)", "points": 0.5, "caption": "Uitvoer", "description": "Team.ToString() gebruikt de ToString() van de aanvoerder" },
+      { "assert": "csConstructorExists", "class": "Team", "paramTypes": ["string", "Speler"], "points": 0.25, "caption": "Team", "description": "constructor Team(string, Speler)" },
+      { "assert": "consoleContains", "contains": "Anderlecht | 2 speler(s)", "points": 0.25, "caption": "Uitvoer", "description": "de constructor voegt de aanvoerder toe aan de spelers" },
+      { "assert": "csPropertyExists", "class": "Team", "name": "TotaalDoelpunten", "types": ["int"], "accessors": ["get"], "points": 0.25, "caption": "Team" },
+      { "assert": "consoleContains", "contains": "| 24 doelpunt(en) |", "points": 0.25, "caption": "Uitvoer", "description": "totaal aantal doelpunten" },
+      { "assert": "csPropertyExists", "class": "Team", "name": "Topscorer", "types": ["Speler", "Speler?"], "accessors": ["get"], "points": 0.25, "caption": "Team" },
+      { "assert": "consoleContains", "contains": "→ topscorer: Antonio Nusa (#11) — 11 doelpunt(en)", "points": 0.25, "caption": "Uitvoer", "description": "topscorer" },
+      { "assert": "csMethodExists", "class": "Team", "name": "VoegSpelerToe", "paramTypes": ["Speler"], "points": 0.5, "caption": "Team" },
+      { "assert": "consoleContains", "contains": "Club Brugge | 3 speler(s) | 24 doelpunt(en) | aanvoerder: Hans Vanaken (#20) — 7 doelpunt(en)", "points": 0.5, "caption": "Uitvoer", "description": "ToString van Team" }
+   ]
+}
