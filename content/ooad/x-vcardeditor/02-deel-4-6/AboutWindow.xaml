@@ -1,0 +1,8 @@
+<Window x:Class="WpfVcardEditor.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About vCard Editor" Height="340" Width="280">
+    <!-- vervang dit bestand door je eigen AboutWindow.xaml -->
+    <Grid>
+    </Grid>
+</Window>

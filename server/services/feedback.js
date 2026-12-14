@@ -240,13 +240,17 @@ function bouwFeedback(tests, bronnen, waarschuwingen) {
  * Geeft de .cs-bestanden waarop de stijlcontrole en de C#-tests van een
  * WPF-oefening lopen. Noemen de tests bestanden (file), dan enkel die en de
  * code-behind van de XAML-bestanden: een oefenblad bevat ook de andere
- * deeloefeningen, en die tellen hier niet mee. Anders het hele project.
+ * deeloefeningen, en die tellen hier niet mee. Anders, of met
+ * checkWholeProject, het hele project.
  *
  * @param {object} oefening - De oefening, met haar tests
  * @param {object} bestanden - Pad → inhoud
  * @returns {object} Pad → inhoud van de bestanden voor de runner
  */
 function bestandenVanOefening(oefening, bestanden) {
+   // met checkWholeProject altijd het hele project
+   if (oefening.heelProject) return bestanden;
+
    // de bestandsnamen uit de tests, met de code-behind van elk XAML-bestand
    const namen = new Set(oefening.tests.filter(test => typeof test.file === 'string').flatMap(test => {
       const naam = test.file.toLowerCase();

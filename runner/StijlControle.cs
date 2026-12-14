@@ -90,7 +90,7 @@ static class StijlControle
         [StijlRegels.NietPuur] = "{0}",
         [StijlRegels.StringPlus] = "voeg strings samen met interpolatie (`$\"…{{x}}\"`), niet met `+`",
         [StijlRegels.Ongebruikt] = "`{0}` wordt nergens gebruikt",
-        [StijlRegels.LangeMethode] = "`{0}` is te lang (meer dan 50 regels code): splits op in kleinere methodes",
+        [StijlRegels.LangeMethode] = "`{0}` is te lang (meer dan 100 regels code): splits op in kleinere methodes",
         [StijlRegels.DiepeNesting] = "`{0}` is te diep genest (meer dan 4 niveaus): splits op of keer voorwaarden om",
         [StijlRegels.TryOntbreekt] = "zet `{0}` in een try-catch",
         [StijlRegels.LegeCatch] = "een catch mag niet leeg zijn",

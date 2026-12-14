@@ -38,7 +38,7 @@ static class StijlRegels
     public const string LangeTry = "CSB025";
 
     // de grenzen voor de omvang van methodes en try-blokken
-    const int MaxRegelsMethode = 50;
+    const int MaxRegelsMethode = 100;
     const int MaxNesting = 4;
     const int MaxRegelsTry = 5;
 

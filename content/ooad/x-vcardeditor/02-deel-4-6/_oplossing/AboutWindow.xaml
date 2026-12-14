@@ -1,0 +1,18 @@
+﻿<Window x:Class="WpfVcardEditorDeel2.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfVcardEditorDeel2"
+        mc:Ignorable="d"
+        Title="About vCard Editor" Height="340" Width="280" ResizeMode="NoResize" WindowStyle="ToolWindow">
+    <StackPanel Margin="20">
+        <Image Source="Images/odisee_logo.jpg" Margin="0,0,0,20" />
+        <TextBlock Padding="5" LineHeight="24">
+            <Bold>Gemaakt door:</Bold> Rogier van der Linde<LineBreak></LineBreak>
+            <Bold>Vak:</Bold> OO Application Development<LineBreak></LineBreak>
+            <Bold>Academiejaar:</Bold> 2022 — 2023<LineBreak></LineBreak>
+        </TextBlock>
+        <Button x:Name="btnClose" Content="SLUITEN" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="10,5" Margin="0,40,0,0" Click="BtnClose_Click" />
+    </StackPanel>
+</Window>

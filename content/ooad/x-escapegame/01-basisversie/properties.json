@@ -1,0 +1,29 @@
+{
+   "label": "1. Basisversie",
+   "type": "wpf",
+   "checkWholeProject": true,
+   "tests": [
+      { "assert": "csClassExists", "name": "Item", "caption": "Basisversie" },
+      { "assert": "csClassExists", "name": "Room", "caption": "Basisversie" },
+      { "assert": "csContainsText", "contains": "/namespace\\s+[\\w.]+\\.Classes\\b/", "caption": "Basisversie", "description": "klassen in de submap Classes" },
+      { "assert": "csContainsText", "contains": "/string\\??\\s+Name\\s*\\{/", "caption": "Basisversie", "description": "property Name" },
+      { "assert": "csContainsText", "contains": "/string\\??\\s+Description\\s*\\{/", "caption": "Basisversie", "description": "property Description" },
+      { "assert": "csContainsText", "contains": "/bool\\s+IsLocked\\s*\\{/", "caption": "Basisversie", "description": "property IsLocked" },
+      { "assert": "csContainsText", "contains": "/\\s\\w+\\??\\s+Key\\s*\\{/", "caption": "Basisversie", "description": "property Key" },
+      { "assert": "csContainsText", "contains": "/Item\\??\\s+HiddenItem\\s*\\{/", "caption": "Basisversie", "description": "property HiddenItem" },
+      { "assert": "csContainsText", "contains": "/List<Item>\\s+Items\\s*\\{/", "caption": "Basisversie", "description": "property Items in Room" },
+      { "assert": "csConstructorExists", "class": "Item", "numParameters": 2, "caption": "Basisversie", "description": "constructor van Item met naam en beschrijving" },
+      { "assert": "csConstructorExists", "class": "Room", "numParameters": 2, "caption": "Basisversie", "description": "constructor van Room met naam en beschrijving" },
+      { "assert": "csContainsText", "contains": "/override\\s+string\\s+ToString\\s*\\(/", "caption": "Basisversie", "description": "ToString-override" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock[x\\:Name=\"txtRoomDesc\"]", "caption": "Basisversie", "description": "TextBlock txtRoomDesc" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock[x\\:Name=\"txtMessage\"]", "caption": "Basisversie", "description": "TextBlock txtMessage" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "ListBox[x\\:Name=\"lstRoomItems\"]", "caption": "Basisversie", "description": "ListBox lstRoomItems" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "ListBox[x\\:Name=\"lstMyItems\"]", "caption": "Basisversie", "description": "ListBox lstMyItems" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Button[Click]", "contains": "CHECK", "caption": "Basisversie", "description": "knop CHECK met Click-event" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Button[Click]", "contains": "USE ON", "caption": "Basisversie", "description": "knop USE ON met Click-event" },
+      { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Button[Click]", "contains": "PICK UP", "caption": "Basisversie", "description": "knop PICK UP met Click-event" },
+      { "assert": "csContainsText", "class": "MainWindow", "contains": "/private\\s+Room\\??\\s+\\w+/", "caption": "Basisversie", "description": "huidige kamer in een private veld" },
+      { "assert": "csMethodExists", "class": "MainWindow", "name": "UpdateUI", "caption": "Basisversie" },
+      { "assert": "csContainsText", "class": "MainWindow", "contains": "/\\.IsEnabled\\s*=/", "caption": "Basisversie", "description": "knoppen actief naargelang de selectie" }
+   ]
+}

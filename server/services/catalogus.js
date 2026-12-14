@@ -180,6 +180,7 @@ async function laad() {
                type: oef.props.type === 'wpf' ? 'wpf' : 'console',
                checkExceptions: oef.props.checkExceptions === true,
                pureMethods: alsPureMethods(oef.props.checkPureMethods),
+               heelProject: oef.props.checkWholeProject === true,
                verborgen: oef.props.verborgen === true,
             });
             tellingen.oefeningen++;

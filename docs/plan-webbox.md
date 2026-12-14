@@ -433,7 +433,7 @@ runner/  wasm-host/
   | CSB014 | niet pure methode, constructor of property | warning |
   | CSB015 | `+` tussen een string en een niet-constante waarde | warning |
   | CSB016 | ongebruikte private methode of property | warning |
-  | CSB017 | methode met meer dan 50 regels code | warning |
+  | CSB017 | methode met meer dan 100 regels code | warning |
   | CSB018 | meer dan vier niveaus van nesting in een methode | warning |
   | CSB020 | try-catch ontbreekt rond een bestandsbewerking of omzetting | error |
   | CSB021 | lege catch | warning |

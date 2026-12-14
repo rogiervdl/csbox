@@ -39,6 +39,12 @@ score op hoogstens 89 %.
 aan (try-catch rond bestandsbewerkingen en omzettingen, de vorm van try en
 catch); zonder die sleutel lopen ze niet.
 
+Bij een WPF-oefening lopen de stijlcontrole en de C#-tests enkel op de
+bestanden die de tests noemen (`file`), met de code-behind van de genoemde
+XAML-bestanden; noemt geen enkele test een bestand, dan op het hele project.
+`"checkWholeProject": true` laat ze altijd op het hele project lopen, bv. bij
+XAML-tests samen met tests op klassen in een submap `Classes`.
+
 `checkPureMethods` controleert of de hulpmethodes in `Program` en in de
 code-behind puur zijn (geen `Console`, geen WPF-controls, geen velden van
 buiten de methode). De eigen klassen worden altijd gecontroleerd; `Main`,
