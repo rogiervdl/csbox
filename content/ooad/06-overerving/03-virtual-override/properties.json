@@ -1,0 +1,22 @@
+{
+   "label": "03. virtual en override",
+   "tests": [
+      { "assert": "csPropertyExists", "class": "Ticket", "name": "Soort", "modifiers": ["public", "virtual"], "caption": "Code" },
+      { "assert": "csMethodExists", "class": "Ticket", "name": "BerekenPrijs", "modifiers": ["public", "virtual"], "returnType": "decimal", "caption": "Code" },
+      { "assert": "csClassExists", "name": "VipTicket", "base": "Ticket", "caption": "Code" },
+      { "assert": "csContainsText", "class": "VipTicket", "contains": "/:\\s*base\\s*\\(/", "description": "constructor van `VipTicket` roept `: base(...)` aan", "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "VipTicket", "name": "Soort", "modifiers": ["public", "override"], "caption": "Code" },
+      { "assert": "csMethodExists", "class": "VipTicket", "name": "BerekenPrijs", "modifiers": ["public", "override"], "returnType": "decimal", "caption": "Code" },
+      { "assert": "csContainsText", "class": "VipTicket", "contains": "base.BerekenPrijs()", "caption": "Code" },
+      { "assert": "csClassExists", "name": "StudentenTicket", "base": "Ticket", "caption": "Code" },
+      { "assert": "csContainsText", "class": "StudentenTicket", "contains": "/:\\s*base\\s*\\(/", "description": "constructor van `StudentenTicket` roept `: base(...)` aan", "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "StudentenTicket", "name": "Soort", "modifiers": ["public", "override"], "caption": "Code" },
+      { "assert": "csMethodExists", "class": "StudentenTicket", "name": "BerekenPrijs", "modifiers": ["public", "override"], "returnType": "decimal", "caption": "Code" },
+      { "assert": "csContainsText", "class": "StudentenTicket", "contains": "Servicekost", "description": "`StudentenTicket` gebruikt de protected property `Servicekost`", "caption": "Code" },
+      { "assert": "consoleContains", "contains": "Jazz in het park (VIP): € 85,00", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Jazz in het park (student): € 22,50", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Comedy Night (VIP): € 55,00", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Comedy Night (student): € 15,00", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Totaal: € 247,50", "caption": "Uitvoer" }
+   ]
+}

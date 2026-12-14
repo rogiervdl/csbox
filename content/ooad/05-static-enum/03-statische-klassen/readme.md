@@ -8,16 +8,21 @@
 
 Zie ook het hoofdstuk [Static & Enum](https://rogiervdl.github.io/CS-course/11_static_enum.html) in de cursus.
 
-Een **statische klasse** bevat alleen statische methodes en properties. Je kan er geen objecten uit maken (en er zijn dus bijgevolg ook geen constructors). Ze dienen vooral als een verzameling hulpmethodes en properties (utility class).
+Een **statische klasse** bevat alleen statische methodes en properties. Je kan er geen objecten uit maken (en er zijn dus bijgevolg ook geen constructors). Ze dienen vooral als een verzameling hulpmethodes en properties (utility class). Je kent er al een paar uit .NET: `Math`, `Console` en `File` zijn statische klassen; daarom schrijf je `Math.Round(...)` en niet `new Math()`.
 
 ```csharp
-// static klasse
+// statische klasse
 public static class MathHelper
 {
+   // statische methodes
    public static int Kwadraat(int n) => n * n;
    public static bool IsPositief(int n) => n > 0;
 }
+```
 
+Gebruik:
+
+```csharp
 Console.WriteLine(MathHelper.Kwadraat(4)); // 16
 MathHelper mh = new MathHelper(); // fout! kan geen objecten maken uit een statische klasse
 ```
@@ -39,8 +44,8 @@ MathHelper mh = new MathHelper(); // fout! kan geen objecten maken uit een stati
 ## Verwacht resultaat
 
 ```
-Oefening 3: tekst analyseren
-
+Oefening 3: statische klassen
+-------------
 'dit is een test':
  - bevat 4 woorden
  - is geschikt voor een titel

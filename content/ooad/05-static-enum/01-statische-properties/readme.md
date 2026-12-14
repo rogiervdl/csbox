@@ -13,19 +13,27 @@ Een **statische property** hoort bij de _klasse_, niet bij een instantie. Ze wor
 ```csharp
 public class Teller
 {
+   // statische property: één waarde voor de hele klasse
    public static int AantalAangemaakt { get; private set; }
+
+   // instantieproperty: een eigen waarde per object
    public string Naam { get; set; }
 
+   // constructor
    public Teller(string naam)
    {
       Naam = naam;
       AantalAangemaakt++; // verhoog de gemeenschappelijke teller
    }
 }
+```
 
+Gebruik:
+
+```csharp
 Teller t1 = new Teller("Alice");
 Teller t2 = new Teller("Bob");
-Console.WriteLine(Teller.AantalAangemaakt); // 2 — via klassenaam 'Teller'
+Console.WriteLine(Teller.AantalAangemaakt); // 2 — opgeroepen via klassenaam 'Teller'
 ```
 
 ## Opgave
@@ -43,7 +51,7 @@ Gegeven is de klasse `WorkshopDeelnemer` met properties `Naam` en `IsAanwezig` (
 ## Verwacht resultaat
 
 ```
-Oefening 1: deelnemers registreren
+Oefening 1: statische properties
 -------------
 Aantal aangemaakt: 3
 Aantal aanwezig: 2

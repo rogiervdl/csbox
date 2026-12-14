@@ -1,0 +1,15 @@
+{
+   "label": "05. Arrow methodes",
+   "tests": [
+      { "assert": "csMethodExists", "class": "Program", "name": "Kwadraat", "paramTypes": ["int"], "returnType": "int", "caption": "Code" },
+      { "assert": "csMethodExists", "class": "Program", "name": "IsEven", "paramTypes": ["int"], "returnType": "bool", "caption": "Code" },
+      { "assert": "csMethodExists", "class": "Program", "name": "Beoordeel", "paramTypes": ["int"], "returnType": "string", "caption": "Code" },
+      { "assert": "csMethodExists", "class": "Program", "name": "Initialen", "paramTypes": ["string", "string"], "returnType": "string", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": "/\\)\\s*=>/", "min": 4, "description": "de vier methodes gebruiken de arrow notatie `=>`", "points": 2, "caption": "Code" },
+      { "assert": "csNotContainsText", "class": "Program", "contains": "/\\breturn\\b/", "description": "geen `return`: gebruik de arrow notatie", "points": 0, "caption": "Code" },
+      { "assert": "consoleContains", "contains": "Kwadraat van 7: 49", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Is 7 even: False", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Score 38: niet geslaagd", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Initialen van Ada Lovelace: A.L.", "caption": "Uitvoer" }
+   ]
+}

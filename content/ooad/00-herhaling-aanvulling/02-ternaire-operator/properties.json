@@ -1,0 +1,15 @@
+{
+   "label": "02. Ternaire operator en null-operatoren",
+   "tests": [
+      { "assert": "csContainsText", "class": "Program", "contains": "/\\?\\s*\"[^\"]*\"\\s*:/", "min": 2, "description": "de ternaire operator `? :` om tussen twee teksten te kiezen", "points": 2, "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": "??", "min": 2, "description": "de operator `??` voor een standaardwaarde", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": "?.", "description": "de operator `?.` voor de lengte", "caption": "Code" },
+      { "assert": "csNotContainsText", "class": "Program", "contains": "else", "description": "geen `if`-`else`: kies de waarde met een operator", "points": 0, "caption": "Code" },
+      { "assert": "consoleContains", "contains": "45: niet geslaagd", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "3 studenten geslaagd", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "1 student niet geslaagd", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Bijnaam: onbekend", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Lengte bijnaam: 0", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Lengte woonplaats: 4", "caption": "Uitvoer" }
+   ]
+}

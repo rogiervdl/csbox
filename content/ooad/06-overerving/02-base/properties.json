@@ -1,0 +1,12 @@
+{
+   "label": "02. base",
+   "tests": [
+      { "assert": "csClassExists", "name": "Manager", "base": "Medewerker", "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "Manager", "name": "TeamGrootte", "types": ["int"], "caption": "Code" },
+      { "assert": "csConstructorExists", "class": "Manager", "paramTypes": ["string", "string", "int"], "caption": "Code" },
+      { "assert": "csContainsText", "class": "Manager", "contains": "/:\\s*base\\s*\\(/", "description": "constructor van `Manager` roept `: base(...)` aan", "points": 2, "caption": "Code" },
+      { "assert": "csContainsText", "class": "Manager", "contains": "base.ToString()", "points": 2, "caption": "Code" },
+      { "assert": "consoleContains", "contains": "Niels Verhoeven (IT), team: 8 personen", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Sofia Dimitriou (HR), team: 5 personen", "caption": "Uitvoer" }
+   ]
+}

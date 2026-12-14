@@ -1,0 +1,11 @@
+{
+   "label": "05. ToString()",
+   "tests": [
+      { "assert": "csMethodExists", "class": "Product", "name": "ToString", "modifiers": ["public", "override"], "returnType": "string", "points": 2, "caption": "Code" },
+      { "assert": "consoleContains", "contains": "product #0: [9112] Laptop - € 999,99 | 12 in voorraad", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "product #1: [2876] Bureaulamp - € 34,50 | niet in voorraad", "caption": "Uitvoer" },
+      { "assert": "csMethodExists", "class": "Klant", "name": "ToString", "modifiers": ["public", "override"], "returnType": "string", "points": 2, "caption": "Code" },
+      { "assert": "consoleContains", "contains": "klant: DIALLO, Amara <amara.diallo@voorbeeld.be>", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "klant: VERMEULEN, Lars <lars.v@voorbeeld.be>", "caption": "Uitvoer" }
+   ]
+}

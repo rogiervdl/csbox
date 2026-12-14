@@ -1,40 +1,32 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 
 public class Program
 {
    public static void Main()
    {
-      Console.WriteLine("Oefening 1: deelnemers registreren");
+      Console.WriteLine("Oefening 1: statische properties");
       Console.WriteLine("-------------");
 
-      // Gegeven in de map "Classes" is een klasse "WorkshopDeelnemer" met volgende properties:
-      //  - Naam (private setter)
-      //  - IsAanwezig (private setter)
-      //  - een constructor met parameters voor naam en aanwezigheidsstatus
-      //    
-      // 1. Voeg volgende static properties toe aan die klasse:
-      //  - een static property AantalAangemaakt (private setter)
-      //  - een static property AantalAanwezig (private setter)
+      // gegeven: de klasse WorkshopDeelnemer in de map Classes, met properties Naam en IsAanwezig en een constructor
       //
-      // 2. Pas de constructor aan zodat de statische properties aangepast worden.
+      // 1. Voeg twee statische properties toe:
+      //    - AantalAangemaakt (private setter)
+      //    - AantalAanwezig (private setter)
       //
-      // 3. Voeg daarna een (object)methode ZetAfwezig() toe.
-      //   - die methode moet de aanwezigheidsstatus aanpassen én het globale aantal aanwezigen correct houden
+      // 2. Pas de constructor aan zodat beide statische properties correct bijgehouden worden bij elke aanmaak.
+      //
+      // 3. Voeg een methode ZetAfwezig() toe:
+      //    - past de aanwezigheidsstatus aan én houdt AantalAanwezig correct bij
+      //    - let op: als een deelnemer al afwezig is, mag de teller niet nogmaals verlaagd worden
 
-      // Testcode:
-
-      // maak drie deelnemers aan, waarvan twee aanwezig zijn
-      WorkshopDeelnemer d1 = new("Amira", true);
-      WorkshopDeelnemer d2 = new("Bram", false);
-      WorkshopDeelnemer d3 = new("Noor", true);
-
-      // controle of statische properties correct bijgehouden worden
+      // maak drie deelnemers aan, waarvan twee aanwezig
+      WorkshopDeelnemer d1 = new WorkshopDeelnemer("Amira", true);
+      WorkshopDeelnemer d2 = new WorkshopDeelnemer("Bram", false);
+      WorkshopDeelnemer d3 = new WorkshopDeelnemer("Noor", true);
       Console.WriteLine($"Aantal aangemaakt: {WorkshopDeelnemer.AantalAangemaakt}");
       Console.WriteLine($"Aantal aanwezig: {WorkshopDeelnemer.AantalAanwezig}");
 
-      // let op: het aantal aanwezigen mag maar één keer aangepast worden!
+      // zet Noor twee keer afwezig: het aantal aanwezigen mag maar één keer dalen
       d3.ZetAfwezig();
       d3.ZetAfwezig();
       Console.WriteLine($"Aantal aanwezig na wijziging: {WorkshopDeelnemer.AantalAanwezig}");

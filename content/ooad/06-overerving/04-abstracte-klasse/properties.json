@@ -1,0 +1,17 @@
+{
+   "label": "04. Abstracte klasse",
+   "tests": [
+      { "assert": "csClassExists", "name": "CatalogusItem", "modifiers": ["abstract"], "points": 2, "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "CatalogusItem", "name": "Titel", "types": ["string"], "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "CatalogusItem", "name": "InventarisNummer", "types": ["string"], "caption": "Code" },
+      { "assert": "csClassExists", "name": "Boek", "base": "CatalogusItem", "caption": "Code" },
+      { "assert": "csClassExists", "name": "FilmDvd", "base": "CatalogusItem", "caption": "Code" },
+      { "assert": "csClassExists", "name": "EBoek", "base": "CatalogusItem", "caption": "Code" },
+      { "assert": "csNotContainsText", "class": "Boek", "contains": "/\\b(Titel|InventarisNummer)\\s*\\{/", "description": "`Titel` en `InventarisNummer` zijn verwijderd uit `Boek`", "caption": "Code" },
+      { "assert": "csNotContainsText", "class": "FilmDvd", "contains": "/\\b(Titel|InventarisNummer)\\s*\\{/", "description": "`Titel` en `InventarisNummer` zijn verwijderd uit `FilmDvd`", "caption": "Code" },
+      { "assert": "csNotContainsText", "class": "EBoek", "contains": "/\\b(Titel|InventarisNummer)\\s*\\{/", "description": "`Titel` en `InventarisNummer` zijn verwijderd uit `EBoek`", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": "List<CatalogusItem>", "caption": "Code" },
+      { "assert": "consoleContains", "contains": "Catalogus:", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "/Catalogus:\\s+\\[B-10042\\] De hemel is altijd paars\\s+\\[D-08821\\] Koko\\s+\\[E-00003\\] C# in een notendop/", "description": "de catalogus toont de drie items", "points": 2, "caption": "Uitvoer" }
+   ]
+}

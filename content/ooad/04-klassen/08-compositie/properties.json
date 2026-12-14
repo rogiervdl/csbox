@@ -1,0 +1,22 @@
+{
+   "label": "08. Compositie",
+   "tests": [
+      { "assert": "csClassExists", "name": "Klant", "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "Klant", "name": "Naam", "types": ["string"], "isAuto": true, "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "Klant", "name": "Email", "types": ["string"], "isAuto": true, "points": 0.25, "caption": "Code" },
+      { "assert": "csMethodExists", "class": "Klant", "name": "ToString", "modifiers": ["public", "override"], "returnType": "string", "points": 0.25, "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "Bestelling", "name": "Klant", "types": ["Klant"], "isAuto": true, "points": 2, "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "Bestelling", "name": "Producten", "types": ["List<Product>"], "isAuto": true, "points": 2, "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "Bestelling", "name": "Producten", "accessors": ["get"], "description": "`Producten` is readonly: `{ get; }`", "points": 0.25, "caption": "Code" },
+      { "assert": "csConstructorExists", "class": "Bestelling", "paramTypes": ["int", "Klant"], "description": "constructor `Bestelling(int bestellingId, Klant klant)`", "points": 0.25, "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "Bestelling", "name": "TotaalBedrag", "types": ["decimal"], "isAuto": false, "points": 2, "caption": "Code" },
+      { "assert": "csMethodExists", "class": "Bestelling", "name": "VoegProductToe", "modifiers": ["public"], "paramTypes": ["Product"], "points": 2, "caption": "Code" },
+      { "assert": "csContainsText", "class": "Bestelling", "contains": "throw new ArgumentException", "description": "`VoegProductToe()` gooit een `ArgumentException` als het product niet in voorraad is", "points": 0.25, "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": "VoegProductToe(", "min": 6, "description": "producten toegevoegd met `VoegProductToe()`", "points": 2, "caption": "Code" },
+      { "assert": "csNotContainsText", "class": "Program", "contains": "Producten.Add", "description": "geen `Producten.Add()` in `Program`: gebruik `VoegProductToe()`", "points": 0, "caption": "Code" },
+      { "assert": "consoleContains", "contains": "Fout: Bureaulamp is niet in voorraad.", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "#1 — Amara Diallo (amara.diallo@voorbeeld.be) | 3 product(en) | € 1124,44", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "#2 — Yuna Kim (yuna.kim@voorbeeld.be) | 2 product(en) | € 1448,99", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Resterende voorraad Laptop: 10", "caption": "Uitvoer" }
+   ]
+}

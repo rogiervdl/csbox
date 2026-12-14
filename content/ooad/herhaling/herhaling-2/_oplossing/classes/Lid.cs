@@ -20,14 +20,6 @@ class Lid
    public Lidtype Lidtype { get; set; }
    public bool IsActief { get; private set; } = true;
 
-   // constructor: ken een oplopend lidnummer toe en verhoog de tellers
-   public Lid(string naam, Lidtype lidtype)
-   {
-      Naam = naam;
-      Lidtype = lidtype;
-      AantalActief++;
-   }
-
    /// Geeft het kortingspercentage terug voor een bepaald lidtype.
    public static int BerekenKortingsPercentage(Lidtype type)
    {
@@ -43,6 +35,14 @@ class Lid
       if (!IsActief) return;
       IsActief = false;
       AantalActief--;
+   }
+
+   // constructor: ken een oplopend lidnummer toe en verhoog de tellers
+   public Lid(string naam, Lidtype lidtype)
+   {
+      Naam = naam;
+      Lidtype = lidtype;
+      AantalActief++;
    }
 
    // tekstweergave: "Jana Peeters | Senior | actief"

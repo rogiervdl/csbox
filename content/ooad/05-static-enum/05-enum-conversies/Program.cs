@@ -10,17 +10,12 @@ public class Program
       // 1. Maak in de map Classes een enum Prioriteit met waarden:
       //    Laag, Normaal, Hoog, Kritiek
       //
-      // 2. Test de volgende conversies (haal uit commentaar):
-      //    - een enumwaarde tonen als tekst
-      //    - dezelfde enumwaarde omzetten naar int
-      //    - de prioriteit met 1 ophogen via rekenkundige operatie en het resultaat tonen
-
-      // Testcode (haal uit commentaar):
-      //Prioriteit p1 = Prioriteit.Hoog;
-      //Console.WriteLine($"Enumwaarde: {p1}");
-      //int cijfer = (int)p1;
-      //Console.WriteLine($"Als int: {cijfer}");
-      //Prioriteit p2 = p1 + 1;
-      //Console.WriteLine($"Nog hogere prioriteit: {p2}");
+      // 2. Zet Prioriteit.Hoog om naar een int en toon: "Hoog als getal: 2"
+      //
+      // 3. Zet het getal 0 om naar een Prioriteit en toon: "Getal 0 als prioriteit: Laag"
+      //
+      // 4. Zet de tekst "Kritiek" om naar een Prioriteit en toon: "Tekst "Kritiek" als prioriteit: Kritiek"
+      //
+      // 5. Toon "Alle prioriteiten:" en overloop alle prioriteiten: "0: Laag", "1: Normaal"...
    }
 }

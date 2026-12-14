@@ -1,46 +1,38 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 public class Program
 {
    public static void Main()
    {
-      Console.WriteLine("\nOefening 4: bestelstatus");
+      Console.WriteLine("Oefening 4: enums");
       Console.WriteLine("-------------");
 
-      // 1. Maak in de map "Classes" een enum "BestelStatus" met deze waarden:
-      //  - Nieuw
-      //  - InBehandeling
-      //  - Verzonden
-      //  - Geleverd
-      //  - Geannuleerd
+      // 1. Maak in de map Classes een enum BestelStatus met waarden:
+      //    Nieuw, InBehandeling, Verzonden, Geleverd, Geannuleerd
       //
-      // 2. Maak daarna een klasse "Bestelling" met:
-      //  - KlantNaam
-      //  - ProductNaam
-      //  - Status
+      // 2. Maak een klasse Bestelling met properties:
+      //    KlantNaam (string), ProductNaam (string), Status (van type BestelStatus)
       //
-      // 3. Voeg ook een property KanNogGewijzigdWorden toe:
-      //  - niet elke status laat nog wijzigingen toe; zorg dus dat de methode enkel true teruggeeft wanneer dat logisch is.
+      // 3. Voeg een berekende property KanNogGewijzigdWorden toe:
+      //    true zolang de status Nieuw of InBehandeling is
       //
-      // 4. Voeg een override van ToString() toe die de klantnaam, productnaam en bestelstatus netjes weergeeft (zie screenshot).
+      // 4. Override ToString(): "Sara: Laptop - Nieuw - wijzigbaar: ja"
 
-      // Tescode:
+      // een bestelling per status
+      List<Bestelling> bestellingen = new List<Bestelling>
+      {
+         new Bestelling { KlantNaam = "Sara", ProductNaam = "Laptop", Status = BestelStatus.Nieuw },
+         new Bestelling { KlantNaam = "Lotte", ProductNaam = "Monitor", Status = BestelStatus.InBehandeling },
+         new Bestelling { KlantNaam = "Imran", ProductNaam = "Muis", Status = BestelStatus.Verzonden },
+         new Bestelling { KlantNaam = "Noor", ProductNaam = "Koptelefoon", Status = BestelStatus.Geleverd },
+         new Bestelling { KlantNaam = "Yusuf", ProductNaam = "Webcam", Status = BestelStatus.Geannuleerd }
+      };
 
-      Bestelling b1 = new()
+      // toon de bestellingen
+      foreach (Bestelling bestelling in bestellingen)
       {
-         KlantNaam = "Sara",
-         ProductNaam = "Laptop",
-         Status = BestelStatus.Nieuw
-      };
-      Bestelling b2 = new()
-      {
-         KlantNaam = "Imran",
-         ProductNaam = "Muis",
-         Status = BestelStatus.Verzonden
-      };
-      Console.WriteLine(b1);
-      Console.WriteLine(b2);
+         Console.WriteLine(bestelling);
+      }
    }
 }

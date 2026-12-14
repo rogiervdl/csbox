@@ -1,8 +1,5 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-
-internal enum Prioriteit
+// de mogelijke prioriteiten van een taak
+public enum Prioriteit
 {
    Laag,
    Normaal,

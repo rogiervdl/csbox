@@ -1,11 +1,16 @@
 {
    "label": "04. Enums",
    "tests": [
-      { "assert": "csEnumExists", "name": "BestelStatus", "caption": "Code" },
+      { "assert": "csEnumExists", "name": "BestelStatus", "values": ["Nieuw", "InBehandeling", "Verzonden", "Geleverd", "Geannuleerd"], "points": 2, "caption": "Code" },
       { "assert": "csClassExists", "name": "Bestelling", "caption": "Code" },
-      { "assert": "csPropertyExists", "class": "Bestelling", "name": "Status", "types": ["BestelStatus"], "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "Bestelling", "name": "KlantNaam", "types": ["string"], "isAuto": true, "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "Bestelling", "name": "ProductNaam", "types": ["string"], "isAuto": true, "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "Bestelling", "name": "Status", "types": ["BestelStatus"], "points": 2, "caption": "Code" },
       { "assert": "csPropertyExists", "class": "Bestelling", "name": "KanNogGewijzigdWorden", "types": ["bool"], "accessors": ["get"], "caption": "Code" },
-      { "assert": "consoleContains", "contains": "Laptop - Nieuw - wijzigbaar: ja", "caption": "Uitvoer" },
-      { "assert": "consoleContains", "contains": "Muis - Verzonden - wijzigbaar: nee", "caption": "Uitvoer" }
+      { "assert": "csMethodExists", "class": "Bestelling", "name": "ToString", "modifiers": ["public", "override"], "returnType": "string", "caption": "Code" },
+      { "assert": "consoleContains", "contains": "Sara: Laptop - Nieuw - wijzigbaar: ja", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Lotte: Monitor - InBehandeling - wijzigbaar: ja", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Imran: Muis - Verzonden - wijzigbaar: nee", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Yusuf: Webcam - Geannuleerd - wijzigbaar: nee", "caption": "Uitvoer" }
    ]
 }

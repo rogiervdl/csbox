@@ -1,10 +1,11 @@
 {
    "label": "01. Eenvoudige overerving",
    "tests": [
-      { "assert": "csClassExists", "name": "ProfessioneleKlant", "base": "Klant", "caption": "Code" },
-      { "assert": "csPropertyExists", "class": "ProfessioneleKlant", "name": "BedrijfsNaam", "caption": "Code" },
-      { "assert": "csPropertyExists", "class": "ProfessioneleKlant", "name": "BtwNummer", "caption": "Code" },
-      { "assert": "csMethodExists", "class": "ProfessioneleKlant", "name": "ToString", "modifiers": ["public", "override"], "caption": "Code" },
-      { "assert": "consoleContains", "contains": "Niels Verhoeven (niels@studio42.be) - Studio 42 BV (BTW: BE0123.456.789)", "caption": "Uitvoer" }
+      { "assert": "csClassExists", "name": "ProfessioneleKlant", "base": "Klant", "points": 2, "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "ProfessioneleKlant", "name": "BedrijfsNaam", "types": ["string"], "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "ProfessioneleKlant", "name": "BtwNummer", "types": ["string"], "caption": "Code" },
+      { "assert": "csMethodExists", "class": "ProfessioneleKlant", "name": "ToString", "modifiers": ["public", "override"], "returnType": "string", "caption": "Code" },
+      { "assert": "consoleContains", "contains": "- Niels Verhoeven (niels@studio42.be) - Studio 42 BV (BTW: BE0123.456.789)", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "- Sofia Dimitriou (sofia@ateliernova.eu) - Atelier Nova (BTW: BE0897.654.321)", "caption": "Uitvoer" }
    ]
 }

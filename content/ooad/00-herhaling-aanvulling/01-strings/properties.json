@@ -1,0 +1,17 @@
+{
+   "label": "01. Strings",
+   "tests": [
+      { "assert": "csContainsText", "class": "Program", "contains": ".Split(", "min": 2, "description": "`Split()` om de gegevens en elke student op te splitsen", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": "string.Join(", "description": "`string.Join()` om de namen samen te voegen", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": "/,\\s*-10\\s*\\}/", "description": "uitlijning met `{…,-10}` in de tabel", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": ":F2}", "description": "opmaak `:F2` voor het gemiddelde", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": "/\\$@\"|@\\$\"/", "description": "een `$@`-string voor het rapport", "caption": "Code" },
+      { "assert": "consoleContains", "contains": "Aantal studenten: 4", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Naam      Score", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Carlos       91", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Namen: Amara, Kaito, Priya, Carlos", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Gemiddelde: 74,00", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "AMARA-KAITO-PRIYA-CARLOS", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "4 studenten verwerkt.", "caption": "Uitvoer" }
+   ]
+}

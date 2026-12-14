@@ -1,0 +1,15 @@
+{
+   "label": "06. Lambdas",
+   "tests": [
+      { "assert": "csContainsText", "class": "Program", "contains": "/\\.Count\\(\\s*\\w+\\s*=>/", "min": 2, "description": "`Count()` met een lambda", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": "/\\.Any\\(\\s*\\w+\\s*=>/", "min": 2, "description": "`Any()` met een lambda", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": "/\\.All\\(\\s*\\w+\\s*=>/", "description": "`All()` met een lambda", "caption": "Code" },
+      { "assert": "csNotContainsText", "class": "Program", "contains": "/\\b(for|foreach|while)\\s*\\(/", "description": "geen lussen: gebruik LINQ", "points": 0, "caption": "Code" },
+      { "assert": "consoleContains", "contains": "Aantal scores: 8", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Aantal geslaagden: 6", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Score van 90 of meer: True", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Alle scores minstens 40: False", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Namen met A: 2", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Naam langer dan 5 letters: True", "caption": "Uitvoer" }
+   ]
+}

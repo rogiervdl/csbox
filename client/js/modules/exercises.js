@@ -666,7 +666,9 @@ function scheduleSave() {
 }
 
 /**
- * Herstelt de laatste selectie vanuit de URL-hash of localStorage.
+ * Herstelt de laatste selectie vanuit de URL-hash of localStorage. Elke
+ * gevonden keuze komt in de hash en in localStorage, zodat de adresbalk en
+ * een volgend bezoek dezelfde oefening tonen.
  */
 function restoreSelection() {
    // het vak
@@ -675,6 +677,8 @@ function restoreSelection() {
    if (!savedSubject) return;
    selSubject.value = savedSubject;
    if (selSubject.value !== savedSubject) return;
+   Store.set(LS_SUBJECT, savedSubject);
+   setHash(savedSubject);
 
    // de module
    populateModules(savedSubject);
@@ -683,6 +687,8 @@ function restoreSelection() {
    if (!savedModule) return;
    selModule.value = savedModule;
    if (selModule.value !== savedModule) return;
+   Store.set(LS_MODULE, savedModule);
+   setHash(savedSubject, savedModule);
 
    // de oefening
    populateExercises(savedSubject, savedModule);
@@ -691,6 +697,8 @@ function restoreSelection() {
    if (!savedExercise) return;
    selExercise.value = savedExercise;
    if (selExercise.value !== savedExercise) return;
+   Store.set(LS_EXERCISE, savedExercise);
+   setHash(savedSubject, savedModule, savedExercise);
 
    loadExercise(savedSubject, savedModule, savedExercise);
 }
@@ -769,6 +777,21 @@ function handleSelExerciseChange() {
    loadExercise(subjectId, moduleId, exerciseId, true);
 }
 
+function handleWindowHashchange() {
+   // bewaar eerst de code van de huidige oefening
+   saveCode();
+
+   // leeg de lagere keuzelijsten en de opgave
+   selModule.innerHTML = '<option value="">Module...</option>';
+   selModule.disabled = true;
+   selExercise.innerHTML = '<option value="">Oefening...</option>';
+   selExercise.disabled = true;
+   resetReadme();
+
+   // kies de oefening uit de nieuwe hash, bv. na een link in de opgave
+   restoreSelection();
+}
+
 function handleBtnReadmeClick() {
    if (currentReadme) showReadme();
 }
@@ -840,6 +863,9 @@ function init(bijOefening = null) {
    divModalHeader.addEventListener('pointerdown', handleDivModalHeaderPointerdown);
    divModalHeader.addEventListener('pointermove', handleDivModalHeaderPointermove);
    divModalHeader.addEventListener('pointerup', handleDivModalHeaderPointerup);
+
+   // een link naar een andere oefening (#vak/module/oefening) laadt die oefening
+   window.addEventListener('hashchange', handleWindowHashchange);
 
    loadIndex();
 }

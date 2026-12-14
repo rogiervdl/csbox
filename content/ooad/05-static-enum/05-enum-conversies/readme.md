@@ -1,6 +1,6 @@
 # Enum conversies
 
-**Doel:** een enum omzetten naar `int` en omgekeerd.
+**Doel:** een enum omzetten naar `int` en `string` en omgekeerd, en alle waarden van een enum overlopen.
 
 **Werkwijze:** maak de oefening hier in CsBox, of in Visual Studio (open je repository > Sln5StaticEnum > Console05EnumConversie) en kopieer of upload je oplossing naar CsBox om feedback te vragen.
 
@@ -8,34 +8,63 @@
 
 Zie ook het hoofdstuk [Static & Enum](https://rogiervdl.github.io/CS-course/11_static_enum.html) in de cursus.
 
-Elke enum-waarde heeft intern een `int`-waarde (standaard 0, 1, 2, …). Je kan heen en weer casten:
+Elke enumwaarde heeft intern een `int`-waarde, standaard 0, 1, 2...
 
 ```csharp
-public enum SeizoenType { Lente, Zomer, Herfst, Winter } // Lente = 0, Zomer = 1...
-SeizoenType s = SeizoenType.Herfst; // 2
-
-int getal = (int)s;                // enum → int: 2
-SeizoenType s2 = (SeizoenType)3;   // int → enum: Winter
-string tekst = s.ToString();       // enum → string: "Herfst"
-SeizoenType volgend = s + 1;       // rekenkundige operatie op enum: Winter
+public enum SeizoenType
+{
+   Lente, // 0
+   Zomer, // 1
+   Herfst, // 2
+   Winter // 3
+}
 ```
+
+Gebruik:
+
+```csharp
+// enum naar int en omgekeerd
+SeizoenType seizoen = SeizoenType.Herfst;
+int getal = (int)seizoen; // 2
+SeizoenType seizoen2 = (SeizoenType)3; // Winter
+
+// enum naar string en omgekeerd
+string tekst = seizoen.ToString(); // "Herfst"
+SeizoenType seizoen3 = Enum.Parse<SeizoenType>("Zomer"); // Zomer
+
+// alle waarden overlopen
+foreach (SeizoenType s in Enum.GetValues<SeizoenType>())
+{
+   Console.WriteLine(s);
+}
+```
+
+`Enum.Parse` geeft een exception als de tekst geen geldige waarde is.
 
 ## Opgave
 
 1. Maak een enum `Prioriteit` met de waarden:
    `Laag`, `Normaal`, `Hoog`, `Kritiek`.
 
-2. Test de volgende conversies:
-   - Een enumwaarde tonen als tekst (bv. `"Hoog"`).
-   - Dezelfde enumwaarde omzetten naar `int`.
-   - De prioriteit met 1 ophogen via een rekenkundige operatie (`p1 + 1`) en het resultaat tonen.
+2. Zet `Prioriteit.Hoog` om naar een `int` en toon het resultaat.
+
+3. Zet het getal `0` om naar een `Prioriteit` en toon het resultaat.
+
+4. Zet de tekst `"Kritiek"` om naar een `Prioriteit` met `Enum.Parse` en toon het resultaat.
+
+5. Overloop alle prioriteiten met `Enum.GetValues` en toon van elke prioriteit het getal en de naam.
 
 ## Verwacht resultaat
 
 ```
 Oefening 5: enum conversies
 -------------
-Enumwaarde: Hoog
-Als int: 2
-Nog hogere prioriteit: Kritiek
+Hoog als getal: 2
+Getal 0 als prioriteit: Laag
+Tekst "Kritiek" als prioriteit: Kritiek
+Alle prioriteiten:
+0: Laag
+1: Normaal
+2: Hoog
+3: Kritiek
 ```

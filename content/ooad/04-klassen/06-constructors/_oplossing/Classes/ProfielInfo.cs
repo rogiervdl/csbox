@@ -1,23 +1,21 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 
 public class ProfielInfo
 {
-   // Properties (verplichte info)
+   // automatische properties (verplichte info)
    public int Id { get; set; }
    public string Gebruikersnaam { get; set; }
    public string Email { get; set; }
-   public DateTime AanmaakDatum { get; private set; }
+   public DateTime AanmaakDatum { get; set; }
 
-   // Properties (optionele info)
+   // automatische properties (optionele info)
    public string Voornaam { get; set; } = "";
    public string Achternaam { get; set; } = "";
    public string Biografie { get; set; } = "";
    public string Website { get; set; } = "";
    public bool IsPubliek { get; set; } = true;
 
-   // Berekende properties
+   // berekende property: alle optionele gegevens ingevuld
    public bool IsVolledig
    {
       get
@@ -26,27 +24,27 @@ public class ProfielInfo
       }
    }
 
-   // Verplichte constructor — minimale gegevens om een geldig profiel te maken
-   public ProfielInfo(int id, string gn, string em)
+   // constructor met de verplichte gegevens: minimaal nodig voor een geldig profiel
+   public ProfielInfo(int id, string gebruikersnaam, string email)
    {
       Id = id;
-      Gebruikersnaam = gn;
-      Email = em;
+      Gebruikersnaam = gebruikersnaam;
+      Email = email;
       AanmaakDatum = DateTime.Now;
    }
 
-   // Uitgebreide constructor — verplichte én optionele gegevens in één keer
-   public ProfielInfo(int id, string gn, string em, string vn, string an,
-      string bio, string ws, bool isP) : this(id, gn, em) // roept de verplichte constructor aan
+   // uitgebreide constructor: roept eerst de constructor met de verplichte gegevens op
+   public ProfielInfo(int id, string gebruikersnaam, string email, string voornaam, string achternaam,
+      string biografie, string website, bool isPubliek) : this(id, gebruikersnaam, email)
    {
-      Voornaam = vn;
-      Achternaam = an;
-      Biografie = bio;
-      Website = ws;
-      IsPubliek = isP;
+      Voornaam = voornaam;
+      Achternaam = achternaam;
+      Biografie = biografie;
+      Website = website;
+      IsPubliek = isPubliek;
    }
 
-   // ToString override
+   // geeft een tekstweergave van het profiel
    public override string ToString()
    {
       return $"{Gebruikersnaam} - {(IsPubliek ? "publiek" : "privé")}";

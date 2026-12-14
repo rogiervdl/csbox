@@ -1,9 +1,15 @@
 {
    "label": "05. Enum conversies",
    "tests": [
-      { "assert": "csEnumExists", "name": "Prioriteit", "values": ["Laag", "Normaal", "Hoog", "Kritiek"], "caption": "Code" },
-      { "assert": "consoleContains", "contains": "Enumwaarde: Hoog", "caption": "Uitvoer" },
-      { "assert": "consoleContains", "contains": "Als int: 2", "caption": "Uitvoer" },
-      { "assert": "consoleContains", "contains": "hogere prioriteit: Kritiek", "caption": "Uitvoer" }
+      { "assert": "csEnumExists", "name": "Prioriteit", "values": ["Laag", "Normaal", "Hoog", "Kritiek"], "points": 2, "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": "(int)", "description": "enum naar int met `(int)`", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": "(Prioriteit)", "description": "int naar enum met `(Prioriteit)`", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": "Enum.Parse", "description": "string naar enum met `Enum.Parse`", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": "Enum.GetValues", "description": "alle waarden overlopen met `Enum.GetValues`", "caption": "Code" },
+      { "assert": "consoleContains", "contains": "Hoog als getal: 2", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Getal 0 als prioriteit: Laag", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Tekst \"Kritiek\" als prioriteit: Kritiek", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "0: Laag", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "3: Kritiek", "caption": "Uitvoer" }
    ]
 }

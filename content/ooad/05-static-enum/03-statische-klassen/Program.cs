@@ -4,7 +4,7 @@ public class Program
 {
    public static void Main()
    {
-      Console.WriteLine("Oefening 3: tekst analyseren");
+      Console.WriteLine("Oefening 3: statische klassen");
       Console.WriteLine("-------------");
 
       // Maak in de map Classes een statische klasse TekstAnalyse:
@@ -19,16 +19,17 @@ public class Program
       //       * de tekst geen verboden woorden of karakters bevat
       //   Zorg dat alle methodes null- en lege-string-veilig zijn.
 
-      // Testcode (haal uit commentaar):
-      //Console.WriteLine();
-      //string[] teksten = { "dit is een test", "gratis truncate aanbieding", "Workshop C# basis", "delete titel", "" };
-      //foreach (string tekst in teksten)
-      //{
-      //    Console.WriteLine($"'{tekst}':");
-      //    Console.WriteLine($" - bevat {TekstAnalyse.AantalWoorden(tekst)} woorden");
-      //    if (TekstAnalyse.BevatVerbodenWoord(tekst)) Console.WriteLine(" - bevat verboden woord");
-      //    if (TekstAnalyse.BevatVerbodenKarakter(tekst)) Console.WriteLine(" - bevat verboden karakter");
-      //    Console.WriteLine($" - is {(TekstAnalyse.IsGeschiktVoorTitel(tekst) ? "geschikt" : "niet geschikt")} voor een titel");
-      //}
+      // test met onderstaande code (haal uit commentaar):
+      /*
+      string[] teksten = { "dit is een test", "gratis truncate aanbieding", "Workshop C# basis", "delete titel", "" };
+      foreach (string tekst in teksten)
+      {
+         Console.WriteLine($"'{tekst}':");
+         Console.WriteLine($" - bevat {TekstAnalyse.AantalWoorden(tekst)} woorden");
+         if (TekstAnalyse.BevatVerbodenWoord(tekst)) Console.WriteLine(" - bevat verboden woord");
+         if (TekstAnalyse.BevatVerbodenKarakter(tekst)) Console.WriteLine(" - bevat verboden karakter");
+         Console.WriteLine($" - is {(TekstAnalyse.IsGeschiktVoorTitel(tekst) ? "geschikt" : "niet geschikt")} voor een titel");
+      }
+      */
    }
 }

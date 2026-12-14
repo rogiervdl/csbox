@@ -1,7 +1,14 @@
 {
    "label": "06. Constructors",
    "tests": [
-      { "assert": "csConstructorExists", "class": "ProfielInfo", "numParameters": 3, "caption": "Code" },
-      { "assert": "csConstructorExists", "class": "ProfielInfo", "numParameters": 8, "caption": "Code" }
+      { "assert": "csConstructorExists", "class": "ProfielInfo", "paramTypes": ["int", "string", "string"], "description": "constructor met de verplichte gegevens", "points": 2, "caption": "Code" },
+      { "assert": "csConstructorExists", "class": "ProfielInfo", "paramTypes": ["int", "string", "string", "string", "string", "string", "string", "bool"], "description": "constructor met alle properties behalve `AanmaakDatum`", "points": 2, "caption": "Code" },
+      { "assert": "csContainsText", "class": "ProfielInfo", "contains": "/:\\s*this\\s*\\(/", "description": "de uitgebreide constructor hergebruikt de eerste met `:this()`", "points": 2, "caption": "Code" },
+      { "assert": "csContainsText", "class": "ProfielInfo", "contains": "DateTime.Now", "description": "`AanmaakDatum` krijgt `DateTime.Now` in de constructor", "caption": "Code" },
+      { "assert": "csPropertyReadonly", "class": "ProfielInfo", "name": "IsVolledig", "caption": "Code" },
+      { "assert": "csMethodExists", "class": "ProfielInfo", "name": "ToString", "modifiers": ["public", "override"], "returnType": "string", "caption": "Code" },
+      { "assert": "consoleContains", "contains": "kaito99 - publiek | profiel is onvolledig", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "priya_s - publiek | profiel is volledig", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "carlos_m - privé | profiel is onvolledig", "caption": "Uitvoer" }
    ]
 }

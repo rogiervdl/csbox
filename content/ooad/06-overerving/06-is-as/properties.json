@@ -1,0 +1,18 @@
+{
+   "label": "06. is en as",
+   "tests": [
+      { "assert": "csPropertyExists", "class": "Workout", "name": "Punten", "types": ["int"], "modifiers": ["abstract"], "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "Cardio", "name": "Punten", "modifiers": ["override"], "points": 0.5, "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "Krachttraining", "name": "Punten", "modifiers": ["override"], "points": 0.5, "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "Stretching", "name": "Punten", "modifiers": ["override"], "points": 0.5, "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": "/\\bis\\s+Cardio\\b/", "description": "type controleren met `is Cardio`", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": "/\\bis\\s+Krachttraining\\b/", "description": "type controleren met `is Krachttraining`", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": "/\\bis\\s+Stretching\\b/", "description": "type controleren met `is Stretching`", "caption": "Code" },
+      { "assert": "consoleContains", "contains": "/\\[Cardio\\]\\s+Ochtendrun — 5,2 km/", "description": "uitvoer bevat `[Cardio] Ochtendrun — 5,2 km`", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "/\\[Krachttraining\\]\\s+Squat — 80 kg × 8 reps/", "description": "uitvoer bevat `[Krachttraining] Squat — 80 kg × 8 reps`", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "/\\[Stretching\\]\\s+Nekrol — Nek/", "description": "uitvoer bevat `[Stretching] Nekrol — Nek`", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "/Cardio:\\s+163/", "description": "uitvoer bevat `Cardio: 163`", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "/Krachttraining:\\s+272/", "description": "uitvoer bevat `Krachttraining: 272`", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "/Stretching:\\s+20/", "description": "uitvoer bevat `Stretching: 20`", "caption": "Uitvoer" }
+   ]
+}

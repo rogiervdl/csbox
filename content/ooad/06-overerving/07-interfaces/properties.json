@@ -1,0 +1,18 @@
+{
+   "label": "07. Interfaces (optioneel)",
+   "tests": [
+      { "assert": "csClassExists", "name": "Speler", "base": "IComparable", "description": "`Speler` implementeert `IComparable<Speler>`", "points": 2, "caption": "Code" },
+      { "assert": "csMethodExists", "class": "Speler", "name": "CompareTo", "modifiers": ["public"], "returnType": "int", "caption": "Code" },
+      { "assert": "csClassExists", "name": "IExporteerbaar", "description": "interface `IExporteerbaar` bestaat", "caption": "Code" },
+      { "assert": "csContainsText", "class": "IExporteerbaar", "contains": "/\\binterface\\s+IExporteerbaar\\b/", "description": "`IExporteerbaar` is een `interface`", "caption": "Code" },
+      { "assert": "csMethodExists", "class": "IExporteerbaar", "name": "NaarCsv", "returnType": "string", "caption": "Code" },
+      { "assert": "csClassExists", "name": "Speler", "base": "IExporteerbaar", "description": "`Speler` implementeert ook `IExporteerbaar`", "points": 2, "caption": "Code" },
+      { "assert": "csMethodExists", "class": "Speler", "name": "NaarCsv", "modifiers": ["public"], "returnType": "string", "caption": "Code" },
+      { "assert": "consoleContains", "contains": "1. Amara - 1250", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "2. Kaito - 980", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "3. Lotte - 980", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "5. Jonas - 450", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Amara;1250", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Jonas;450", "caption": "Uitvoer" }
+   ]
+}

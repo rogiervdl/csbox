@@ -27,11 +27,30 @@ Auto autoX = new Auto();
 ...
 ```
 
-Je kan de klasse en de instanties die je eruit maakt gebruiken zoals elk gegevenstype en variabelen, zoals in lijsten of methodes:
+Je kan dit inkorten tot:
+
+```csharp
+Auto mijnFord = new(); // type wordt afgeleid van de declaratie links 
+Auto mijnKever = new();
+Auto autoX = new();
+...
+```
+
+Je kan dit ook doen bij bv. lijsten:
+
+```csharp
+List<string> namen = new(); // zelfde als new List<string>()
+...
+```
+
+Beide notaties zijn gelijkwaardig en een kwestie van persoonlijke voorkeur.
+
+Je kan de klasse gebruiken zoals elk ander gegevenstype, en de instanties zoals elke andere variabele, bv. in lijsten of methodes:
 
 ```csharp
 // gebruik in een methode
-public static void ToonAuto(Auto a) {
+public static void ToonAuto(Auto a)
+{
    ...
 }
 

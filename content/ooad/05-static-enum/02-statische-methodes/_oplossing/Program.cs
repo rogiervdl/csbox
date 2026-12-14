@@ -1,38 +1,39 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text.RegularExpressions;
 
 public class Program
 {
    public static void Main()
    {
-      Console.WriteLine("\nOefening 2: couponcodes controleren");
+      Console.WriteLine("Oefening 2: statische methodes");
       Console.WriteLine("-------------");
 
-      // 1. Maak in de map "Classes" een klasse "CouponCode":
-      //   - private static string _couponRegex = @"^[A-Z]{3}\d{2}-[A-Z]{2}$";
-      //   - property "Code" van type string.
-      //   - property "IsGeldig" van type bool met alleen getter:
-      //     gebruik Regex.IsMatch(...) om te controleren of Code geldig is
-      //   - constructor met één parameter
-      //
-      // 2. Voeg vervolgens statische methode ControleerCode(string code) toe, die toelaat een gegeven code te controleren
-      //
-      // 3. Voeg tenslotte nog een statische methode Beschrijf(string code) toe: 
-      //   - als de code geldig is, geef je een tekst terug in dit formaat:
-      //     "Prefix=ABC, Nummer=12, Regio=DE"
-      //   - als de code ongeldig is, geef je "ongeldige code" terug.
-
-      // Testcode:
-
+      // gegeven: drie codes om te testen
       string[] codes = { "ABC12-DE", "AB12-DE", "XYZ99-BE" };
-      Console.WriteLine("\ntesten IsGeldig() methode:\n");
+
+      // 1. Maak in de map Classes een klasse CouponCode met:
+      //    - een private statisch veld couponRegex = @"^[A-Z]{3}\d{2}-[A-Z]{2}$"
+      //    - een property Code (string)
+      //    - een constructor met één parameter code
+      //    zet bovenaan het bestand: using System.Text.RegularExpressions;
+
+      // 2. Voeg een statische methode ControleerCode(string code) toe die met Regex.IsMatch() true of false teruggeeft
+      Console.WriteLine("ControleerCode():");
       foreach (string code in codes)
       {
          Console.WriteLine($"Code {code} is {(CouponCode.ControleerCode(code) ? "geldig" : "ongeldig")}");
       }
-      Console.WriteLine("\ntesten Beschrijf() methode:\n");
+      Console.WriteLine();
+
+      // 3. Voeg een berekende property IsGeldig toe die ControleerCode() gebruikt om Code te controleren
+      Console.WriteLine("IsGeldig:");
+      CouponCode coupon = new CouponCode("XYZ99-BE");
+      Console.WriteLine($"Coupon {coupon.Code} geldig: {coupon.IsGeldig}");
+      Console.WriteLine();
+
+      // 4. Voeg een statische methode Beschrijf(string code) toe:
+      //    - geldig: "Prefix=ABC, Nummer=12, Regio=DE"
+      //    - ongeldig: "ongeldige code"
+      Console.WriteLine("Beschrijf():");
       foreach (string code in codes)
       {
          Console.WriteLine($"Code {code}: {CouponCode.Beschrijf(code)}");

@@ -11,7 +11,7 @@ public class Program
       // 1. Breid de klasse ProfielInfo uit met twee constructors:
       //    - een constructor met enkel de verplichte gegevens als parameters (Id, Gebruikersnaam, Email)
       //      -> stel ook AanmaakDatum in op DateTime.Now
-      //    - een constructor met alle properties als parameters
+      //    - een constructor met alle properties behalve AanmaakDatum als parameters
       //      -> gebruik :this() om de code van de eerste constructor te hergebruiken
       // test met onderstaande code (haal uit commentaar):
       /*

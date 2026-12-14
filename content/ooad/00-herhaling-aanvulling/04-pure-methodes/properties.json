@@ -1,0 +1,17 @@
+{
+   "label": "04. Pure methodes",
+   "checkPureMethods": true,
+   "tests": [
+      { "assert": "csMethodExists", "class": "Program", "name": "AantalGeslaagd", "paramTypes": ["List<int>", "int"], "returnType": "int", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": "/int\\s+grens\\s*=\\s*50\\s*\\)/", "description": "`grens` is een optionele parameter met standaardwaarde 50", "caption": "Code" },
+      { "assert": "csMethodExists", "class": "Program", "name": "Gemiddelde", "paramTypes": ["List<int>"], "returnType": "double", "caption": "Code" },
+      { "assert": "csMethodExists", "class": "Program", "name": "Balk", "paramTypes": ["int", "char"], "returnType": "string", "caption": "Code" },
+      { "assert": "csNotContainsText", "class": "Program", "contains": "/static\\s+(List<int>|int)\\s+\\w+\\s*=/", "description": "geen variabelen `scores` en `grens` buiten de methodes", "tips": "Declareer de lijst met scores in `Main` en geef ze als parameter door.", "caption": "Code" },
+      { "assert": "csNotContainsText", "class": "Program", "contains": "ToonAantalGeslaagd", "description": "`ToonAantalGeslaagd()` is vervangen door `AantalGeslaagd()`", "caption": "Code" },
+      { "assert": "consoleContains", "contains": "Aantal geslaagd: 4", "points": 0, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Aantal geslaagd vanaf 70: 3", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Gemiddelde: 65,7", "points": 0, "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Balk: #####", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Balk: ***", "caption": "Uitvoer" }
+   ]
+}

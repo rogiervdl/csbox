@@ -1,32 +1,40 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 
 public class Program
 {
    public static void Main()
    {
-      Console.WriteLine("\nOefening 5: enum conversies");
+      Console.WriteLine("Oefening 5: enum conversies");
       Console.WriteLine("-------------");
 
-      // 1. Maak in de map "Classes" een enum "Prioriteit" met deze waarden:
-      //  - Laag
-      //  - Normaal
-      //  - Hoog
-      //  - Kritiek
+      // 1. Maak in de map Classes een enum Prioriteit met waarden:
+      //    Laag, Normaal, Hoog, Kritiek
       //
-      //  Test daarna:
-      //  - een enumwaarde tonen als tekst
-      //  - dezelfde enumwaarde omzetten naar int
-      //  - een int omzetten naar enum
+      // 2. Zet Prioriteit.Hoog om naar een int en toon: "Hoog als getal: 2"
+      //
+      // 3. Zet het getal 0 om naar een Prioriteit en toon: "Getal 0 als prioriteit: Laag"
+      //
+      // 4. Zet de tekst "Kritiek" om naar een Prioriteit en toon: "Tekst "Kritiek" als prioriteit: Kritiek"
+      //
+      // 5. Toon "Alle prioriteiten:" en overloop alle prioriteiten: "0: Laag", "1: Normaal"...
 
-      Prioriteit p1 = Prioriteit.Hoog;
-      Console.WriteLine($"Enumwaarde: {p1}");
+      // enum naar int
+      int getal = (int)Prioriteit.Hoog;
+      Console.WriteLine($"Hoog als getal: {getal}");
 
-      int cijfer = (int)p1;
-      Console.WriteLine($"Als int: {cijfer}");
+      // int naar enum
+      Prioriteit laag = (Prioriteit)0;
+      Console.WriteLine($"Getal 0 als prioriteit: {laag}");
 
-      Prioriteit p2 = p1 + 1;
-      Console.WriteLine($"Nog hogere prioriteit: {p2}");
+      // string naar enum
+      Prioriteit kritiek = Enum.Parse<Prioriteit>("Kritiek");
+      Console.WriteLine($"Tekst \"Kritiek\" als prioriteit: {kritiek}");
+
+      // overloop alle waarden
+      Console.WriteLine("Alle prioriteiten:");
+      foreach (Prioriteit prioriteit in Enum.GetValues<Prioriteit>())
+      {
+         Console.WriteLine($"{(int)prioriteit}: {prioriteit}");
+      }
    }
 }

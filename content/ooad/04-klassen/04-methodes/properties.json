@@ -1,0 +1,16 @@
+{
+   "label": "04. Methodes",
+   "tests": [
+      { "assert": "csMethodExists", "class": "Product", "name": "VoegVoorraadToe", "modifiers": ["public"], "paramTypes": ["int"], "returnType": "void", "caption": "Code" },
+      { "assert": "csMethodExists", "class": "Product", "name": "BerekenPrijs", "modifiers": ["public"], "paramTypes": ["int", "decimal"], "returnType": "decimal", "caption": "Code" },
+      { "assert": "csMethodExists", "class": "Product", "name": "HeeftInNaam", "modifiers": ["public"], "paramTypes": ["string"], "returnType": "bool", "caption": "Code" },
+      { "assert": "csMethodExists", "class": "Product", "name": "Verkoop", "modifiers": ["public"], "paramTypes": ["int"], "returnType": "bool", "caption": "Code" },
+      { "assert": "consoleContains", "contains": "Voorraad muis: 10", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Prijs 3 muizen met 10% korting: € 80,97", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Laptop bevat \"top\": True", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Muis bevat \"top\": False", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Verkoop 3 laptops: onvoldoende voorraad", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Verkoop 2 laptops: gelukt", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Voorraad laptop: 0", "caption": "Uitvoer" }
+   ]
+}

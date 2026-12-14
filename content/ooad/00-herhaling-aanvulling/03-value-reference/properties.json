@@ -1,0 +1,11 @@
+{
+   "label": "03. Waarde- en referentietypes",
+   "tests": [
+      { "assert": "csMethodExists", "class": "Program", "name": "Verhoogd", "paramTypes": ["int"], "returnType": "int", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": "/=\\s*Verhoogd\\(/", "description": "de teruggegeven waarde van `Verhoogd()` wordt toegekend", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": "/new List<int>\\(\\s*lijst\\s*\\)/", "description": "een echte kopie met `new List<int>(lijst)`", "points": 2, "caption": "Code" },
+      { "assert": "consoleContains", "contains": "x na Verhoogd: 6", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "lijst: 11, 12, 13, 99", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "echte kopie: 11, 12, 13, 99, 100", "caption": "Uitvoer" }
+   ]
+}

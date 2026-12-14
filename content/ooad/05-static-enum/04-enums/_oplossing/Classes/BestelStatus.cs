@@ -1,8 +1,5 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-
-internal enum BestelStatus
+// de mogelijke statussen van een bestelling
+public enum BestelStatus
 {
    Nieuw,
    InBehandeling,

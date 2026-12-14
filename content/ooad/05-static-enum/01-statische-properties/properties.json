@@ -3,8 +3,9 @@
    "tests": [
       { "assert": "csPropertyExists", "class": "WorkshopDeelnemer", "name": "AantalAangemaakt", "modifiers": ["static"], "accessors": ["get", "private set"], "isAuto": true, "caption": "Code" },
       { "assert": "csPropertyExists", "class": "WorkshopDeelnemer", "name": "AantalAanwezig", "modifiers": ["static"], "accessors": ["get", "private set"], "isAuto": true, "caption": "Code" },
-      { "assert": "csMethodExists", "class": "WorkshopDeelnemer", "name": "ZetAfwezig", "modifiers": ["public"], "caption": "Code" },
-      { "assert": "consoleContains", "contains": "aanwezig: 2", "caption": "Uitvoer" },
-      { "assert": "consoleContains", "contains": "wijziging: 1", "caption": "Uitvoer" }
+      { "assert": "csMethodExists", "class": "WorkshopDeelnemer", "name": "ZetAfwezig", "modifiers": ["public"], "returnType": "void", "caption": "Code" },
+      { "assert": "consoleContains", "contains": "Aantal aangemaakt: 3", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Aantal aanwezig: 2", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Aantal aanwezig na wijziging: 1", "caption": "Uitvoer", "tips": "Verlaag `AantalAanwezig` enkel als de deelnemer nog aanwezig was." }
    ]
 }

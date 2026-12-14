@@ -14,17 +14,17 @@ abstract class Voertuig
    public decimal DagPrijs { get; set; }
    public abstract int MaxPassagiers { get; }
 
+   // Berekent de totale huurprijs voor het opgegeven aantal dagen.
+   public decimal BerekenHuurprijs(int dagen)
+   {
+      return DagPrijs * dagen;
+   }
+
    // constructor
    public Voertuig(string merk, decimal dagPrijs)
    {
       Merk = merk;
       DagPrijs = dagPrijs;
-   }
-
-   // Berekent de totale huurprijs voor het opgegeven aantal dagen.
-   public decimal BerekenHuurprijs(int dagen)
-   {
-      return DagPrijs * dagen;
    }
 
    // tekstweergave: "Toyota Yaris (max. 5 passagier(s)) — €45,00/dag"

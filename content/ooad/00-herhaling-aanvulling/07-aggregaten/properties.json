@@ -1,0 +1,17 @@
+{
+   "label": "07. Aggregaten",
+   "tests": [
+      { "assert": "csContainsText", "class": "Program", "contains": ".Sum(", "min": 3, "description": "`Sum()` voor de scores, de prijzen en de letters", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": ".Average(", "description": "`Average()` voor de gemiddelde score", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": ".Min(", "description": "`Min()` voor de laagste score", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": ".Max(", "min": 2, "description": "`Max()` voor de hoogste score en de langste naam", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": "/\\.(Sum|Max)\\(\\s*\\w+\\s*=>/", "min": 2, "description": "`Sum()` en `Max()` met een lambda voor de namen", "caption": "Code" },
+      { "assert": "csNotContainsText", "class": "Program", "contains": "/\\b(for|foreach|while)\\s*\\(/", "description": "geen lussen: gebruik LINQ", "points": 0, "caption": "Code" },
+      { "assert": "consoleContains", "contains": "Totaal van de scores: 568", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Gemiddelde score: 71,0", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Laagste score: 38, hoogste score: 95", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Totaalprijs: € 80,24", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Langste naam: 6 letters", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Totaal aantal letters: 30", "caption": "Uitvoer" }
+   ]
+}

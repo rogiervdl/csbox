@@ -1,23 +1,19 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-
-internal class Bestelling
+public class Bestelling
 {
+   // automatische properties
    public string KlantNaam { get; set; }
    public string ProductNaam { get; set; }
    public BestelStatus Status { get; set; }
 
+   // berekende properties: enkel nieuwe bestellingen of bestellingen in behandeling zijn nog wijzigbaar
    public bool KanNogGewijzigdWorden
    {
-      get
-      {
-         return Status == BestelStatus.Nieuw || Status == BestelStatus.InBehandeling;
-      }
+      get { return Status == BestelStatus.Nieuw || Status == BestelStatus.InBehandeling; }
    }
 
+   // geeft een tekstweergave van de bestelling
    public override string ToString()
    {
-      return $"{ProductNaam} - {Status} - wijzigbaar: {(KanNogGewijzigdWorden ? "ja" : "nee")}";
+      return $"{KlantNaam}: {ProductNaam} - {Status} - wijzigbaar: {(KanNogGewijzigdWorden ? "ja" : "nee")}";
    }
 }

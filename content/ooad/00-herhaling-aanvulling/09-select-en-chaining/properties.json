@@ -1,0 +1,14 @@
+{
+   "label": "09. Select en chaining",
+   "tests": [
+      { "assert": "csContainsText", "class": "Program", "contains": "/\\.Select\\(\\s*\\w+\\s*=>/", "min": 3, "description": "`Select()` met een lambda", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": "/\\)\\s*\\.\\s*(Where|OrderBy|OrderByDescending|Select|Count|Average)\\(/", "min": 4, "description": "LINQ-methodes na elkaar opgeroepen (chaining)", "points": 2, "caption": "Code" },
+      { "assert": "csNotContainsText", "class": "Program", "contains": "/\\b(for|foreach|while)\\s*\\(/", "description": "geen lussen: gebruik LINQ", "points": 0, "caption": "Code" },
+      { "assert": "consoleContains", "contains": "Hoofdletters: AMARA, KAITO, PRIYA, CARLOS, YUNA, ANOUK", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Lengtes: 5, 5, 5, 6, 4, 5", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Geslaagd, van hoog naar laag: 95, 91, 88, 79, 72, 60", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Gemiddelde van de geslaagden: 80,8", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Korte namen: AMARA, ANOUK, KAITO, PRIYA, YUNA", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Geslaagd na bonus: 7", "caption": "Uitvoer" }
+   ]
+}

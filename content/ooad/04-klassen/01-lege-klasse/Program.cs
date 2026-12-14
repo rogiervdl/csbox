@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-
 public class Program
 {
    public static void Main()
@@ -8,7 +5,7 @@ public class Program
       Console.WriteLine("Oefening 1: lege klasse");
       Console.WriteLine("-------------");
 
-      // 1. Maak in de map Classes een lege klasse Knikker, zonder properties of constructors
+      // 1. maak in de map "Classes" een lege klasse "Knikker", zonder properties of constructors
 
       // 2. Maak een List<Knikker> met de naam "potje"
       // ...

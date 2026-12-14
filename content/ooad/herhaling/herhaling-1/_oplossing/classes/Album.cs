@@ -20,17 +20,17 @@ class Album
       get { return Nummers.Count <= 4; }
    }
 
+   /// Voegt een nummer toe aan de lijst van dit album.
+   public void VoegNummerToe(Nummer nummer)
+   {
+      Nummers.Add(nummer);
+   }
+
    // constructor
    public Album(string titel, int jaar)
    {
       Titel = titel;
       Jaar = jaar;
-   }
-
-   /// Voegt een nummer toe aan de lijst van dit album.
-   public void VoegNummerToe(Nummer nummer)
-   {
-      Nummers.Add(nummer);
    }
 
    // tekstweergave: "After Hours (2020) | 5 nummer(s) | LP"

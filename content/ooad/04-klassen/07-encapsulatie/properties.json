@@ -1,0 +1,12 @@
+{
+   "label": "07. Encapsulatie",
+   "tests": [
+      { "assert": "csPropertyExists", "class": "Bankrekening", "name": "Rekeningnummer", "types": ["string"], "isAuto": true, "accessors": ["get"], "description": "`Rekeningnummer` is readonly: `{ get; }`", "points": 2, "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "Bankrekening", "name": "Saldo", "types": ["decimal"], "isAuto": true, "accessors": ["get", "private set"], "description": "`Saldo` heeft een private setter: `{ get; private set; }`", "points": 2, "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "Bankrekening", "name": "Houder", "types": ["string"], "accessors": ["get", "set"], "description": "`Houder` blijft vrij aan te passen", "points": 0, "caption": "Code" },
+      { "assert": "csContainsText", "class": "Bankrekening", "contains": "throw new ArgumentException(", "min": 3, "description": "drie keer een `ArgumentException` in `Storten()` en `Afhalen()`", "caption": "Code" },
+      { "assert": "consoleContains", "contains": "Fout: Onvoldoende saldo.", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Fout: Bedrag moet positief zijn.", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "BE71 0961 2345 6769 (Amara Diallo): € 150,00", "caption": "Uitvoer" }
+   ]
+}

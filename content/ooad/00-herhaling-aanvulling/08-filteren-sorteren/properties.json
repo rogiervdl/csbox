@@ -1,0 +1,21 @@
+{
+   "label": "08. Filteren en sorteren",
+   "tests": [
+      { "assert": "csVariableExists", "class": "Program", "name": "geslaagd", "types": ["List<int>"], "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": "/\\.Where\\(\\s*\\w+\\s*=>/", "description": "`Where()` met een lambda", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": ".OrderBy(", "description": "`OrderBy()` om te sorteren", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": ".OrderByDescending(", "description": "`OrderByDescending()` om omgekeerd te sorteren", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": ".First(", "description": "`First()` voor de eerste score boven 90", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": ".FirstOrDefault(", "description": "`FirstOrDefault()` voor de eerste score boven 100", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": ".Take(", "description": "`Take()` voor de eerste drie namen", "caption": "Code" },
+      { "assert": "csContainsText", "class": "Program", "contains": ".Distinct(", "description": "`Distinct()` voor de steden zonder dubbels", "caption": "Code" },
+      { "assert": "csNotContainsText", "class": "Program", "contains": "/\\b(for|foreach|while)\\s*\\(/", "description": "geen lussen: gebruik LINQ", "points": 0, "caption": "Code" },
+      { "assert": "consoleContains", "contains": "Geslaagd: 72, 88, 91, 60, 79, 95", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Gesorteerd: 38, 45, 60, 72, 79, 88, 91, 95", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Omgekeerd alfabetisch: Yuna, Priya, Kaito, Carlos, Anouk, Amara", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Eerste score boven 90: 91", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Eerste score boven 100: 0", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Eerste drie namen: Amara, Kaito, Priya", "caption": "Uitvoer" },
+      { "assert": "consoleContains", "contains": "Steden: Gent, Aalst, Brugge, Leuven", "caption": "Uitvoer" }
+   ]
+}
