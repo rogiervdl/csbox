@@ -1,5 +1,6 @@
 {
    "label": "03. Chatbox",
+   "lesweek": 2,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBox[AcceptsReturn=True]", "caption": "XAML", "description": "berichtvak moet returns accepteren" },

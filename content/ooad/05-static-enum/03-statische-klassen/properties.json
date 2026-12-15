@@ -1,5 +1,6 @@
 {
    "label": "03. Statische klassen",
+   "lesweek": 5,
    "tests": [
       { "assert": "csClassExists", "name": "TekstAnalyse", "modifiers": ["static"], "description": "`TekstAnalyse` is een statische klasse: `static class`", "points": 2, "caption": "Code" },
       { "assert": "csVariableExists", "class": "TekstAnalyse", "name": "verbodenWoorden", "types": ["string[]"], "modifiers": ["private", "static"], "caption": "Code" },

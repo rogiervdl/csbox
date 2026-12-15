@@ -1,5 +1,6 @@
 {
    "label": "04. Abstracte klasse",
+   "lesweek": 6,
    "tests": [
       { "assert": "csClassExists", "name": "CatalogusItem", "modifiers": ["abstract"], "points": 2, "caption": "Code" },
       { "assert": "csPropertyExists", "class": "CatalogusItem", "name": "Titel", "types": ["string"], "caption": "Code" },

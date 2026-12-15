@@ -1,5 +1,6 @@
 {
    "label": "02. Alignment",
+   "lesweek": 1,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Grid Button[Content*=\"Button 2\"][HorizontalAlignment=\"Center\"]", "caption": "XAML", "description": "Button 2 gecentreerd, verticaal uitgerokken, Margin 10" },

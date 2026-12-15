@@ -7,12 +7,16 @@
  * grootte van de geüploade afbeeldingen en geluiden mee. De knop verschijnt
  * enkel bij een oefening met tests. Bij ongewijzigde code toont de knop de
  * vorige feedback opnieuw; de verversknop vraagt altijd een nieuwe
- * berekening, met een cooldown.
+ * berekening, met een cooldown. Tijdens een examen staat de knop grijs en
+ * uitgeschakeld. Een score gaat naar de voortgang; de code wordt dan ook
+ * bewaard, zodat het dashboard de code toont waarop de score slaat.
  *
  * @author Rogier van der Linde <rogier@bitmatters.be>
  */
 
+import { Auth } from './auth.js';
 import { Bestanden } from './bestanden.js';
+import { Voortgang } from './voortgang.js';
 import { Feedbacktekst } from './feedbacktekst.js';
 
 // DECLARATIES
@@ -23,6 +27,9 @@ const API = '/api/feedback';
 const API_WPF = '/api/feedback/wpf';
 const COOLDOWN_MS = 5000;
 const SECONDE_MS = 1000;
+
+// de tooltip van de uitgeschakelde knop tijdens een examen
+const EXAMEN_FEEDBACK = 'CSBox is in examenmodus, feedback is niet beschikbaar.';
 
 // de sterren: vijf, met een trofee bij 100 %
 const MAX_STERREN = 5;
@@ -46,6 +53,10 @@ let errors = null;
 
 // de markdown-parser met de veilige renderer
 let markdown = null;
+
+// wie het moet weten als het venster opent, en wie na een score
+let openLuisteraar = null;
+let scoreLuisteraar = null;
 
 // private DOM
 const btnFeedback = document.querySelector('#btn-feedback');
@@ -222,10 +233,63 @@ function toonResultaat(resultaat) {
 }
 
 /**
+ * Toont het venster en laat dat weten, zodat de AI-tutor sluit.
+ */
+function toonVenster() {
+   pnlFeedback.classList.remove('is-hidden');
+   if (openLuisteraar) openLuisteraar();
+}
+
+/**
+ * Sluit het venster.
+ */
+function sluit() {
+   pnlFeedback.classList.add('is-hidden');
+}
+
+/**
+ * Geeft de laatst getoonde feedback als tekst, als context voor de AI-tutor.
+ *
+ * @returns {string|null} de feedback als markdown, of null zonder feedback
+ */
+function laatsteTekst() {
+   // zonder feedback
+   if (!laatsteResultaat) return null;
+
+   // de compileerfouten, de stijlfouten, of de tests met de waarschuwingen
+   if (laatsteResultaat.errors) return `Compileerfouten:\n${laatsteResultaat.errors.map(fout => `✗ ${fout.file ?? ''}:${fout.line ?? ''} — ${fout.message}`).join('\n')}`;
+   if (laatsteResultaat.stijl) return `Stijlfouten:\n${alsStijlRegels(laatsteResultaat.stijl, '✗')}`;
+   const stijl = (laatsteResultaat.waarschuwingen ?? []).length > 0 ? `\n\nStijl:\n${alsStijlRegels(laatsteResultaat.waarschuwingen, '⚠')}` : '';
+   return `${Feedbacktekst.bouwToetsTekst(laatsteResultaat.resultaten)}${stijl}\n\nScore: ${laatsteResultaat.score} %`;
+}
+
+/**
+ * Laat een functie weten wanneer het venster opent.
+ *
+ * @param {Function} functie - zonder argumenten
+ */
+function bijOpenen(functie) {
+   openLuisteraar = functie;
+}
+
+/**
+ * Laat een functie weten wanneer er een nieuwe score is, bv. om de voortgang
+ * in de keuzelijsten bij te werken.
+ *
+ * @param {Function} functie - zonder argumenten
+ */
+function bijScore(functie) {
+   scoreLuisteraar = functie;
+}
+
+/**
  * Werkt de knoppen bij volgens de toestand: bezig, cooldown en of de code
  * sinds de vorige feedback veranderd is.
  */
 function werkBij() {
+   // tijdens een examen blijft de knop uitgeschakeld
+   if (Auth.isExamen()) return;
+
    // de feedbackknop
    const zelfdeCode = laatsteResultaat !== null && codeBijFeedback === JSON.stringify(Bestanden.alle());
    btnFeedback.title = zelfdeCode ? 'Toon de feedback op deze versie opnieuw' : 'Vraag feedback op je code';
@@ -269,15 +333,18 @@ async function vraagFeedback() {
    const bestanden = Bestanden.alle();
    const isWpf = oefening.type === 'wpf';
    if (isWpf && Object.keys(bestanden).length === 0) {
-      pnlFeedback.classList.remove('is-hidden');
+      toonVenster();
       toonMelding('Upload eerst de map van je project met de knop "Upload..." bij Bestanden.');
       return;
    }
 
+   // bewaar eerst de code, zodat de score bij de bewaarde code hoort
+   Voortgang.bewaar();
+
    // toon het venster met het animatietje
    const dezeKeuze = keuze;
    bezig = true;
-   pnlFeedback.classList.remove('is-hidden');
+   toonVenster();
    toonLaden();
    werkBij();
 
@@ -299,6 +366,9 @@ async function vraagFeedback() {
    laatsteResultaat = antwoord.data;
    toonResultaat(laatsteResultaat);
    werkBij();
+
+   // een score komt in de voortgang
+   if (typeof laatsteResultaat.score === 'number' && scoreLuisteraar) scoreLuisteraar();
 }
 
 /**
@@ -314,10 +384,18 @@ function kiesOefening(gekozen) {
    codeBijFeedback = null;
    laatsteResultaat = null;
 
-   // de knop, en een leeg venster
-   btnFeedback.classList.toggle('is-hidden', oefening === null);
-   if (oefening === null) pnlFeedback.classList.add('is-hidden');
+   // de knop enkel aangemeld, en een leeg venster
+   btnFeedback.classList.toggle('is-hidden', oefening === null || !Auth.isIngelogd());
+   if (oefening === null) sluit();
    toonMelding('Vraag feedback op je code.');
+
+   // tijdens een examen blijft de knop staan, maar uitgeschakeld, zonder venster
+   if (Auth.isExamen()) {
+      btnFeedback.disabled = true;
+      btnFeedback.title = EXAMEN_FEEDBACK;
+      sluit();
+      return;
+   }
    werkBij();
 }
 
@@ -338,15 +416,18 @@ function init(errorsModule) {
 // event handlers
 
 function handleBtnFeedbackClick() {
+   // tijdens een examen niet
+   if (Auth.isExamen()) return;
+
    // ongewijzigde code: de vorige feedback opnieuw tonen
    if (laatsteResultaat !== null && codeBijFeedback === JSON.stringify(Bestanden.alle())) {
-      pnlFeedback.classList.remove('is-hidden');
+      toonVenster();
       return;
    }
 
    // anders een nieuwe berekening; tijdens de cooldown enkel het venster
    if (Date.now() < cooldownTot) {
-      pnlFeedback.classList.remove('is-hidden');
+      toonVenster();
       return;
    }
    vraagFeedback();
@@ -357,7 +438,7 @@ function handleBtnVerversClick() {
 }
 
 function handleBtnSluitenClick() {
-   pnlFeedback.classList.add('is-hidden');
+   sluit();
 }
 
 function handleBtnFeedbackMouseenter() {
@@ -367,4 +448,4 @@ function handleBtnFeedbackMouseenter() {
 // EXPORTS
 // =======
 
-export const Feedback = { init, kiesOefening };
+export const Feedback = { init, kiesOefening, sluit, laatsteTekst, bijOpenen, bijScore };

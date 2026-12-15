@@ -1,5 +1,6 @@
 {
    "label": "01. Pad Builder",
+   "lesweek": 3,
    "type": "wpf",
    "tests": [
       { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "Path.Combine(", "caption": "Code", "description": "`Path.Combine()` in `MainWindow.xaml.cs`" },

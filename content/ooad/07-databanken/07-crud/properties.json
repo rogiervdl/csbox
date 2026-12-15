@@ -1,5 +1,6 @@
 {
    "label": "07. CRUD",
+   "lesweek": 7,
    "tests": [
       { "assert": "csMethodExists", "class": "Vak", "name": "GetAll", "modifiers": ["static"], "paramTypes": [], "returnType": "List<Vak>", "caption": "Code" },
       { "assert": "csMethodExists", "class": "Vak", "name": "GetById", "modifiers": ["static"], "paramTypes": ["int"], "caption": "Code" },

@@ -1,0 +1,25 @@
+{
+   "label": "05. WpfPlaylist",
+   "lesweek": 4,
+   "type": "wpf",
+   "tests": [
+      { "assert": "csClassExists", "name": "Artist", "caption": "Artist" },
+      { "assert": "csPropertyExists", "class": "Artist", "name": "Name", "types": ["string"], "caption": "Artist" },
+      { "assert": "csPropertyExists", "class": "Artist", "name": "Birthdate", "types": ["DateTime"], "caption": "Artist" },
+      { "assert": "csPropertyExists", "class": "Artist", "name": "Photo", "types": ["BitmapImage", "BitmapImage?"], "caption": "Artist" },
+      { "assert": "csPropertyExists", "class": "Artist", "name": "Bio", "types": ["string"], "caption": "Artist" },
+      { "assert": "csConstructorExists", "class": "Artist", "numParameters": 0, "caption": "Artist", "description": "lege constructor van Artist" },
+      { "assert": "csConstructorExists", "class": "Artist", "numParameters": 4, "caption": "Artist", "description": "constructor van Artist met alle gegevens" },
+      { "assert": "csClassExists", "name": "Song", "caption": "Song" },
+      { "assert": "csPropertyExists", "class": "Song", "name": "Name", "types": ["string"], "caption": "Song" },
+      { "assert": "csPropertyExists", "class": "Song", "name": "Artist", "types": ["Artist"], "caption": "Song" },
+      { "assert": "csPropertyExists", "class": "Song", "name": "Year", "types": ["int"], "caption": "Song" },
+      { "assert": "csPropertyExists", "class": "Song", "name": "Duration", "types": ["TimeSpan"], "caption": "Song" },
+      { "assert": "csPropertyExists", "class": "Song", "name": "Uri", "types": ["Uri", "Uri?"], "caption": "Song" },
+      { "assert": "csConstructorExists", "class": "Song", "numParameters": 0, "caption": "Song", "description": "lege constructor van Song" },
+      { "assert": "csConstructorExists", "class": "Song", "numParameters": 5, "caption": "Song", "description": "constructor van Song met alle gegevens" },
+      { "assert": "csMethodExists", "class": "Song", "name": "ToString", "modifiers": ["public", "override"], "returnType": "string", "caption": "Song" },
+      { "assert": "csContainsText", "class": "MainWindow", "contains": "List<Song>", "caption": "Gebruik", "description": "liedjes bijgehouden in een List<Song>" },
+      { "assert": "csContainsText", "class": "MainWindow", "contains": ".Artist.", "caption": "Gebruik", "description": "info van de artiest getoond via de Artist van het liedje" }
+   ]
+}

@@ -1,5 +1,6 @@
 {
    "label": "01. Eenvoudige overerving",
+   "lesweek": 6,
    "tests": [
       { "assert": "csClassExists", "name": "ProfessioneleKlant", "base": "Klant", "points": 2, "caption": "Code" },
       { "assert": "csPropertyExists", "class": "ProfessioneleKlant", "name": "BedrijfsNaam", "types": ["string"], "caption": "Code" },

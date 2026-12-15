@@ -1,5 +1,6 @@
 {
    "label": "02. Lees CSV",
+   "lesweek": 3,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "RowDefinition[Height=\"Auto\"] + RowDefinition[Height=\"*\"] + RowDefinition[Height=\"Auto\"]", "caption": "XAML", "description": "Grid rijen `Auto`, `*` en `Auto`" },

@@ -1,5 +1,6 @@
 {
    "label": "07. Interfaces (optioneel)",
+   "lesweek": 6,
    "tests": [
       { "assert": "csClassExists", "name": "Speler", "base": "IComparable", "description": "`Speler` implementeert `IComparable<Speler>`", "points": 2, "caption": "Code" },
       { "assert": "csMethodExists", "class": "Speler", "name": "CompareTo", "modifiers": ["public"], "returnType": "int", "caption": "Code" },

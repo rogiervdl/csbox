@@ -1,5 +1,6 @@
 {
    "label": "02. Welkom",
+   "lesweek": 2,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "RowDefinition:nth-child(4)", "caption": "XAML", "description": "Grid met vier rijen" },

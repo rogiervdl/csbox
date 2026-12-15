@@ -1,5 +1,6 @@
 {
    "label": "01. Lege klasse",
+   "lesweek": 4,
    "tests": [
       { "assert": "csClassExists", "name": "Knikker", "caption": "Code" },
       { "assert": "csVariableExists", "class": "Program", "name": "potje", "types": ["List<Knikker>"], "caption": "Code" },

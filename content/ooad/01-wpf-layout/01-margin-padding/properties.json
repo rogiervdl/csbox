@@ -1,5 +1,6 @@
 {
    "label": "01. Margin & Padding",
+   "lesweek": 1,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Button[Padding*=\"8,3\"]", "caption": "XAML", "description": "padding 8px links/rechts, 3px boven/onder op buttons" },

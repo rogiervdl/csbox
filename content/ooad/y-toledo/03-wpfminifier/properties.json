@@ -1,5 +1,6 @@
 {
    "label": "03. WpfMinifier",
+   "lesweek": 3,
    "type": "wpf",
    "tests": [
       { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "OpenFolderDialog", "caption": "Code", "description": "map kiezen met OpenFolderDialog" },

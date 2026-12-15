@@ -1,5 +1,6 @@
 {
    "label": "02. Statische methodes",
+   "lesweek": 5,
    "tests": [
       { "assert": "csClassExists", "name": "CouponCode", "caption": "Code" },
       { "assert": "csVariableExists", "class": "CouponCode", "name": "couponRegex", "types": ["string"], "modifiers": ["private", "static"], "description": "private statisch veld `couponRegex` (`string`)", "caption": "Code" },

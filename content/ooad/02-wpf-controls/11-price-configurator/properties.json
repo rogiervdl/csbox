@@ -1,5 +1,6 @@
 {
    "label": "11. Price Configurator",
+   "lesweek": 2,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "ComboBox[x\\:Name=\"cboProduct\"][SelectionChanged] ComboBoxItem", "count": 3, "caption": "XAML", "description": "ComboBox `cboProduct` met Basic, Plus en Pro, en SelectionChanged-event" },

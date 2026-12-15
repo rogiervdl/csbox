@@ -1,5 +1,6 @@
 {
    "label": "03. Content Alignment",
+   "lesweek": 1,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBlock[TextAlignment=\"Center\"]", "contains": "reservatie", "caption": "XAML", "description": "titel gecentreerd" },

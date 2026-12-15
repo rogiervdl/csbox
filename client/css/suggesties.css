@@ -1,0 +1,35 @@
+/*
+ * Suggesties: het formulier in de modal
+ *
+ * @author Rogier van der Linde <rogier@bitmatters.be>
+ */
+
+.suggestie__label {
+   color: var(--text-muted);
+   display: block;
+   font-size: 12px;
+   margin-bottom: 4px;
+}
+
+.suggestie__tekstvak {
+   background: var(--bg-base);
+   border: 1px solid var(--border);
+   border-radius: 4px;
+   color: var(--text-primary);
+   font-family: inherit;
+   font-size: 14px;
+   padding: 7px 9px;
+   resize: vertical;
+   width: 100%;
+
+   &:focus {
+      border-color: var(--accent-run-h);
+      outline: none;
+   }
+}
+
+.suggestie__fout {
+   color: var(--error-color);
+   font-size: 13px;
+   margin-top: 12px;
+}

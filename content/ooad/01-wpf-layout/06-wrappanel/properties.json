@@ -1,5 +1,6 @@
 {
    "label": "06. WrapPanel",
+   "lesweek": 1,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "WrapPanel[MaxWidth=\"400\"]", "caption": "XAML", "description": "WrapPanel MaxWidth 400" },

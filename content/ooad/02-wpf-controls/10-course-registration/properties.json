@@ -1,5 +1,6 @@
 {
    "label": "10. Course Registration",
+   "lesweek": 2,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBox[x\\:Name=\"txtName\"][TextChanged]", "caption": "XAML", "description": "TextBox `txtName` met TextChanged-event" },

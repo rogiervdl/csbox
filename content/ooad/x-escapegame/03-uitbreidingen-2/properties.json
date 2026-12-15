@@ -1,5 +1,6 @@
 {
    "label": "3. Uitbreidingen 2",
+   "lesweek": 5,
    "type": "wpf",
    "checkWholeProject": true,
    "tests": [

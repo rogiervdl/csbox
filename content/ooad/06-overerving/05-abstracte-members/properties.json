@@ -1,5 +1,6 @@
 {
    "label": "05. Abstracte members",
+   "lesweek": 6,
    "tests": [
       { "assert": "csClassExists", "name": "ValidatieRegel", "modifiers": ["abstract"], "points": 2, "caption": "Code" },
       { "assert": "csPropertyExists", "class": "ValidatieRegel", "name": "FoutBoodschap", "modifiers": ["abstract"], "caption": "Code" },

@@ -1,5 +1,6 @@
 {
    "label": "04. Grid",
+   "lesweek": 1,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Grid GridRowDefinitions RowDefinition, Grid GridColumnDefinitions ColumnDefinition", "caption": "XAML", "description": "Grid met rijen en kolommen gedefinieerd" },

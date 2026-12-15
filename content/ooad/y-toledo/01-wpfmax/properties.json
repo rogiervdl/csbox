@@ -1,5 +1,6 @@
 {
    "label": "01. WpfMax",
+   "lesweek": 1,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Window > DockPanel", "caption": "XAML", "description": "hoofdlayout met een DockPanel" },

@@ -1,5 +1,6 @@
 {
    "label": "08. ScrollViewer",
+   "lesweek": 1,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "ScrollViewer", "caption": "XAML", "description": "ScrollViewer aanwezig" },

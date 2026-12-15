@@ -51,6 +51,18 @@
             <img src="img/icon-stop.svg" alt="">
             <span>Stop</span>
          </button>
+         <button id="btn-highscores" class="btn btn--icon is-hidden" type="button" title="High scores" aria-label="High scores">
+            <span aria-hidden="true">🏆</span>
+         </button>
+         <button id="btn-save" class="btn btn--primary" type="button" title="Alles is opgeslagen" disabled>
+            <img src="img/icon-save.svg" alt="">
+            <span>Opgeslagen</span>
+         </button>
+         <span id="lbl-gebruiker" class="toolbar__user is-hidden"></span>
+         <button id="btn-login" class="btn btn--icon is-hidden" type="button" title="Aanmelden">
+            <img src="img/icon-user.svg" alt="">
+            <span id="lbl-login">Aanmelden</span>
+         </button>
       </div>
    </header>
 
@@ -146,10 +158,16 @@
    <!-- footer -->
    <footer class="voettekst">CSBox · Rogier van der Linde · Odisee</footer>
 
-   <!-- feedback: de knop enkel bij een oefening met tests -->
+   <!-- feedback en AI-tutor: enkel aangemeld en met een oefening (feedback enkel met tests), uitgeschakeld tijdens een examen; suggestie: enkel aangemeld, buiten een examen -->
    <div class="drijvende-knoppen">
+      <button id="btn-assistent" class="drijvende-knop is-hidden" type="button" title="Open de AI-tutor">
+         <span class="drijvende-knop__icoon">🎓</span><span class="drijvende-knop__tekst">AI-tutor</span>
+      </button>
       <button id="btn-feedback" class="drijvende-knop is-hidden" type="button" title="Vraag feedback op je code">
          <span class="drijvende-knop__icoon">📝</span><span class="drijvende-knop__tekst">Feedback</span>
+      </button>
+      <button id="btn-suggestie" class="drijvende-knop is-hidden" type="button" title="Doe een suggestie">
+         <span class="drijvende-knop__icoon">💬</span><span class="drijvende-knop__tekst">Suggestie</span>
       </button>
    </div>
 
@@ -161,6 +179,28 @@
       </header>
       <p class="feedback__disclaimer">Disclaimer: dit is automatisch gegenereerde feedback, met mogelijke fouten of onvolledigheden. Het uiteindelijke cijfer toegekend door de docent kan daardoor licht afwijken.</p>
       <div id="lst-feedback" class="feedback__berichten" aria-live="polite"></div>
+   </section>
+
+   <section id="pnl-assistent" class="assistent is-hidden" aria-label="AI-tutor">
+      <div class="assistent__greep" title="Sleep om te herschalen"></div>
+      <header class="assistent__header">
+         <span class="assistent__titel">AI-tutor</span>
+         <button id="btn-assistent-sluiten" class="btn-close" type="button" title="Sluiten">&times;</button>
+      </header>
+
+      <!-- de laatste vraag met haar antwoord -->
+      <div id="lst-berichten" class="assistent__berichten" aria-live="polite"></div>
+
+      <!-- invoer -->
+      <footer id="pnl-invoer" class="assistent__invoer">
+         <form id="frm-vraag" class="assistent__vraag">
+            <textarea id="inp-vraag" class="assistent__tekstvak" rows="2" maxlength="2000" placeholder="💡 Stel je vraag…" aria-label="Je vraag"></textarea>
+            <button id="btn-vraag" class="btn btn--primary" type="submit" title="Verstuur (Enter)">➤</button>
+         </form>
+         <div class="assistent__onderaan">
+            <span id="lbl-quotum" class="assistent__quotum"></span>
+         </div>
+      </footer>
    </section>
 
    <!-- cooldown melding -->
@@ -183,6 +223,53 @@
                <button id="btn-confirm-bewaarde" class="btn btn--primary" type="button">Bewaarde versie</button>
                <button id="btn-confirm-startcode" class="btn" type="button">Startcode</button>
             </div>
+         </div>
+      </div>
+   </div>
+
+   <!-- bevestigingsdialoog onbewaarde wijzigingen -->
+   <div class="modal" id="modal-verlaten" aria-hidden="true">
+      <div class="modal__backdrop"></div>
+      <div class="modal__dialog modal__dialog--sm">
+         <div class="modal__body">
+            <p>Je hebt wijzigingen die nog niet bewaard zijn. Wil je ze eerst bewaren?</p>
+            <div class="modal__actions">
+               <button id="btn-verlaten-bewaren" class="btn btn--primary" type="button">Bewaren</button>
+               <button id="btn-verlaten-weggooien" class="btn" type="button">Niet bewaren</button>
+               <button id="btn-verlaten-annuleren" class="btn" type="button">Annuleren</button>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <!-- melding dat opslaan mislukte -->
+   <div class="modal" id="modal-niet-opgeslagen" role="alertdialog" aria-hidden="true" aria-describedby="lbl-niet-opgeslagen">
+      <div class="modal__backdrop"></div>
+      <div class="modal__dialog modal__dialog--sm">
+         <div class="modal__body">
+            <p id="lbl-niet-opgeslagen"></p>
+            <div class="modal__actions">
+               <button id="btn-niet-opgeslagen-sluiten" class="btn btn--primary" type="button">Sluiten</button>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <!-- opgeslagen werk uit een vorige examensessie herstellen -->
+   <div class="modal" id="modal-herstel" aria-hidden="true">
+      <div class="modal__backdrop"></div>
+      <div class="modal__dialog modal__dialog--sm">
+         <div class="modal__body">
+            <form id="frm-herstel" class="login">
+               <p id="lbl-herstel-uitleg" class="login__intro"></p>
+               <label class="login__label" for="inp-herstelcode">Herstelcode</label>
+               <input id="inp-herstelcode" class="login__input" type="text" inputmode="numeric" maxlength="4" autocomplete="off">
+               <p id="lbl-herstel-fout" class="login__error is-hidden"></p>
+               <div class="modal__actions">
+                  <button id="btn-herstel-herstarten" class="btn" type="button">Herstarten</button>
+                  <button class="btn btn--primary" type="submit">Verder werken</button>
+               </div>
+            </form>
          </div>
       </div>
    </div>
@@ -266,6 +353,84 @@
             </div>
          </div>
          <div id="modal-readme-body" class="modal__body"></div>
+      </div>
+   </div>
+
+   <!-- aanmelden -->
+   <div class="modal" id="modal-login" aria-hidden="true">
+      <div class="modal__backdrop"></div>
+      <div class="modal__dialog modal__dialog--sm">
+         <div class="modal__header">
+            <span class="modal__title">Aanmelden</span>
+         </div>
+         <div class="modal__body">
+            <p id="lbl-login-uitleg" class="login__intro">Meld je aan om de oefeningen te zien.</p>
+            <form id="frm-login" class="login">
+               <label class="login__label" for="inp-email">E-mailadres</label>
+               <input id="inp-email" class="login__input" type="email" name="email" autocomplete="username" required>
+               <label class="login__label" for="inp-pin">Pincode</label>
+               <input id="inp-pin" class="login__input" type="password" name="geheim" autocomplete="current-password" required>
+               <button id="btn-login-mail-code" class="btn btn--xs login__mail-code" type="button">Mail mijn code</button>
+               <p id="lbl-login-info" class="login__info is-hidden"></p>
+               <p id="lbl-login-fout" class="login__error is-hidden"></p>
+               <div class="modal__actions">
+                  <button class="btn btn--primary" type="submit">Aanmelden</button>
+               </div>
+            </form>
+         </div>
+      </div>
+   </div>
+
+   <!-- suggestie van een student -->
+   <div class="modal" id="modal-suggestie" aria-hidden="true">
+      <div class="modal__backdrop"></div>
+      <div class="modal__dialog modal__dialog--sm">
+         <div class="modal__header">
+            <span class="modal__title">Suggestie</span>
+            <div class="modal__header-actions">
+               <button id="btn-suggestie-close" class="btn-close" type="button" title="Sluiten">&times;</button>
+            </div>
+         </div>
+         <div class="modal__body">
+            <form id="frm-suggestie">
+               <label class="suggestie__label" for="txt-suggestie">Wat kan er beter?</label>
+               <textarea id="txt-suggestie" class="suggestie__tekstvak" rows="5" maxlength="2000" required></textarea>
+               <p id="lbl-suggestie-fout" class="suggestie__fout is-hidden"></p>
+               <div class="modal__actions">
+                  <button id="btn-suggestie-sluiten" class="btn" type="button">Sluiten</button>
+                  <button class="btn btn--primary" type="submit">Versturen</button>
+               </div>
+            </form>
+         </div>
+      </div>
+   </div>
+
+   <!-- high scores -->
+   <div class="modal" id="modal-highscores" aria-hidden="true">
+      <div class="modal__backdrop"></div>
+      <div class="modal__dialog modal__dialog--sm">
+         <div class="modal__header">
+            <span class="modal__title">🏆 High scores</span>
+            <div class="modal__header-actions">
+               <button id="btn-highscores-close" class="btn-close" type="button" title="Sluiten">&times;</button>
+            </div>
+         </div>
+         <div class="modal__body">
+            <select id="sel-highscores-vak" class="select" aria-label="Vak"></select>
+            <p class="highscores__uitleg">De top 20 op de gemiddelde score over de oefeningen. Iedereen staat erin met de laatste vijf cijfers van zijn r-nummer.</p>
+            <table class="highscores__tabel">
+               <thead>
+                  <tr>
+                     <th scope="col">#</th>
+                     <th scope="col">Student</th>
+                     <th scope="col">Score</th>
+                  </tr>
+               </thead>
+               <tbody id="tbl-highscores"></tbody>
+            </table>
+            <p id="lbl-highscores-eigen" class="highscores__eigen"></p>
+            <p id="lbl-highscores-fout" class="highscores__fout is-hidden"></p>
+         </div>
       </div>
    </div>
 

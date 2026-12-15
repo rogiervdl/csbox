@@ -1,11 +1,22 @@
 /*
  * Exercises module — oefeningkeuze en opgavepaneel
  *
+ * De oefeningen verschijnen pas na het aanmelden; de server bepaalt welke:
+ * aangemeld alles, tijdens een examen enkel de examens. De keuzelijsten tonen
+ * de voortgang van de student. De bewaarde code komt van de server (zie
+ * Voortgang); de lijst van de geüploade afbeeldingen en geluiden van een
+ * WPF-project blijft in localStorage, want die bestanden gaan nooit naar de
+ * server.
+ *
  * @author Rogier van der Linde <rogier@bitmatters.be>
  */
 
 import { Config } from '../config.js';
 import { Store } from '../storage.js';
+import { Auth } from './auth.js';
+import { Voortgang } from './voortgang.js';
+import { Assistent } from './assistent.js';
+import { Incidenten } from './incidenten.js';
 import { Bestanden } from './bestanden.js';
 import { Panelen } from './panelen.js';
 import { Bestandsbrowser } from './bestandsbrowser.js';
@@ -21,6 +32,12 @@ let subjectsData = [];
 // wie wil weten welke oefening gekozen is (bv. de feedback)
 let oefeningLuisteraar = null;
 
+// de voortgang van de aangemelde student, of null (niet geladen of tijdens een examen)
+let voortgang = null;
+
+// de oefening die nu in de editors staat, om naar terug te keren bij annuleren
+let loadedExerciseId = '';
+
 // de huidige oefening en haar opgave
 let currentReadme = '';
 let currentExerciseLabel = '';
@@ -32,16 +49,19 @@ const LS_MODULE = 'csbox-module';
 const LS_EXERCISE = 'csbox-exercise';
 const LS_CODE_PREFIX = 'csbox-code';
 
-// achter de sleutel van de bestanden: de media van een upload; zonder die sleutel is de bewaarde versie geen upload
+// achter de sleutel van de oefening: de media van een upload; zonder die sleutel is de bewaarde versie geen upload
 const UPLOAD_SUFFIX = '/upload';
+
+// antwoord van de server wanneer een oefening een sessie vereist
+const UNAUTHORIZED = 401;
+
+// de tooltip van de modulekeuze tijdens een examen
+const EXAMEN_MODULES = 'CSBox is in examenmodus, enkel de module Examens is beschikbaar';
 
 // het bestand dat zonder geopend in de catalogus een paneel krijgt
 const HOOFDBESTAND = 'Program.cs';
 
-// automatisch bewaren, een seconde na de laatste wijziging, onder de sleutel
-// van de oefening die geladen is (null zonder oefening)
-const SAVE_DELAY_MS = 1000;
-let saveTimeout = null;
+// de bewaarsleutel van de oefening die geladen is, voor de lijst van media (null zonder oefening)
 let loadedKey = null;
 
 // sleepstatus van het opgavepaneel
@@ -84,12 +104,18 @@ const divModalConfirm = document.querySelector('#modal-confirm');
 const btnConfirmBewaarde = document.querySelector('#btn-confirm-bewaarde');
 const btnConfirmStartcode = document.querySelector('#btn-confirm-startcode');
 const divModalConfirmBackdrop = document.querySelector('#modal-confirm .modal__backdrop');
+const divModalVerlaten = document.querySelector('#modal-verlaten');
+const btnVerlatenBewaren = document.querySelector('#btn-verlaten-bewaren');
+const btnVerlatenWeggooien = document.querySelector('#btn-verlaten-weggooien');
+const btnVerlatenAnnuleren = document.querySelector('#btn-verlaten-annuleren');
+const divModalVerlatenBackdrop = document.querySelector('#modal-verlaten .modal__backdrop');
 
 // FUNCTIES
 // ========
 
 /**
- * Haalt een JSON-antwoord op. Geeft null terug bij een fout.
+ * Haalt een JSON-antwoord op. Geeft null terug bij een fout, en
+ * { unauthorized: true } als de server een sessie vereist.
  *
  * @param {string} url
  * @returns {Promise<object|null>}
@@ -97,6 +123,7 @@ const divModalConfirmBackdrop = document.querySelector('#modal-confirm .modal__b
 async function fetchJson(url) {
    try {
       const response = await fetch(url);
+      if (response.status === UNAUTHORIZED) return { unauthorized: true };
       if (!response.ok) return null;
       return await response.json();
    } catch (e) {
@@ -105,10 +132,89 @@ async function fetchJson(url) {
 }
 
 /**
+ * Geeft het opschrift van een vak in de keuzelijst, met het percentage als
+ * de student voortgang heeft in dat vak.
+ *
+ * @param {object} subject
+ * @returns {string} bv. "OOAD — 42 %"
+ */
+function subjectLabel(subject) {
+   const percentage = voortgang?.vakken[subject.id];
+   return percentage === undefined ? subject.label : `${subject.label} — ${percentage} %`;
+}
+
+/**
+ * Geeft het opschrift van een module in de keuzelijst, met het percentage
+ * als de module meetelt voor de voortgang.
+ *
+ * @param {string} subjectId
+ * @param {object} mod
+ * @returns {string} bv. "04. Klassen — 64 %"
+ */
+function moduleLabel(subjectId, mod) {
+   const percentage = voortgang?.modules[`${subjectId}/${mod.id}`];
+   return percentage === undefined ? mod.label : `${mod.label} — ${percentage} %`;
+}
+
+/**
+ * Geeft het opschrift van een oefening in de keuzelijst, met de score van de
+ * laatste feedback als sterren.
+ *
+ * @param {object} exercise
+ * @returns {string} bv. "01. Lege klasse ★★★☆☆"
+ */
+function exerciseLabel(exercise) {
+   const percentage = voortgang?.percentages[exercise.oefeningId];
+   return percentage === undefined ? exercise.label : `${exercise.label} ${Voortgang.sterrenTekst(percentage)}`;
+}
+
+/**
+ * Zet de opschriften van de opties in de keuzelijsten opnieuw, na het laden
+ * van de voortgang.
+ */
+function refreshLabels() {
+   // de vakken
+   const subjectId = selSubject.value;
+   const subject = subjectsData.find(s => s.id === subjectId);
+   [...selSubject.options].forEach(option => {
+      const item = subjectsData.find(s => s.id === option.value);
+      if (item) option.textContent = subjectLabel(item);
+   });
+   if (!subject) return;
+
+   // de modules van het gekozen vak
+   const mod = subject.modules.find(m => m.id === selModule.value);
+   [...selModule.options].forEach(option => {
+      const item = subject.modules.find(m => m.id === option.value);
+      if (item) option.textContent = moduleLabel(subjectId, item);
+   });
+   if (!mod) return;
+
+   // de oefeningen van de gekozen module
+   [...selExercise.options].forEach(option => {
+      const item = mod.exercises.find(e => e.id === option.value);
+      if (item) option.textContent = exerciseLabel(item);
+   });
+}
+
+/**
+ * Haalt de voortgang van de student opnieuw op en zet ze in de keuzelijsten.
+ * Blokkeert nooit: zonder sessie of bij een fout blijven de gewone
+ * opschriften staan.
+ */
+async function vernieuwVoortgang() {
+   const nieuw = await Voortgang.haalOverzicht();
+   if (!nieuw) return;
+
+   voortgang = nieuw;
+   refreshLabels();
+}
+
+/**
  * Zet de catalogus van de server om naar de vorm die deze module gebruikt.
  *
  * @param {object} catalog - { vakken: [{ mapnaam, label, modules: [{ mapnaam, label, oefeningen }] }] }
- * @returns {Array<object>} [{ id, label, modules: [{ id, label, exercises: [{ id, label, geopend, feedback }] }] }]
+ * @returns {Array<object>} [{ id, label, modules: [{ id, label, publiek, exercises: [{ id, oefeningId, label, geopend, feedback, type }] }] }]
  */
 function toSubjects(catalog) {
    return catalog.vakken.map(vak => ({
@@ -117,7 +223,8 @@ function toSubjects(catalog) {
       modules: vak.modules.map(mod => ({
          id: mod.mapnaam,
          label: mod.label,
-         exercises: mod.oefeningen.map(oef => ({ id: oef.mapnaam, label: oef.label, geopend: oef.geopend ?? [HOOFDBESTAND], feedback: oef.feedback === true, type: oef.type ?? 'console' })),
+         publiek: mod.publiek === true,
+         exercises: mod.oefeningen.map(oef => ({ id: oef.mapnaam, oefeningId: oef.id ?? null, label: oef.label, geopend: oef.geopend ?? [HOOFDBESTAND], feedback: oef.feedback === true, type: oef.type ?? 'console' })),
       })),
    }));
 }
@@ -132,17 +239,26 @@ function meldOefening(oefening) {
 }
 
 /**
- * Laadt de catalogus en herstelt de laatste selectie.
+ * Laadt de catalogus en herstelt de laatste selectie. Wat erin staat, hangt
+ * af van de sessie: anoniem niets, aangemeld alles, en tijdens een examen
+ * enkel de examens.
  */
 async function loadIndex() {
    // haal de catalogus op; zonder catalogus blijven de keuzelijsten leeg
    const catalog = await fetchJson('/api/content/index');
-   if (!catalog) return;
-
-   // vul de keuzelijsten en herstel de selectie
+   if (!catalog?.vakken) return;
    subjectsData = toSubjects(catalog);
    populateSubjects();
+
+   // pas na het aanmeldvenster: een gelinkte oefening verschijnt nooit ervoor
+   await Auth.wachtOpAanmelden();
    restoreSelection();
+
+   // tijdens een examen zegt de modulekeuze waarom er maar één module is
+   if (Auth.isExamen()) selModule.title = EXAMEN_MODULES;
+
+   // de voortgang komt erbij zodra ze er is, zonder te wachten
+   vernieuwVoortgang();
 }
 
 /**
@@ -152,7 +268,7 @@ function populateSubjects() {
    subjectsData.forEach(subject => {
       const option = document.createElement('option');
       option.value = subject.id;
-      option.textContent = subject.label;
+      option.textContent = subjectLabel(subject);
       selSubject.appendChild(option);
    });
 }
@@ -171,7 +287,7 @@ function populateModules(subjectId) {
    subject.modules.forEach(mod => {
       const option = document.createElement('option');
       option.value = mod.id;
-      option.textContent = mod.label;
+      option.textContent = moduleLabel(subjectId, mod);
       selModule.appendChild(option);
    });
    selModule.disabled = false;
@@ -193,7 +309,7 @@ function populateExercises(subjectId, moduleId) {
    mod.exercises.forEach(exercise => {
       const option = document.createElement('option');
       option.value = exercise.id;
-      option.textContent = exercise.label;
+      option.textContent = exerciseLabel(exercise);
       selExercise.appendChild(option);
    });
    selExercise.disabled = false;
@@ -204,6 +320,9 @@ function populateExercises(subjectId, moduleId) {
  */
 function resetReadme() {
    meldOefening(null);
+   Voortgang.kiesOefening(null);
+   Assistent.kiesOefening(null);
+   Incidenten.kiesOefening(null, false, null);
    currentReadme = '';
    btnReadme.disabled = true;
    btnReadme.title = 'geen opgave gegeven';
@@ -230,13 +349,15 @@ async function loadExercise(subjectId, moduleId, exerciseId, confirmIfSaved = fa
    const exercise = mod?.exercises.find(e => e.id === exerciseId);
    currentExerciseLabel = exercise?.label ?? '';
 
-   // een bewaarde versie gaat voor, eventueel na bevestiging
-   const saved = leesBewaard(subjectId, moduleId, exerciseId);
-   const useSaved = saved !== null && confirmIfSaved ? await confirmRestore() : saved !== null;
+   // de bewaarde versie komt van de server; tijdens een examen zonder te vragen, of na de herstelcode
+   await Auth.wachtOpSessie();
+   const saved = await Voortgang.haalBewaard(exercise?.oefeningId ?? null);
+   const useSaved = saved !== null && confirmIfSaved && !Auth.isExamen() ? await confirmRestore() : saved !== null;
 
-   // haal de startbestanden en de opgave op
+   // haal de startbestanden en de opgave op; zonder sessie het aanmeldvenster
    const exerciseData = await fetchJson(exerciseUrl);
    if (!exerciseData) return;
+   if (exerciseData.unauthorized) return Auth.open();
 
    // guard tegen race condition: selectie kan veranderd zijn tijdens fetch
    if (selSubject.value !== subjectId || selModule.value !== moduleId || selExercise.value !== exerciseId) return;
@@ -261,6 +382,13 @@ async function loadExercise(subjectId, moduleId, exerciseId, confirmIfSaved = fa
    }
    meldOefening({ vak: subjectId, module: moduleId, oefening: exerciseId, feedback: exercise?.feedback === true, type: exercise?.type ?? 'console' });
    const readme = exerciseData.readme ?? null;
+
+   // meet en bewaar vanaf nu voor deze oefening; het laden zelf telt niet als activiteit
+   const oefeningId = exercise?.oefeningId ?? null;
+   Voortgang.kiesOefening(oefeningId);
+   Assistent.kiesOefening(oefeningId);
+   Incidenten.kiesOefening(oefeningId, mod?.publiek, readme);
+   loadedExerciseId = exerciseId;
 
    // toon de opgave meteen
    if (readme === null) return;
@@ -325,8 +453,7 @@ function geopendVanProject(bestanden) {
  * @param {{isProject: boolean, media: Array<object>}} [opties] - een project, met de geüploade afbeeldingen en geluiden (zie Bestanden.laad)
  */
 function toonBestanden(bestanden, alleenLezen, url, geopend, key = null, opties = {}) {
-   // bewaar eerst wat nog gepland stond voor de vorige oefening
-   saveCode();
+   // de sleutel voor de lijst van media
    loadedKey = key;
 
    // dan de panelen dicht: hun editors gebruiken de modellen die nu vervallen
@@ -342,8 +469,8 @@ function toonBestanden(bestanden, alleenLezen, url, geopend, key = null, opties 
 
 /**
  * Laadt een geüploade projectmap in de plaats van de huidige bestanden, en
- * bewaart ze meteen bij de oefening, met de lijst van afbeeldingen en
- * geluiden (zonder inhoud).
+ * bewaart ze meteen op de server; de lijst van afbeeldingen en geluiden
+ * (zonder inhoud) blijft in localStorage.
  *
  * @param {{bestanden: object, media: Array<object>}} project - de bevestigde map (zie Projectmap.leesMap)
  */
@@ -353,7 +480,7 @@ function laadProject(project) {
 
    // meteen bewaren, met de lijst van media
    if (!loadedKey) return;
-   bewaar();
+   Voortgang.bewaar();
    Store.set(`${loadedKey}${UPLOAD_SUFFIX}`, JSON.stringify(Bestanden.media()));
 }
 
@@ -566,7 +693,7 @@ function clearHash() {
 }
 
 /**
- * Bouwt de localStorage-sleutel voor de bestanden van een oefening.
+ * Bouwt de localStorage-sleutel van een oefening, voor de lijst van media van een upload.
  *
  * @param {string} subjectId
  * @param {string} moduleId
@@ -578,52 +705,13 @@ function codeKey(subjectId, moduleId, exerciseId) {
 }
 
 /**
- * Leest de bewaarde bestanden van een oefening. Een bewaarde versie van voor
- * de meerdere bestanden (enkel de code, onder .../cs) wordt Program.cs.
+ * Slaat alle bestanden van de geladen oefening meteen op de server op
+ * (Opslaan, Ctrl+S).
  *
- * @param {string} subjectId
- * @param {string} moduleId
- * @param {string} exerciseId
- * @returns {object|null} pad → inhoud, of null zonder bewaarde versie
- */
-function leesBewaard(subjectId, moduleId, exerciseId) {
-   // de bewaarde bestanden als JSON, enkel met tekst; onleesbaar telt als niet bewaard
-   const key = codeKey(subjectId, moduleId, exerciseId);
-   const json = Store.get(key);
-   if (json !== null) {
-      try {
-         const bewaard = JSON.parse(json);
-         if (!bewaard || typeof bewaard !== 'object') return null;
-         return Object.fromEntries(Object.entries(bewaard).filter(([, inhoud]) => typeof inhoud === 'string'));
-      } catch (e) {
-         return null;
-      }
-   }
-
-   // de oude vorm: enkel de code
-   const oud = Store.get(`${key}/cs`);
-   return oud === null ? null : { [HOOFDBESTAND]: oud };
-}
-
-/**
- * Slaat een geplande wijziging meteen op: alle bestanden van de geladen
- * oefening, in localStorage. Zonder geplande wijziging of oefening gebeurt er niets.
- */
-function saveCode() {
-   if (saveTimeout === null) return;
-   clearTimeout(saveTimeout);
-   saveTimeout = null;
-   if (loadedKey) Store.set(loadedKey, JSON.stringify(Bestanden.alle()));
-}
-
-/**
- * Slaat alle bestanden van de geladen oefening meteen op (Ctrl+S), ook
- * zonder geplande wijziging. Zonder oefening gebeurt er niets.
+ * @returns {Promise<boolean>} true als er bewaard is of niets te bewaren viel
  */
 function bewaar() {
-   clearTimeout(saveTimeout);
-   saveTimeout = null;
-   if (loadedKey) Store.set(loadedKey, JSON.stringify(Bestanden.alle()));
+   return Voortgang.bewaar();
 }
 
 /**
@@ -658,11 +746,64 @@ function confirmRestore() {
 }
 
 /**
- * Plant een debounced opslaan in (1s na de laatste wijziging).
+ * Vraagt wat er moet gebeuren met onbewaarde wijzigingen.
+ *
+ * @returns {Promise<string>} 'bewaren', 'weggooien' of 'annuleren'
  */
-function scheduleSave() {
-   clearTimeout(saveTimeout);
-   saveTimeout = setTimeout(saveCode, SAVE_DELAY_MS);
+function confirmLeave() {
+   return new Promise(resolve => {
+      // toon de dialoog
+      divModalVerlaten.setAttribute('aria-hidden', 'false');
+      btnVerlatenBewaren.focus();
+
+      // sluit de dialoog en geef de keuze door
+      function finish(choice) {
+         if (divModalVerlaten.contains(document.activeElement)) selExercise.focus();
+         divModalVerlaten.setAttribute('aria-hidden', 'true');
+         btnVerlatenBewaren.removeEventListener('click', handleBtnVerlatenBewarenClick);
+         btnVerlatenWeggooien.removeEventListener('click', handleBtnVerlatenWeggooienClick);
+         btnVerlatenAnnuleren.removeEventListener('click', handleBtnVerlatenAnnulerenClick);
+         divModalVerlatenBackdrop.removeEventListener('click', handleBtnVerlatenAnnulerenClick);
+         resolve(choice);
+      }
+
+      // bewaren, weggooien, of annuleren (ook naast de dialoog klikken)
+      function handleBtnVerlatenBewarenClick() { finish('bewaren'); }
+      function handleBtnVerlatenWeggooienClick() { finish('weggooien'); }
+      function handleBtnVerlatenAnnulerenClick() { finish('annuleren'); }
+
+      // koppel de knoppen
+      btnVerlatenBewaren.addEventListener('click', handleBtnVerlatenBewarenClick);
+      btnVerlatenWeggooien.addEventListener('click', handleBtnVerlatenWeggooienClick);
+      btnVerlatenAnnuleren.addEventListener('click', handleBtnVerlatenAnnulerenClick);
+      divModalVerlatenBackdrop.addEventListener('click', handleBtnVerlatenAnnulerenClick);
+   });
+}
+
+/**
+ * Zegt of de editors vervangen mogen worden. Bij onbewaarde wijzigingen
+ * kiest de student: eerst bewaren, weggooien of annuleren.
+ *
+ * @returns {Promise<boolean>} true als de student mag verdergaan
+ */
+async function mayLeave() {
+   // niets onbewaard
+   if (!Voortgang.heeftOnbewaardeWijzigingen()) return true;
+
+   // de keuze van de student
+   const choice = await confirmLeave();
+   if (choice === 'annuleren') return false;
+   if (choice === 'bewaren') return Voortgang.bewaar();
+   return true;
+}
+
+/**
+ * Geeft het gekozen vak.
+ *
+ * @returns {string} de mapnaam, of een lege tekst zonder keuze
+ */
+function gekozenVak() {
+   return selSubject.value;
 }
 
 /**
@@ -705,8 +846,12 @@ function restoreSelection() {
 
 // event handlers
 
-function handleDivBrandClick() {
+async function handleDivBrandClick() {
+   // eerst de onbewaarde wijzigingen
+   if (!(await mayLeave())) return;
+
    // leeg de keuzelijsten en de opgave
+   loadedExerciseId = '';
    selSubject.value = '';
    selModule.innerHTML = '<option value="">Module...</option>';
    selModule.disabled = true;
@@ -761,7 +906,13 @@ function handleSelModuleChange() {
    populateExercises(subjectId, moduleId);
 }
 
-function handleSelExerciseChange() {
+async function handleSelExerciseChange() {
+   // bij annuleren blijft de geladen oefening gekozen
+   if (!(await mayLeave())) {
+      selExercise.value = loadedExerciseId;
+      return;
+   }
+
    // geen oefening gekozen
    const subjectId = selSubject.value;
    const moduleId = selModule.value;
@@ -778,9 +929,6 @@ function handleSelExerciseChange() {
 }
 
 function handleWindowHashchange() {
-   // bewaar eerst de code van de huidige oefening
-   saveCode();
-
    // leeg de lagere keuzelijsten en de opgave
    selModule.innerHTML = '<option value="">Module...</option>';
    selModule.disabled = true;
@@ -841,9 +989,8 @@ function init(bijOefening = null) {
    // wie de gekozen oefening wil weten
    oefeningLuisteraar = bijOefening;
 
-   // de standaardbestanden, en wijzigingen in elk bestand automatisch bewaren
+   // de standaardbestanden, tot er een oefening geladen wordt
    toonBestanden(Config.defaultBestanden, [], '', [HOOFDBESTAND]);
-   Bestanden.bijWijziging(scheduleSave);
 
    // toon kale URL's in de opgave als tekst; enkel [tekst](url) wordt een link
    marked.setOptions({ gfm: false });
@@ -870,4 +1017,4 @@ function init(bijOefening = null) {
    loadIndex();
 }
 
-export const Exercises = { init, bewaar, laadProject };
+export const Exercises = { init, bewaar, laadProject, vernieuwVoortgang, gekozenVak };

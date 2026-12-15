@@ -7,3 +7,4 @@ wasm-host/obj/
 client/wasm-dist/
 content/**/examen*/
 wasm-host/bin/Release/
+.env

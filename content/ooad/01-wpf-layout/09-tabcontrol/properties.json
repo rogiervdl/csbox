@@ -1,5 +1,6 @@
 {
    "label": "09. TabControl",
+   "lesweek": 1,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TabControl TabItem", "count": 3, "caption": "XAML", "description": "TabControl met drie tabbladen" },

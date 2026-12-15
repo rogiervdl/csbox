@@ -1,5 +1,6 @@
 {
    "label": "01. SELECT",
+   "lesweek": 7,
    "tests": [
       { "assert": "csContainsText", "class": "Film", "contains": "Data Source=films.db", "description": "connectiestring `Data Source=films.db` in `Film`", "caption": "Code" },
       { "assert": "csMethodExists", "class": "Film", "name": "GetAll", "modifiers": ["static"], "returnType": "List<Film>", "points": 2, "caption": "Code" },

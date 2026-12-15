@@ -1,5 +1,6 @@
 {
    "label": "06. Lees Speciale Map",
+   "lesweek": 3,
    "type": "wpf",
    "tests": [
       { "assert": "csContainsText", "file": "MainWindow.xaml.cs", "contains": "Directory.GetFiles(", "caption": "Code", "description": "`Directory.GetFiles()` in `MainWindow.xaml.cs`" },

@@ -1,5 +1,6 @@
 {
    "label": "07. StackPanel",
+   "lesweek": 1,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Grid[MaxWidth=\"500\"]", "caption": "XAML", "description": "Grid met MaxWidth 500" },

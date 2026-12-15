@@ -5,6 +5,17 @@
  */
 
 export const Config = {
+   // de API
+   api: {
+      auth: '/api/auth',
+      voortgang: '/api/voortgang',
+      examen: '/api/examen',
+      ai: '/api/ai',
+      incidenten: '/api/incidenten',
+      suggesties: '/api/suggesties',
+      highscores: '/api/highscores',
+   },
+
    // de bestanden zonder gekozen oefening; deze Program.cs komt ook in de plaats van een lege of ontbrekende
    defaultBestanden: {
       'Program.cs': `using System;

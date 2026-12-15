@@ -1,5 +1,6 @@
 {
    "label": "13. Select And Move",
+   "lesweek": 2,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "ListBox > ListBoxItem:nth-of-type(5)", "caption": "XAML", "description": "ListBox moet 5 ListBoxItems bevatten" },

@@ -1,5 +1,6 @@
 {
    "label": "03. virtual en override",
+   "lesweek": 6,
    "tests": [
       { "assert": "csPropertyExists", "class": "Ticket", "name": "Soort", "modifiers": ["public", "virtual"], "caption": "Code" },
       { "assert": "csMethodExists", "class": "Ticket", "name": "BerekenPrijs", "modifiers": ["public", "virtual"], "returnType": "decimal", "caption": "Code" },

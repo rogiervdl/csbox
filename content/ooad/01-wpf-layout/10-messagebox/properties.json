@@ -1,5 +1,6 @@
 {
    "label": "10. MessageBox",
+   "lesweek": 1,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Button[Click]", "contains": "Opslaan", "caption": "XAML", "description": "knop met Click-event voor MessageBox" }

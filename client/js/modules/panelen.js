@@ -294,7 +294,16 @@ function bijVerandering(luisteraar) {
    veranderingsLuisteraars.push(luisteraar);
 }
 
+/**
+ * Geeft de editors van de open panelen, zonder de afbeeldingen.
+ *
+ * @returns {Array<object>} de Monaco-editors
+ */
+function editors() {
+   return [...panelen.values()].map(paneel => paneel.editor).filter(Boolean);
+}
+
 // EXPORTS
 // =======
 
-export const Panelen = { open, toonPositie, sluit, sluitAlle, openPaden, herschik, bijNieuweEditor, bijVerandering, zetLeegTekst };
+export const Panelen = { open, editors, toonPositie, sluit, sluitAlle, openPaden, herschik, bijNieuweEditor, bijVerandering, zetLeegTekst };

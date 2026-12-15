@@ -1,5 +1,6 @@
 {
    "label": "03. Parameters",
+   "lesweek": 7,
    "tests": [
       { "assert": "csMethodExists", "class": "Spel", "name": "GetById", "modifiers": ["static"], "paramTypes": ["int"], "caption": "Code" },
       { "assert": "csMethodExists", "class": "Spel", "name": "ZoekOpNaam", "modifiers": ["static"], "paramTypes": ["string"], "returnType": "List<Spel>", "caption": "Code" },

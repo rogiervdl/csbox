@@ -1,5 +1,6 @@
 {
    "label": "02. DBNull en enums",
+   "lesweek": 7,
    "tests": [
       { "assert": "csMethodExists", "class": "Dier", "name": "GetAll", "modifiers": ["static"], "returnType": "List<Dier>", "caption": "Code" },
       { "assert": "csContainsText", "class": "Dier", "contains": "DBNull.Value", "description": "een lege kolom herkennen met `DBNull.Value`", "points": 2, "caption": "Code" },

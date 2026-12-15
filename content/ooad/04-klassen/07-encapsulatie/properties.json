@@ -1,5 +1,6 @@
 {
    "label": "07. Encapsulatie",
+   "lesweek": 4,
    "tests": [
       { "assert": "csPropertyExists", "class": "Bankrekening", "name": "Rekeningnummer", "types": ["string"], "isAuto": true, "accessors": ["get"], "description": "`Rekeningnummer` is readonly: `{ get; }`", "points": 2, "caption": "Code" },
       { "assert": "csPropertyExists", "class": "Bankrekening", "name": "Saldo", "types": ["decimal"], "isAuto": true, "accessors": ["get", "private set"], "description": "`Saldo` heeft een private setter: `{ get; private set; }`", "points": 2, "caption": "Code" },

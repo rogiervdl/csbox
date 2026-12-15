@@ -1,5 +1,6 @@
 {
    "label": "1. Basisversie",
+   "lesweek": 5,
    "type": "wpf",
    "checkWholeProject": true,
    "tests": [

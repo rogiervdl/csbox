@@ -1,5 +1,6 @@
 {
    "label": "02. base",
+   "lesweek": 6,
    "tests": [
       { "assert": "csClassExists", "name": "Manager", "base": "Medewerker", "caption": "Code" },
       { "assert": "csPropertyExists", "class": "Manager", "name": "TeamGrootte", "types": ["int"], "caption": "Code" },

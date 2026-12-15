@@ -1,5 +1,6 @@
 {
    "label": "04. Password Validator",
+   "lesweek": 2,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "TextBox[x\\:Name^=\"txt\"]", "caption": "XAML", "description": "TextBox heeft een naam in Hongaarse notatie (txt...)" },

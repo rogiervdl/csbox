@@ -1,5 +1,6 @@
 {
    "label": "05. Excepties",
+   "lesweek": 3,
    "type": "wpf",
    "checkExceptions": true,
    "tests": [

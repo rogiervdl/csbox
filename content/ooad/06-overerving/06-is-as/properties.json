@@ -1,5 +1,6 @@
 {
    "label": "06. is en as",
+   "lesweek": 6,
    "tests": [
       { "assert": "csPropertyExists", "class": "Workout", "name": "Punten", "types": ["int"], "modifiers": ["abstract"], "caption": "Code" },
       { "assert": "csPropertyExists", "class": "Cardio", "name": "Punten", "modifiers": ["override"], "points": 0.5, "caption": "Code" },

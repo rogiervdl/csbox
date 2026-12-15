@@ -1,5 +1,6 @@
 {
    "label": "05. Enum conversies",
+   "lesweek": 5,
    "tests": [
       { "assert": "csEnumExists", "name": "PrioriteitType", "values": ["Laag", "Normaal", "Hoog", "Kritiek"], "points": 2, "caption": "Code" },
       { "assert": "csContainsText", "class": "Program", "contains": "(int)", "description": "enum naar int met `(int)`", "caption": "Code" },

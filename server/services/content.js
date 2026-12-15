@@ -5,11 +5,43 @@
  * er bestanden uit, en alleen langs de weg van de catalogus: een vak, module
  * of oefening die niet in de catalogus staat, bestaat voor de server niet. Zo
  * kan een pad uit de URL nooit rechtstreeks in een bestandsnaam terechtkomen.
+ *
+ * Toegangsregel: zonder sessie geen enkele oefening; aangemeld alles, behalve
+ * tijdens een examen: dan enkel de publieke modules, de examens.
  */
 
 const fs = require('fs/promises');
 const path = require('path');
-const catalogus = require('./catalogus');
+
+// de opgave van een oefening
+const OPGAVE = 'readme.md';
+
+// wat een bezoeker mag zien: alles, enkel de examens, of niets
+const TOEGANG = { ALLES: 'alles', EXAMENS: 'examens', NIETS: 'niets' };
+
+/**
+ * Bepaalt wat een bezoeker mag zien.
+ *
+ * @param {boolean} ingelogd - Of er een studentensessie is
+ * @param {boolean} examen - Of er een examen bezig is
+ * @returns {string} Een waarde uit TOEGANG
+ */
+function toegangVan(ingelogd, examen) {
+   if (!ingelogd) return TOEGANG.NIETS;
+
+   return examen ? TOEGANG.EXAMENS : TOEGANG.ALLES;
+}
+
+/**
+ * Zegt of een module zichtbaar is voor deze bezoeker.
+ *
+ * @param {object} module - De module uit de catalogus
+ * @param {string} toegang - Een waarde uit TOEGANG
+ * @returns {boolean} true als de module getoond mag worden
+ */
+function magModuleZien(module, toegang) {
+   return toegang === TOEGANG.ALLES || (toegang === TOEGANG.EXAMENS && module.publiek);
+}
 
 /**
  * Zet een relatief pad om in een absoluut pad binnen de oefeningmap, of geeft
@@ -92,8 +124,8 @@ async function leesOefening(oefening, map) {
    return {
       bestanden,
       alleenLezen: oefening.alleenLezen,
-      readme: await leesBestand(map, catalogus.OPGAVE),
+      readme: await leesBestand(map, OPGAVE),
    };
 }
 
-module.exports = { leesOefening, publiekAssetPad };
+module.exports = { TOEGANG, toegangVan, magModuleZien, leesOefening, leesBestand, veiligAssetPad, publiekAssetPad, OPGAVE };

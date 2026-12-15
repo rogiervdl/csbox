@@ -1,0 +1,488 @@
+/*
+ * Dashboard styles
+ *
+ * @author Rogier van der Linde <rogier@bitmatters.be>
+ */
+
+/* pagina */
+
+body.dashboard {
+   display: flex;
+   flex-direction: column;
+}
+
+.dashboard .toolbar__brand {
+   color: inherit;
+   text-decoration: none;
+}
+
+.dashboard a {
+   color: var(--link);
+}
+
+.dashboard a.btn {
+   text-decoration: none;
+}
+
+.dashboard__nav {
+   display: flex;
+   gap: 4px;
+}
+
+.dashboard__tab {
+   background: transparent;
+
+   &.is-actief {
+      background: var(--bg-header);
+      box-shadow: inset 0 -2px 0 var(--accent-run);
+   }
+}
+
+.dashboard__main {
+   flex: 1;
+   overflow: auto;
+   padding: 20px 24px 40px;
+}
+
+/* weergave */
+
+.weergave {
+   display: flex;
+   flex-direction: column;
+   gap: 14px;
+   max-width: 1200px;
+}
+
+.weergave__kop {
+   align-items: center;
+   display: flex;
+   gap: 16px;
+   justify-content: space-between;
+}
+
+.weergave__titel {
+   font-size: 18px;
+   font-weight: 600;
+}
+
+.weergave__subtitel {
+   font-size: 14px;
+   font-weight: 600;
+   margin-bottom: 8px;
+}
+
+.weergave__uitleg {
+   color: var(--text-muted);
+}
+
+.weergave__melding {
+   color: var(--text-muted);
+
+   &.is-fout {
+      color: var(--error-color);
+   }
+}
+
+.weergave__blok {
+   background: var(--bg-toolbar);
+   border: 1px solid var(--border);
+   border-radius: 6px;
+   display: flex;
+   flex-direction: column;
+   gap: 8px;
+   padding: 14px;
+}
+
+.weergave__blok--gevaar {
+   border-color: var(--error-color);
+}
+
+.weergave__kolommen {
+   display: grid;
+   gap: 14px;
+   grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+}
+
+.weergave__acties {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 8px;
+}
+
+.weergave__fouten {
+   color: var(--error-color);
+   padding-left: 18px;
+}
+
+.weergave__alarm {
+   background: var(--bg-toolbar);
+   border-left: 3px solid var(--error-color);
+   border-radius: 4px;
+   margin-bottom: 8px;
+   padding: 10px 14px;
+}
+
+/* invoer */
+
+.select,
+.invoer {
+   background: var(--bg-base);
+   border: 1px solid var(--border);
+   border-radius: 4px;
+   color: var(--text-primary);
+   font-family: inherit;
+   font-size: 13px;
+   padding: 5px 8px;
+}
+
+.invoer {
+   min-width: 260px;
+}
+
+.invoer--getal {
+   min-width: 0;
+   width: 90px;
+}
+
+.invoer--tekst {
+   font-family: Consolas, 'Courier New', monospace;
+   resize: vertical;
+   width: 100%;
+}
+
+.btn--gevaar {
+   background: #a1260d;
+
+   &:hover {
+      background: #c42b1c;
+   }
+}
+
+/* aanmelden */
+
+.aanmelden {
+   margin: 10vh auto 0;
+   max-width: 320px;
+   width: 100%;
+
+   & .invoer {
+      font-size: 18px;
+      letter-spacing: 4px;
+      min-width: 0;
+      text-align: center;
+   }
+}
+
+/* modal */
+
+.modal {
+   inset: 0;
+   display: flex;
+   position: fixed;
+   z-index: 1000;
+
+   &[aria-hidden="true"] {
+      display: none;
+   }
+}
+
+.modal__backdrop {
+   background: rgba(0 0 0 / 60%);
+   inset: 0;
+   position: fixed;
+}
+
+.modal__dialog {
+   background: var(--bg-header);
+   border: 1px solid var(--border);
+   border-radius: 6px;
+   display: flex;
+   flex-direction: column;
+   gap: 10px;
+   margin: auto;
+   max-height: 85vh;
+   max-width: 620px;
+   overflow: auto;
+   padding: 18px;
+   position: relative;
+   width: 90%;
+   z-index: 1;
+}
+
+.modal__dialog--smal {
+   max-width: 400px;
+}
+
+.modal__acties {
+   justify-content: flex-end;
+   margin-top: 6px;
+}
+
+/* grafiek, met het AI-budget ernaast */
+
+.activiteit__boven {
+   display: grid;
+   gap: 14px;
+   grid-template-columns: minmax(0, 1fr) 220px;
+
+   @media (width < 800px) {
+      grid-template-columns: minmax(0, 1fr);
+   }
+}
+
+.grafiek {
+   height: 280px;
+   position: relative;
+}
+
+.budget {
+   align-items: center;
+   justify-content: center;
+   text-align: center;
+
+   &.is-waarschuwing {
+      border-color: var(--warn-color);
+   }
+
+   &.is-fout {
+      border-color: var(--error-color);
+   }
+}
+
+.budget__ring {
+   --kleur: var(--accent-run-h);
+   --procent: 0;
+
+   align-items: center;
+   aspect-ratio: 1;
+   background: conic-gradient(var(--kleur) calc(var(--procent) * 1%), var(--border) 0);
+   border-radius: 50%;
+   display: flex;
+   justify-content: center;
+   position: relative;
+   width: 140px;
+
+   /* het gat in het midden */
+   &::before {
+      background: var(--bg-toolbar);
+      border-radius: 50%;
+      content: '';
+      inset: 16px;
+      position: absolute;
+   }
+
+   .is-waarschuwing & {
+      --kleur: var(--warn-color);
+   }
+
+   .is-fout & {
+      --kleur: var(--error-color);
+   }
+}
+
+.budget__procent {
+   font-size: 24px;
+   font-weight: 600;
+   position: relative;
+}
+
+.budget__bedrag {
+   font-size: 14px;
+}
+
+.budget__melding {
+   color: var(--text-muted);
+   font-size: 12px;
+}
+
+/* kaarten */
+
+.kaarten {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 12px;
+}
+
+.kaart {
+   background: var(--bg-toolbar);
+   border: 1px solid var(--border);
+   border-radius: 6px;
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+   min-width: 200px;
+   padding: 12px 16px;
+
+   &.is-waarschuwing {
+      border-color: var(--warn-color);
+   }
+
+   &.is-fout {
+      border-color: var(--error-color);
+   }
+}
+
+.kaart__label {
+   color: var(--text-muted);
+   font-size: 12px;
+}
+
+.kaart__waarde {
+   font-size: 20px;
+   font-weight: 600;
+}
+
+/* tabel */
+
+.tabel__wrapper {
+   overflow-x: auto;
+}
+
+.tabel {
+   border-collapse: collapse;
+   width: 100%;
+
+   & th,
+   & td {
+      border-bottom: 1px solid var(--border);
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+   }
+
+   & th {
+      color: var(--text-muted);
+      font-weight: 500;
+      white-space: nowrap;
+   }
+
+   & tbody tr.is-klikbaar {
+      cursor: pointer;
+
+      &:hover {
+         background: var(--bg-header);
+      }
+   }
+
+   & tbody tr.is-gekozen {
+      background: var(--bg-header);
+   }
+}
+
+.tabel__getal {
+   font-variant-numeric: tabular-nums;
+   text-align: right !important;
+}
+
+/* sorteerbare kolomkop: de knop ziet eruit als de kop zelf */
+.tabel__sorteer {
+   background: none;
+   border: 0;
+   color: inherit;
+   cursor: pointer;
+   font: inherit;
+   padding: 0;
+
+   &:hover {
+      color: var(--text-primary);
+   }
+
+   &::after {
+      content: ' ↕';
+      opacity: 0.4;
+   }
+}
+
+[aria-sort="ascending"] > .tabel__sorteer::after {
+   content: ' ▲';
+   opacity: 1;
+}
+
+[aria-sort="descending"] > .tabel__sorteer::after {
+   content: ' ▼';
+   opacity: 1;
+}
+
+.tabel__leeg {
+   color: var(--text-muted);
+   font-style: italic;
+}
+
+.tabel__module {
+   color: var(--text-muted);
+}
+
+.tabel__groep {
+   background: var(--bg-header);
+   color: var(--text-primary);
+   font-weight: 600;
+}
+
+/* code van een student: enkel als tekst */
+
+.code {
+   background: var(--bg-base);
+   border: 1px solid var(--border);
+   border-radius: 4px;
+   font-family: Consolas, 'Courier New', monospace;
+   margin-bottom: 10px;
+   max-height: 360px;
+   overflow: auto;
+   padding: 10px;
+   white-space: pre;
+}
+
+.code__kop {
+   align-items: center;
+   display: flex;
+   justify-content: space-between;
+   margin-bottom: 4px;
+}
+
+.code__naam {
+   color: var(--text-muted);
+   font-size: 12px;
+}
+
+/* incidenten: behandeld gedimd, het fragment in een rij eronder */
+
+.tabel__rij--gedimd {
+   opacity: 0.55;
+}
+
+.tabel__detail .code {
+   margin: 4px 0;
+}
+
+/* logboek */
+
+.logboek__niveau {
+   border-radius: 3px;
+   font-size: 11px;
+   font-weight: 600;
+   padding: 2px 6px;
+   text-transform: uppercase;
+}
+
+.logboek__niveau--fout {
+   background: rgba(180 38 30 / 15%);
+   color: var(--error-color);
+}
+
+.logboek__niveau--waarschuwing {
+   background: rgba(122 88 0 / 15%);
+   color: var(--warn-color);
+}
+
+.logboek__bericht {
+   font-family: Consolas, 'Courier New', monospace;
+   font-size: 12px;
+   white-space: pre-wrap;
+   word-break: break-word;
+}
+
+/* tijdelijk verborgen: alle studenten verwijderen, voor de veiligheid */
+
+#btn-studenten-leegmaken {
+   display: none;
+}

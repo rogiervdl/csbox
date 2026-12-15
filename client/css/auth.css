@@ -1,0 +1,71 @@
+/*
+ * Aanmelden: de naam in de toolbar en het aanmeldformulier
+ *
+ * @author Rogier van der Linde <rogier@bitmatters.be>
+ */
+
+/* toolbar */
+
+.toolbar__user {
+   color: var(--text-muted);
+   font-size: 13px;
+   max-width: 160px;
+   overflow: hidden;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+}
+
+/* formulier */
+
+.login {
+   display: flex;
+   flex-direction: column;
+}
+
+.login__intro {
+   color: var(--text-muted);
+   font-size: 13px;
+   margin-bottom: 14px;
+}
+
+.login__label {
+   color: var(--text-muted);
+   font-size: 12px;
+   margin-bottom: 4px;
+
+   &:not(:first-of-type) {
+      margin-top: 12px;
+   }
+}
+
+.login__input {
+   background: var(--bg-base);
+   border: 1px solid var(--border);
+   border-radius: 4px;
+   color: var(--text-primary);
+   font-family: inherit;
+   font-size: 14px;
+   padding: 7px 9px;
+
+   &:focus {
+      border-color: var(--accent-run-h);
+      outline: none;
+   }
+}
+
+.login__mail-code {
+   align-self: flex-start;
+   margin-top: 12px;
+}
+
+.login__info {
+   color: var(--text-muted);
+   font-size: 13px;
+   margin-top: 12px;
+}
+
+.login__error {
+   color: var(--error-color);
+   font-size: 13px;
+   margin-top: 12px;
+}

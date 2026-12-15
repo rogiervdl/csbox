@@ -45,11 +45,17 @@ Waar dit plan niets anders zegt, geldt het gedrag uit
 | 3 — toolbar en kleurschema's | ✅ getest in de browser |
 | 4 — meerdere bestanden | ✅ getest in de browser |
 | 5 — bestanden toevoegen, hernoemen en verwijderen | ✅ geschreven; in de browser nog niet getest |
-| 6 – 8 | — |
-| 9 — feedback | runner, server en tests lokaal getest; feedbackvenster in de browser nog niet; score nog niet bewaard (wacht op de databank) |
+| 6 — databank en aanmelden | ✅ lokaal getest in de browser; Postgres op Railway nog niet |
+| 7 — voortgang | ✅ opslaan, herstellen en sterren lokaal getest; `lesweek` ingevuld in de oefeningen; tijdmeting en vooruitgang in het dashboard nog niet getest |
+| 8 — dashboard | ✅ alle weergaven laden lokaal zonder fouten |
+| 9 — feedback | ✅ lokaal getest in de browser, score bewaard |
 | 10 — stijlcontrole | runner, server en inhoud lokaal getest; feedbackvenster in de browser nog niet |
 | 11a — WPF-feedback zonder compileren | server en API lokaal getest op de uitgewerkte oefenbladen; client in de browser nog niet |
-| 11b, 12 – 15 | — |
+| 11b | — |
+| 12 — AI-tutor | ✅ API lokaal getest (status, quotum en antwoord); venster in de browser nog niet |
+| 13 — suggesties | geschreven; nog niet getest |
+| 14 — examens | ✅ examenmodus, examenwerk, nakijken op de server en export lokaal getest; Schoolyear en incidenten nog niet |
+| 15 — documentatie | — |
 
 ---
 

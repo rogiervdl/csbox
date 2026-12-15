@@ -1,5 +1,6 @@
 {
    "label": "05. ToString()",
+   "lesweek": 4,
    "tests": [
       { "assert": "csMethodExists", "class": "Product", "name": "ToString", "modifiers": ["public", "override"], "returnType": "string", "points": 2, "caption": "Code" },
       { "assert": "consoleContains", "contains": "product #0: [9112] Laptop - € 999,99 | 12 in voorraad", "caption": "Uitvoer" },

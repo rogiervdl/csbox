@@ -1,5 +1,6 @@
 {
    "label": "12. OXO",
+   "lesweek": 2,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Button[Click=\"OxoButton_Click\"]", "count": 9, "caption": "XAML", "description": "de 9 buttons gebruiken dezelfde handler `OxoButton_Click`" },

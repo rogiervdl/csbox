@@ -9,6 +9,9 @@
  * Berichten van de client: { type: 'start', bestanden }, { type: 'input', data },
  * { type: 'stop' }. Naar de client: { type: 'output', data } en
  * { type: 'exit', code, errors }.
+ *
+ * Enkel met een sessie: de server leest de sessiecookie bij de upgrade, en
+ * weigert een verbinding vanaf een andere origin.
  */
 
 const fs = require('fs');
@@ -16,6 +19,8 @@ const { spawn } = require('child_process');
 const { WebSocketServer } = require('ws');
 const runner = require('./runner');
 const sandbox = require('./sandbox');
+const auth = require('./auth');
+const { COOKIE_NAAM } = require('../middleware/session');
 
 // maximale duur van één programma
 const MAX_DUUR_MS = 30000;
@@ -162,12 +167,69 @@ function behandelVerbinding(ws) {
 }
 
 /**
+ * Leest één cookie uit de Cookie-header van een verzoek.
+ *
+ * @param {string|undefined} header - De Cookie-header
+ * @param {string} naam - De naam van de cookie
+ * @returns {string|null} De waarde, of null als de cookie ontbreekt
+ */
+function leesCookie(header, naam) {
+   // de cookies als naam=waarde, gescheiden door puntkomma's
+   const paar = String(header ?? '').split(';').map(deel => deel.trim()).find(deel => deel.startsWith(`${naam}=`));
+   if (!paar) return null;
+
+   // de waarde kan URL-gecodeerd zijn
+   try {
+      return decodeURIComponent(paar.slice(naam.length + 1));
+   } catch (fout) {
+      return null;
+   }
+}
+
+/**
+ * Zegt of de origin van een verzoek de host van de server zelf is, zodat een
+ * andere site geen verbinding kan openen met de cookie van de student.
+ *
+ * @param {string|undefined} origin - De Origin-header
+ * @param {string|undefined} host - De Host-header
+ * @returns {boolean}
+ */
+function isEigenOrigin(origin, host) {
+   try {
+      return new URL(origin).host === host;
+   } catch (fout) {
+      return false;
+   }
+}
+
+/**
+ * Laat een verbinding enkel toe vanaf de eigen origin en met een geldige
+ * sessie van een student.
+ *
+ * @param {{origin: string, req: import('http').IncomingMessage}} info - Het upgradeverzoek
+ * @param {Function} klaar - Krijgt (toegelaten, status)
+ */
+async function controleerVerbinding(info, klaar) {
+   // enkel vanaf de eigen origin
+   if (!isEigenOrigin(info.origin, info.req.headers.host)) return klaar(false, 403);
+
+   // enkel met een sessie; een onbereikbare databank geeft geen toegang
+   try {
+      const gebruiker = await auth.zoekSessieGebruiker(leesCookie(info.req.headers.cookie, COOKIE_NAAM));
+      klaar(gebruiker !== null, 401);
+   } catch (fout) {
+      console.error('Uitvoering: kon de sessie niet opzoeken', fout);
+      klaar(false, 401);
+   }
+}
+
+/**
  * Koppelt de WebSocket-server aan de HTTP-server.
  *
  * @param {import('http').Server} server - De HTTP-server van Express
  */
 function koppel(server) {
-   const wss = new WebSocketServer({ server });
+   const wss = new WebSocketServer({ server, verifyClient: controleerVerbinding });
    wss.on('connection', behandelVerbinding);
 }
 

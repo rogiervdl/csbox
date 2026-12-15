@@ -1,5 +1,6 @@
 {
    "label": "08. Volume Control",
+   "lesweek": 2,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Slider[Maximum=\"100\"][Value=\"40\"]", "caption": "XAML", "description": "Slider met waarde 40 en maximum 100" },

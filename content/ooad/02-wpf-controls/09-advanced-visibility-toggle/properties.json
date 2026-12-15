@@ -1,5 +1,6 @@
 {
    "label": "09. Advanced Visibility Toggle",
+   "lesweek": 2,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Border[x\\:Name=\"brdDetails\"] TextBlock", "caption": "XAML", "description": "Border `brdDetails` met tekst erin" },

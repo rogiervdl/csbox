@@ -1,5 +1,6 @@
 {
    "label": "06. Relaties",
+   "lesweek": 7,
    "tests": [
       { "assert": "csMethodExists", "class": "Speler", "name": "GetByTeamId", "modifiers": ["static"], "paramTypes": ["int"], "returnType": "List<Speler>", "caption": "Code" },
       { "assert": "csMethodExists", "class": "Team", "name": "DeleteFromDb", "modifiers": ["public"], "paramTypes": [], "returnType": "void", "caption": "Code" },

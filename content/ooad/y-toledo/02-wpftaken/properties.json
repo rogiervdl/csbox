@@ -1,5 +1,6 @@
 {
    "label": "02. WpfTaken",
+   "lesweek": 2,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Window > Grid > GridColumnDefinitions > ColumnDefinition", "count": 2, "points": 2, "caption": "XAML", "description": "hoofdlayout: Grid met twee kolommen" },

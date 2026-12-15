@@ -1,5 +1,6 @@
 {
    "label": "11. Notepad App",
+   "lesweek": 1,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "DockPanel[LastChildFill=\"True\"]", "caption": "XAML", "description": "DockPanel met LastChildFill" },

@@ -1,6 +1,8 @@
 {
   "permissions": {
     "allow": [
+      "Bash",
+      "PowerShell",
       "Bash(cd C:/Users/rogie/Desktop/csbox && npm install ws 2>&1 | tail -3)",
       "Bash(cd C:/Users/rogie/Desktop/csbox && powershell -Command \"Stop-Process -Id \\(Get-NetTCPConnection -LocalPort 3003 -ErrorAction SilentlyContinue\\).OwningProcess -Force -ErrorAction SilentlyContinue\" && node app.js)",
       "Bash(sleep 3 && curl -s http://localhost:3003 -o /dev/null -w \"%{http_code}\")",
@@ -19,6 +21,22 @@
       "Bash(cp:*)",
       "Bash(mkdir:*)",
       "Bash(for:*)",
+      "Bash(python:*)",
+      "Bash(printf:*)",
+      "Bash(tail:*)",
+      "Bash(mv:*)",
+      "Bash(rm:*)",
+      "Bash(curl http://localhost:*)",
+      "Bash(curl -s http://localhost:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(createdb:*)",
+      "Bash(psql:*)",
+      "Bash(sleep:*)",
+      "PowerShell(Get-ChildItem:*)",
+      "PowerShell(Get-Content:*)",
+      "PowerShell(Get-Date)",
+      "PowerShell(Test-Path:*)",
       "PowerShell(Start-Process:*)",
       "PowerShell(Start-Sleep:*)",
       "PowerShell(Invoke-WebRequest:*)",
@@ -36,6 +54,10 @@
       "Skill(js-base:*)",
       "Skill(js-app-esmodules)",
       "Skill(js-app-esmodules:*)"
+    ],
+    "additionalDirectories": [
+      "C:/Users/rogie/Desktop/myapps/webbox-ai",
+      "C:/Users/rogie/.claude/skills"
     ],
     "deny": [
       "Bash(git:*)",

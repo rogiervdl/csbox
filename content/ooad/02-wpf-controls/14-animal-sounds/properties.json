@@ -1,5 +1,6 @@
 {
    "label": "14. Animal Sounds",
+   "lesweek": 2,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "StackPanel > Image:nth-of-type(4)", "caption": "XAML", "description": "StackPanel met 4 Images" },

@@ -22,6 +22,18 @@ import { Aanvulling } from './modules/aanvulling.js';
 import { Feedback } from './modules/feedback.js';
 import { PrismKleuren } from './modules/prism-kleuren.js';
 import { Upload } from './modules/upload.js';
+import { Auth } from './modules/auth.js';
+import { Voortgang } from './modules/voortgang.js';
+import { Assistent } from './modules/assistent.js';
+import { Incidenten } from './modules/incidenten.js';
+import { Suggesties } from './modules/suggesties.js';
+import { Highscores } from './modules/highscores.js';
+
+// DECLARATIES
+// ===========
+
+// de knop Opslaan
+const btnSave = document.querySelector('#btn-save');
 
 // FUNCTIES
 // ========
@@ -55,8 +67,8 @@ function zetSneltoetsen(editor) {
 }
 
 /**
- * Slaat alle bestanden op en toont daarna hun syntaxfouten in het
- * foutenpaneel, zonder te compileren.
+ * Slaat alle bestanden op de server op en toont daarna hun syntaxfouten in
+ * het foutenpaneel, zonder te compileren.
  */
 async function bewaarEnControleer() {
    // meteen opslaan
@@ -70,6 +82,10 @@ async function bewaarEnControleer() {
 }
 
 // event handlers
+
+function handleBtnSaveClick() {
+   bewaarEnControleer();
+}
 
 function handleDocumentKeydown(e) {
    // Ctrl+S buiten de editor doet hetzelfde, in plaats van de pagina te bewaren
@@ -110,11 +126,24 @@ function initApp() {
    Bestandsbrowser.init();
    Bestandsbeheer.init();
 
-   // de feedback, de upload, en de oefeningen die laten weten welke oefening gekozen is;
-   // laadt de standaardbestanden of de laatste oefening
+   // aanmelden, voortgang, AI-tutor, incidenten, suggesties en high scores; aanmelden eerst,
+   // want de oefeningen wachten erop
+   Auth.init();
+   Voortgang.init();
+   Assistent.init();
+   Incidenten.init();
+   Suggesties.init();
+   Highscores.init();
+
+   // de feedback (een score werkt de voortgang in de keuzelijsten bij), de upload, en de
+   // oefeningen die laten weten welke oefening gekozen is; laadt de standaardbestanden of de laatste oefening
    Feedback.init(Errors);
+   Feedback.bijScore(Exercises.vernieuwVoortgang);
    Upload.init(Exercises.laadProject);
    Exercises.init(kiesOefening);
+
+   // Opslaan en Ctrl+S
+   btnSave.addEventListener('click', handleBtnSaveClick);
    document.addEventListener('keydown', handleDocumentKeydown);
 }
 

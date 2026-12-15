@@ -1,5 +1,6 @@
 {
    "label": "4. Overerving",
+   "lesweek": 6,
    "type": "wpf",
    "checkWholeProject": true,
    "tests": [

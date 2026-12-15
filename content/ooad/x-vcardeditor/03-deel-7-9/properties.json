@@ -1,5 +1,6 @@
 {
    "label": "Deel 7–9: excepties, foto en statusbar",
+   "lesweek": 3,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "Window[MinWidth=\"500\"]", "caption": "Deel 1: UI", "description": "venster met minimumbreedte 500" },

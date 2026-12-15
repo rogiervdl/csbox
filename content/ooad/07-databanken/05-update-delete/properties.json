@@ -1,5 +1,6 @@
 {
    "label": "05. Update en delete",
+   "lesweek": 7,
    "tests": [
       { "assert": "csMethodExists", "class": "Taak", "name": "UpdateInDb", "modifiers": ["public"], "paramTypes": [], "returnType": "void", "caption": "Code" },
       { "assert": "csMethodExists", "class": "Taak", "name": "DeleteFromDb", "modifiers": ["public"], "paramTypes": [], "returnType": "void", "caption": "Code" },

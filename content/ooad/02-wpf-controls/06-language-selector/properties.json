@@ -1,5 +1,6 @@
 {
    "label": "06. Language Selector",
+   "lesweek": 2,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "ComboBoxItem[Content*=\"taal\"]", "caption": "XAML", "description": "ComboBoxItem met \"Kies je taal...\"" },

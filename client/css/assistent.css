@@ -1,0 +1,207 @@
+/*
+ * AI-tutor: het venster rechtsonder; de knop en de berichten staan in feedback.css
+ *
+ * @author Rogier van der Linde <rogier@bitmatters.be>
+ */
+
+/* venster */
+
+.assistent {
+   background: var(--bg-toolbar);
+   border: 1px solid var(--border);
+   border-radius: 8px;
+   bottom: calc(var(--footer-h) + 16px);
+   box-shadow: 0 4px 16px rgb(0 0 0 / 45%);
+   color: var(--text-primary);
+   display: flex;
+   flex-direction: column;
+   height: min(560px, calc(100vh - var(--toolbar-h) - var(--footer-h) - 32px));
+   min-height: 200px;
+   min-width: 320px;
+   overflow: hidden;
+   position: fixed;
+   right: 16px;
+   width: min(400px, calc(100vw - 32px));
+   z-index: 900;
+}
+
+/* het paneel is verankerd via bottom/right, dus het groeit vanuit linksboven:
+   de sleepgreep staat daarom ook linksboven, niet op de (native) plek
+   rechtsonder */
+.assistent__greep {
+   background-image: repeating-linear-gradient(45deg, var(--text-muted) 0 1.5px, transparent 1.5px 4px);
+   border-radius: 8px 0 0 0;
+   clip-path: polygon(0 0, 100% 0, 0 100%);
+   cursor: nwse-resize;
+   height: 16px;
+   left: 0;
+   position: absolute;
+   top: 0;
+   width: 16px;
+   z-index: 1;
+}
+
+.assistent__header {
+   align-items: center;
+   background: var(--bg-header);
+   border-bottom: 1px solid var(--border);
+   border-radius: 8px 8px 0 0;
+   display: flex;
+   gap: 6px;
+   padding: 6px 8px 6px 12px;
+}
+
+.assistent__titel {
+   flex-grow: 1;
+   font-size: 13px;
+   font-weight: 600;
+}
+
+/* vraag en antwoord */
+
+.assistent__berichten {
+   display: flex;
+   flex: 1;
+   flex-direction: column;
+   gap: 8px;
+   min-height: 0;
+   overflow-y: auto;
+   padding: 12px;
+}
+
+.assistent .bericht {
+   border-radius: 8px;
+   font-size: 13px;
+   line-height: 1.5;
+   max-width: 92%;
+   overflow-wrap: anywhere;
+   padding: 8px 10px;
+}
+
+.bericht--student {
+   align-self: flex-end;
+   background: var(--accent-dl);
+   color: #ffffff;
+   white-space: pre-wrap;
+}
+
+.bericht--assistent {
+   align-self: flex-start;
+   background: var(--bg-base);
+   border: 1px solid var(--border);
+}
+
+.bericht--tip {
+   font-style: italic;
+}
+
+/* markdown in een antwoord */
+
+.assistent__markdown {
+   font-size: 13px;
+   line-height: 1.5;
+
+   & p,
+   & ul,
+   & ol,
+   & pre {
+      margin: 0 0 6px;
+   }
+
+   & > :last-child {
+      margin-bottom: 0;
+   }
+
+   & ul,
+   & ol {
+      padding-left: 18px;
+   }
+
+   & code {
+      background: var(--bg-header);
+      border-radius: 3px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      padding: 0 3px;
+   }
+
+   & pre {
+      background: var(--bg-header);
+      border-radius: 4px;
+      overflow-x: auto;
+      padding: 6px 8px;
+
+      & code {
+         background: none;
+         padding: 0;
+      }
+   }
+
+   & a {
+      color: var(--link);
+   }
+
+   /* de titel van een bestand in de feedback van een oefening met meerdere pagina's */
+   & h4 {
+      border-bottom: 1px solid var(--border);
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      font-style: normal;
+      margin: 14px 0 6px;
+      padding-bottom: 2px;
+   }
+
+   & > h4:first-child {
+      margin-top: 0;
+   }
+}
+
+/* invoer */
+
+.assistent__invoer {
+   border-top: 1px solid var(--border);
+   display: flex;
+   flex-direction: column;
+   gap: 6px;
+   padding: 8px;
+}
+
+.assistent__vraag {
+   display: flex;
+   gap: 6px;
+}
+
+.assistent__tekstvak {
+   background: var(--bg-base);
+   border: 1px solid var(--border);
+   border-radius: 4px;
+   color: var(--text-primary);
+   flex-grow: 1;
+   font-family: inherit;
+   font-size: 13px;
+   padding: 6px 8px;
+   resize: none;
+
+   &:focus {
+      border-color: var(--accent-run-h);
+      outline: none;
+   }
+}
+
+.assistent__onderaan {
+   align-items: center;
+   display: flex;
+   gap: 8px;
+   justify-content: space-between;
+   margin-top: 6px;
+}
+
+.assistent__quotum {
+   color: var(--text-muted);
+   font-size: 12px;
+}
+
+.assistent button:disabled {
+   cursor: not-allowed;
+   opacity: 0.5;
+}

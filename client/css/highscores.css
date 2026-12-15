@@ -1,0 +1,50 @@
+/*
+ * High scores: de lijst in de modal
+ *
+ * @author Rogier van der Linde <rogier@bitmatters.be>
+ */
+
+.highscores__uitleg {
+   color: var(--text-muted);
+   font-size: 12px;
+   margin: 10px 0;
+}
+
+.highscores__tabel {
+   border-collapse: collapse;
+   font-size: 13px;
+   width: 100%;
+
+   & th {
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 600;
+      text-align: left;
+   }
+
+   & th,
+   & td {
+      padding: 4px 8px;
+   }
+
+   & th:last-child,
+   & td:last-child {
+      text-align: right;
+   }
+}
+
+.highscores__rij--ikzelf {
+   background: var(--bg-base);
+   font-weight: 700;
+}
+
+.highscores__eigen {
+   font-size: 13px;
+   margin-top: 12px;
+}
+
+.highscores__fout {
+   color: var(--error-color);
+   font-size: 13px;
+   margin-top: 12px;
+}

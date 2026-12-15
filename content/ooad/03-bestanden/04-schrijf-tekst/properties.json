@@ -1,5 +1,6 @@
 {
    "label": "04. Schrijf Tekst",
+   "lesweek": 3,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "StackPanel > Label + TextBox + Button", "caption": "XAML", "description": "`StackPanel` met `Label`, `TextBlock` en `Button`" },

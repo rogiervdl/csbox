@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>CSBox — dashboard</title>
+   <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+   <link rel="stylesheet" href="dashboard.css">
+   <!-- no defer: runs before render to set theme -->
+   <script src="js/init.js"></script>
+</head>
+<body class="dashboard">
+
+   <!-- toolbar -->
+   <header class="toolbar">
+      <a class="toolbar__brand" href="/">
+         <img class="toolbar__logo" src="img/logo.svg" alt="">
+         <span class="toolbar__title">CSBox dashboard</span>
+      </a>
+
+      <nav id="nav-weergaven" class="dashboard__nav is-hidden" aria-label="Weergaven">
+         <button class="btn btn--icon dashboard__tab" type="button" data-weergave="activiteit">Activiteit</button>
+         <button class="btn btn--icon dashboard__tab" type="button" data-weergave="studenten">Studenten</button>
+         <button class="btn btn--icon dashboard__tab" type="button" data-weergave="examens">Examens</button>
+         <button class="btn btn--icon dashboard__tab" type="button" data-weergave="ai">AI-verbruik</button>
+         <button class="btn btn--icon dashboard__tab" type="button" data-weergave="aanmeldingen">Aanmeldingen</button>
+         <button class="btn btn--icon dashboard__tab" type="button" data-weergave="incidenten">Incidenten</button>
+         <button class="btn btn--icon dashboard__tab" type="button" data-weergave="suggesties">Suggesties</button>
+         <button class="btn btn--icon dashboard__tab" type="button" data-weergave="opties">Opties</button>
+         <button class="btn btn--icon dashboard__tab" type="button" data-weergave="logboek">Logboek</button>
+      </nav>
+
+      <div class="toolbar__actions">
+         <a class="btn btn--icon" href="/">Naar de editor</a>
+         <button id="btn-afmelden" class="btn btn--icon is-hidden" type="button">Afmelden</button>
+      </div>
+   </header>
+
+   <main class="dashboard__main">
+
+      <!-- aanmelden als beheerder -->
+      <section id="weergave-aanmelden" class="weergave is-hidden">
+         <form id="frm-aanmelden" class="weergave__blok aanmelden">
+            <h1 class="weergave__titel">Dashboard</h1>
+            <label class="weergave__uitleg" for="inp-aanmelden-pincode">Pincode</label>
+            <input id="inp-aanmelden-pincode" class="invoer" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" required>
+            <div class="weergave__acties">
+               <button class="btn btn--primary" type="submit">Aanmelden</button>
+            </div>
+            <p id="lbl-aanmelden-melding" class="weergave__melding is-hidden"></p>
+         </form>
+      </section>
+
+      <!-- activiteit per oefening -->
+      <section id="weergave-activiteit" class="weergave is-hidden">
+         <div class="weergave__kop">
+            <h1 class="weergave__titel">Activiteit</h1>
+            <div class="weergave__acties">
+               <select id="sel-activiteit-vak" class="select" aria-label="Vak"></select>
+               <select id="sel-activiteit-module" class="select" aria-label="Module">
+                  <option value="">Alle modules</option>
+               </select>
+               <select id="sel-activiteit-periode" class="select" aria-label="Periode">
+                  <option value="dag">Laatste 24 uur</option>
+                  <option value="week" selected>Laatste 7 dagen</option>
+                  <option value="maand">Laatste 30 dagen</option>
+                  <option value="jaar">Laatste 12 maanden</option>
+               </select>
+            </div>
+         </div>
+         <p id="lbl-activiteit-melding" class="weergave__melding is-hidden"></p>
+         <div class="activiteit__boven">
+            <div class="weergave__blok grafiek">
+               <canvas id="cnv-activiteit" aria-label="Verloop van de activiteit"></canvas>
+            </div>
+
+            <!-- het AI-budget van deze maand -->
+            <div id="blk-budget" class="weergave__blok budget">
+               <span class="kaart__label">AI-budget deze maand</span>
+               <div id="img-budget" class="budget__ring" role="img" aria-label="Deel van het AI-budget dat opgebruikt is">
+                  <span id="lbl-budget-procent" class="budget__procent"></span>
+               </div>
+               <span id="lbl-budget-bedrag" class="budget__bedrag"></span>
+               <span id="lbl-budget-melding" class="budget__melding"></span>
+            </div>
+         </div>
+         <div class="tabel__wrapper">
+            <table class="tabel">
+               <thead>
+                  <tr>
+                     <th>Module</th>
+                     <th>Oefening</th>
+                     <th class="tabel__getal">Studenten</th>
+                     <th class="tabel__getal">Gem. tijd</th>
+                     <th class="tabel__getal">Bewaard</th>
+                     <th>Laatst</th>
+                  </tr>
+               </thead>
+               <tbody id="tbl-activiteit"></tbody>
+            </table>
+         </div>
+      </section>
+
+      <!-- voortgang per student -->
+      <section id="weergave-studenten" class="weergave is-hidden">
+         <div class="weergave__kop">
+            <h1 class="weergave__titel">Studenten</h1>
+            <div class="weergave__acties">
+               <button id="btn-studenten-toevoegen" class="btn btn--primary" type="button">Toevoegen...</button>
+               <button id="btn-studenten-import" class="btn btn--primary" type="button">Importeren...</button>
+               <button id="btn-studenten-export" class="btn btn--secondary" type="button">Voortgang ⤓</button>
+               <button id="btn-studenten-lijst" class="btn btn--secondary" type="button">Studentenlijst ⤓</button>
+               <button id="btn-studenten-leegmaken" class="btn btn--gevaar" type="button">Alle studenten verwijderen</button>
+            </div>
+         </div>
+         <div class="weergave__acties">
+            <input id="inp-studenten-zoek" class="invoer" type="search" placeholder="Zoek op naam of e-mailadres" aria-label="Zoek student">
+            <select id="sel-studenten-klasgroep" class="select" aria-label="Filter op klasgroep">
+               <option value="">Alle klasgroepen</option>
+            </select>
+            <select id="sel-studenten-vooruitgang" class="select" aria-label="Vooruitgang voor vak en lesweek"></select>
+         </div>
+         <p id="lbl-studenten-melding" class="weergave__melding is-hidden"></p>
+         <div class="tabel__wrapper">
+            <table class="tabel">
+               <thead>
+                  <tr id="rij-studenten-kop">
+                     <th scope="col" data-sorteer="naam"><button class="tabel__sorteer" type="button">Naam</button></th>
+                     <th scope="col" data-sorteer="klasgroep"><button class="tabel__sorteer" type="button">Klasgroep</button></th>
+                     <th scope="col">Pincode</th>
+                     <th class="tabel__getal" scope="col" data-sorteer="oefeningen"><button class="tabel__sorteer" type="button">Oefeningen</button></th>
+                     <th class="tabel__getal" scope="col" data-sorteer="seconden"><button class="tabel__sorteer" type="button">Totale tijd</button></th>
+                     <th class="tabel__getal" scope="col" data-sorteer="vooruitgang"><button class="tabel__sorteer" type="button">Vooruitgang</button></th>
+                     <th scope="col" data-sorteer="laatste_op"><button class="tabel__sorteer" type="button">Laatst gewerkt</button></th>
+                     <th scope="col" data-sorteer="laatste_login"><button class="tabel__sorteer" type="button">Laatst aangemeld</button></th>
+                     <th class="tabel__getal" scope="col" data-sorteer="ai_verbruik"><button class="tabel__sorteer" type="button">AI (24 u)</button></th>
+                  </tr>
+               </thead>
+               <tbody id="tbl-studenten"></tbody>
+            </table>
+         </div>
+
+         <!-- detail van één student -->
+         <div id="blk-student" class="weergave__blok is-hidden">
+            <div class="weergave__kop">
+               <div>
+                  <h2 id="lbl-student-naam" class="weergave__subtitel"></h2>
+                  <p id="lbl-student-meta" class="weergave__uitleg"></p>
+               </div>
+               <div class="weergave__acties">
+                  <select id="sel-student-klasgroep" class="select" aria-label="Nieuwe klasgroep">
+                     <option value="">Kies klasgroep</option>
+                  </select>
+                  <button id="btn-student-klasgroep" class="btn" type="button">Wijzig klasgroep</button>
+                  <button id="btn-student-pincode" class="btn" type="button">Nieuwe pincode</button>
+                  <button id="btn-student-reset-mailteller" class="btn" type="button">Mailteller resetten</button>
+                  <button id="btn-student-reset-inlog" class="btn" type="button">Inlogpogingen resetten</button>
+                  <button id="btn-student-verwijderen" class="btn btn--gevaar" type="button">Student verwijderen</button>
+               </div>
+            </div>
+            <div class="tabel__wrapper">
+               <table class="tabel">
+                  <thead>
+                     <tr>
+                        <th>Vak</th>
+                        <th>Module</th>
+                        <th>Oefening</th>
+                        <th class="tabel__getal">Tijd</th>
+                        <th>Geopend</th>
+                        <th>Bewaard</th>
+                        <th></th>
+                        <th class="tabel__getal">Feedback</th>
+                     </tr>
+                  </thead>
+                  <tbody id="tbl-student"></tbody>
+               </table>
+            </div>
+            <div id="blk-code" class="weergave__blok is-hidden">
+               <h3 id="lbl-code-titel" class="weergave__subtitel"></h3>
+               <div id="lst-code"></div>
+            </div>
+         </div>
+      </section>
+
+      <!-- examens nakijken -->
+      <section id="weergave-examens" class="weergave is-hidden">
+         <div class="weergave__kop">
+            <h1 class="weergave__titel">Examens</h1>
+         </div>
+         <p class="weergave__uitleg">Nakijken draait de tests uit properties.json op elke inzending, op de server, zoals de feedback in de editor. Controleer de scores altijd zelf.</p>
+         <p id="lbl-examens-melding" class="weergave__melding is-hidden"></p>
+         <div class="tabel__wrapper">
+            <table class="tabel">
+               <thead>
+                  <tr>
+                     <th scope="col">Examen</th>
+                     <th scope="col">Herstelcode</th>
+                     <th class="tabel__getal" scope="col">Studenten</th>
+                     <th class="tabel__getal" scope="col">Inzendingen</th>
+                     <th class="tabel__getal" scope="col">Nagekeken</th>
+                     <th class="tabel__getal" scope="col">Verouderd</th>
+                  </tr>
+               </thead>
+               <tbody id="tbl-examens"></tbody>
+            </table>
+         </div>
+
+         <!-- de inzendingen van één examen -->
+         <div id="blk-examen" class="weergave__blok is-hidden">
+            <div class="weergave__kop">
+               <h2 id="lbl-examen-titel" class="weergave__subtitel"></h2>
+               <div class="weergave__acties">
+                  <button id="btn-examen-nakijken" class="btn btn--primary" type="button">Nakijken</button>
+                  <button id="btn-examen-opnieuw" class="btn" type="button">Alles opnieuw nakijken</button>
+                  <button id="btn-examen-stoppen" class="btn btn--gevaar is-hidden" type="button">Stoppen</button>
+                  <button id="btn-examen-export" class="btn btn--secondary" type="button">Download Excel</button>
+               </div>
+            </div>
+            <div id="blk-examen-voortgang" class="nakijken__voortgang is-hidden">
+               <progress id="prg-examen" max="1" value="0"></progress>
+               <span id="lbl-examen-voortgang"></span>
+            </div>
+            <p id="lbl-examen-melding" class="weergave__melding is-hidden"></p>
+            <div class="tabel__wrapper">
+               <table class="tabel">
+                  <thead>
+                     <tr>
+                        <th scope="col">Naam</th>
+                        <th scope="col">R-nummer</th>
+                        <th scope="col">Klasgroep</th>
+                        <th scope="col">Oefening</th>
+                        <th scope="col">Geopend</th>
+                        <th scope="col">Laatst bewaard</th>
+                        <th scope="col">IP</th>
+                        <th class="tabel__getal" scope="col">Sessies</th>
+                        <th class="tabel__getal" scope="col">Score</th>
+                        <th scope="col">Status</th>
+                     </tr>
+                  </thead>
+                  <tbody id="tbl-examen"></tbody>
+               </table>
+            </div>
+         </div>
+
+      </section>
+
+      <!-- AI-verbruik -->
+      <section id="weergave-ai" class="weergave is-hidden">
+         <div class="weergave__kop">
+            <h1 class="weergave__titel">AI-verbruik en kosten</h1>
+         </div>
+         <p id="lbl-ai-melding" class="weergave__melding is-hidden"></p>
+         <div class="kaarten">
+            <div class="kaart">
+               <span class="kaart__label">Deze maand</span>
+               <span id="lbl-ai-verbruik" class="kaart__waarde"></span>
+            </div>
+            <div class="kaart">
+               <span class="kaart__label">Van het budget</span>
+               <span id="lbl-ai-procent" class="kaart__waarde"></span>
+            </div>
+            <div class="kaart">
+               <span class="kaart__label">Quotum per student (24 u)</span>
+               <span id="lbl-ai-quotum" class="kaart__waarde"></span>
+            </div>
+         </div>
+         <div class="tabel__wrapper">
+            <table class="tabel">
+               <thead>
+                  <tr>
+                     <th>Week van</th>
+                     <th class="tabel__getal">Hulp</th>
+                     <th class="tabel__getal">Feedback</th>
+                     <th class="tabel__getal">Geweigerd</th>
+                     <th class="tabel__getal">Studenten</th>
+                     <th class="tabel__getal">Kosten</th>
+                  </tr>
+               </thead>
+               <tbody id="tbl-ai"></tbody>
+            </table>
+         </div>
+      </section>
+
+      <!-- aanmeldingen -->
+      <section id="weergave-aanmeldingen" class="weergave is-hidden">
+         <div class="weergave__kop">
+            <h1 class="weergave__titel">Aanmeldingen</h1>
+         </div>
+         <div id="lst-aanmeldingen-meldingen"></div>
+         <div class="weergave__kolommen">
+            <div class="weergave__blok">
+               <h2 class="weergave__subtitel">Per uur, laatste 24 uur</h2>
+               <div class="tabel__wrapper">
+                  <table class="tabel">
+                     <thead>
+                        <tr>
+                           <th>Uur</th>
+                           <th class="tabel__getal">Gelukt</th>
+                           <th class="tabel__getal">Mislukt</th>
+                        </tr>
+                     </thead>
+                     <tbody id="tbl-aanmeldingen-uur"></tbody>
+                  </table>
+               </div>
+            </div>
+            <div class="weergave__blok">
+               <h2 class="weergave__subtitel">Recentste mislukte pogingen</h2>
+               <div class="tabel__wrapper">
+                  <table class="tabel">
+                     <thead>
+                        <tr>
+                           <th>Tijdstip</th>
+                           <th>Account</th>
+                           <th>IP</th>
+                        </tr>
+                     </thead>
+                     <tbody id="tbl-aanmeldingen-recent"></tbody>
+                  </table>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- incidenten -->
+      <section id="weergave-incidenten" class="weergave is-hidden">
+         <div class="weergave__kop">
+            <h1 class="weergave__titel">Incidenten</h1>
+            <div class="weergave__acties">
+               <select id="sel-incidenten-filter" class="select" aria-label="Welke incidenten">
+                  <option value="open">Open incidenten</option>
+                  <option value="alle">Alle incidenten</option>
+               </select>
+            </div>
+         </div>
+         <p class="weergave__uitleg">Geplakte code van meerdere regels in een examenoefening, die niet uit een panel, de opgave of de online cursussen komt. Examens zijn anoniem: dezelfde browser-id is dezelfde browser, tot die de pagina ververst.</p>
+         <p id="lbl-incidenten-melding" class="weergave__melding is-hidden"></p>
+         <div class="tabel__wrapper">
+            <table class="tabel">
+               <thead>
+                  <tr>
+                     <th>Tijdstip</th>
+                     <th>Oefening</th>
+                     <th>Bestand</th>
+                     <th class="tabel__getal">Regels</th>
+                     <th>Browser</th>
+                     <th>IP</th>
+                     <th>Student</th>
+                     <th></th>
+                  </tr>
+               </thead>
+               <tbody id="tbl-incidenten"></tbody>
+            </table>
+         </div>
+
+         <!-- geweigerde antwoorden van de AI-tutor -->
+         <h2 class="weergave__subtitel">Geweigerde antwoorden van de AI-tutor</h2>
+         <p class="weergave__uitleg">Antwoorden die de uitvoercontrole markeerde: een volledig HTML-skelet, een codeblok van meer dan 15 regels, of minstens 3 regels uit de modeloplossing. De student kreeg het antwoord wel te zien. Anoniem, nieuwste eerst.</p>
+         <p id="lbl-geweigerd-melding" class="weergave__melding is-hidden"></p>
+         <div class="tabel__wrapper">
+            <table class="tabel">
+               <thead>
+                  <tr>
+                     <th>Reden</th>
+                     <th>Vraag</th>
+                     <th></th>
+                  </tr>
+               </thead>
+               <tbody id="tbl-geweigerd"></tbody>
+            </table>
+         </div>
+      </section>
+
+      <!-- suggesties -->
+      <section id="weergave-suggesties" class="weergave is-hidden">
+         <div class="weergave__kop">
+            <h1 class="weergave__titel">Suggesties</h1>
+         </div>
+         <p class="weergave__uitleg">Wat aangemelde studenten via de knop rechtsonder in de editor doorgaven.</p>
+         <p id="lbl-suggesties-melding" class="weergave__melding is-hidden"></p>
+         <div class="tabel__wrapper">
+            <table class="tabel">
+               <thead>
+                  <tr>
+                     <th>Tijdstip</th>
+                     <th>Student</th>
+                     <th>E-mailadres</th>
+                     <th>Suggestie</th>
+                     <th></th>
+                  </tr>
+               </thead>
+               <tbody id="tbl-suggesties"></tbody>
+            </table>
+         </div>
+      </section>
+
+      <!-- opties -->
+      <section id="weergave-opties" class="weergave is-hidden">
+         <div class="weergave__kop">
+            <h1 class="weergave__titel">Opties</h1>
+         </div>
+         <p class="weergave__uitleg">Een wijziging geldt meteen, zonder herstart.</p>
+         <p id="lbl-opties-melding" class="weergave__melding is-hidden"></p>
+         <div class="tabel__wrapper">
+            <table class="tabel">
+               <thead>
+                  <tr>
+                     <th>Optie</th>
+                     <th>Waarde</th>
+                     <th>Standaard</th>
+                     <th>Grenzen</th>
+                     <th></th>
+                  </tr>
+               </thead>
+               <tbody id="tbl-opties"></tbody>
+            </table>
+         </div>
+      </section>
+
+      <!-- logboek -->
+      <section id="weergave-logboek" class="weergave is-hidden">
+         <div class="weergave__kop">
+            <h1 class="weergave__titel">Logboek</h1>
+         </div>
+         <p class="weergave__uitleg">Foutmeldingen en waarschuwingen uit de server, nieuwste eerst. Bewaart hoogstens de laatste 1000 regels.</p>
+         <p id="lbl-logboek-melding" class="weergave__melding is-hidden"></p>
+         <div class="tabel__wrapper">
+            <table class="tabel">
+               <thead>
+                  <tr>
+                     <th>Tijdstip</th>
+                     <th>Niveau</th>
+                     <th>Bericht</th>
+                     <th></th>
+                  </tr>
+               </thead>
+               <tbody id="tbl-logboek"></tbody>
+            </table>
+         </div>
+      </section>
+
+   </main>
+
+   <!-- hoe de score van een inzending tot stand kwam -->
+   <div class="modal" id="modal-beoordeling" aria-hidden="true">
+      <div class="modal__backdrop"></div>
+      <div class="modal__dialog modal__dialog--breed">
+         <div class="weergave__kop">
+            <div>
+               <h2 id="lbl-beoordeling-titel" class="weergave__subtitel"></h2>
+               <p id="lbl-beoordeling-meta" class="weergave__uitleg"></p>
+            </div>
+            <button class="btn" type="button" data-sluit>Sluiten</button>
+         </div>
+         <h3 class="weergave__subtitel">Feedback</h3>
+         <div id="blk-beoordeling-feedback" class="nakijken__feedback"></div>
+         <h3 class="weergave__subtitel">Compiler en stijl</h3>
+         <ul id="lst-beoordeling-issues" class="weergave__fouten"></ul>
+         <h3 class="weergave__subtitel">Bewaarbeurten</h3>
+         <div class="tabel__wrapper">
+            <table class="tabel">
+               <thead>
+                  <tr>
+                     <th scope="col">Tijdstip</th>
+                     <th scope="col">IP</th>
+                     <th class="tabel__getal" scope="col">Tekens erbij</th>
+                     <th class="tabel__getal" scope="col">Tekens eraf</th>
+                     <th scope="col">Examensessie</th>
+                  </tr>
+               </thead>
+               <tbody id="tbl-beoordeling-bewaarbeurten"></tbody>
+            </table>
+         </div>
+         <h3 class="weergave__subtitel">Code</h3>
+         <div id="lst-beoordeling-code"></div>
+      </div>
+   </div>
+
+   <!-- één student toevoegen -->
+   <div class="modal" id="modal-toevoegen" aria-hidden="true">
+      <div class="modal__backdrop"></div>
+      <form id="frm-toevoegen" class="modal__dialog modal__dialog--smal">
+         <h2 class="weergave__subtitel">Student toevoegen</h2>
+         <p class="weergave__uitleg">Een student met een bestaand e-mailadres wordt bijgewerkt en houdt zijn pincode.</p>
+         <label class="weergave__uitleg" for="inp-toevoegen-naam">Naam</label>
+         <input id="inp-toevoegen-naam" class="invoer" type="text" autocomplete="off" required>
+         <label class="weergave__uitleg" for="inp-toevoegen-voornaam">Voornaam</label>
+         <input id="inp-toevoegen-voornaam" class="invoer" type="text" autocomplete="off" required>
+         <label class="weergave__uitleg" for="inp-toevoegen-rnummer">R-nummer</label>
+         <input id="inp-toevoegen-rnummer" class="invoer" type="text" autocomplete="off" placeholder="r1234567" required>
+         <label class="weergave__uitleg" for="inp-toevoegen-email">E-mailadres</label>
+         <input id="inp-toevoegen-email" class="invoer" type="text" inputmode="email" autocomplete="off" spellcheck="false" required>
+         <label class="weergave__uitleg" for="sel-toevoegen-klasgroep">Klasgroep</label>
+         <select id="sel-toevoegen-klasgroep" class="select" required>
+            <option value="">Kies een klasgroep…</option>
+         </select>
+         <p id="lbl-toevoegen-melding" class="weergave__melding is-hidden"></p>
+         <div class="weergave__acties modal__acties">
+            <button class="btn" type="button" data-sluit>Sluiten</button>
+            <button class="btn btn--primary" type="submit">Toevoegen</button>
+         </div>
+      </form>
+   </div>
+
+   <!-- studenten importeren -->
+   <div class="modal" id="modal-import" aria-hidden="true">
+      <div class="modal__backdrop"></div>
+      <form id="frm-import" class="modal__dialog">
+         <h2 class="weergave__subtitel">Studenten importeren</h2>
+         <p class="weergave__uitleg">Eén student per regel: <code>naam;voornaam;r-nummer;e-mailadres;klasgroep</code>. Bestaande studenten (op e-mailadres) houden hun pincode; een onbekende klasgroep wordt aangemaakt. Ook <code>@odisee.be</code> (zonder "student.") wordt aanvaard, bv. voor een docent die oefeningen wil uitproberen — een r-nummer blijft wel verplicht, een gefingeerd nummer volstaat.</p>
+         <textarea id="inp-import" class="invoer invoer--tekst" rows="10" spellcheck="false" placeholder="Naam;Voornaam;r1234567;voornaam.naam@student.odisee.be;1a"></textarea>
+         <p id="lbl-import-melding" class="weergave__melding is-hidden"></p>
+         <ul id="lst-import-fouten" class="weergave__fouten"></ul>
+         <div class="weergave__acties modal__acties">
+            <button class="btn" type="button" data-sluit>Sluiten</button>
+            <button class="btn btn--primary" type="submit">Importeren</button>
+         </div>
+      </form>
+   </div>
+
+   <!-- voortgang exporteren -->
+   <div class="modal" id="modal-export" aria-hidden="true">
+      <div class="modal__backdrop"></div>
+      <form id="frm-export" class="modal__dialog modal__dialog--smal">
+         <h2 class="weergave__subtitel">Voortgang exporteren</h2>
+         <p class="weergave__uitleg">Een Excel-bestand met per student het percentage van de laatste feedback: per lesweek de shorts en het lesweektotaal, daarna de Toledo-oefeningen. Een short zonder feedback telt in het lesweektotaal als 0 %.</p>
+         <label class="weergave__uitleg" for="sel-export-vak">Vak</label>
+         <select id="sel-export-vak" class="select" required></select>
+         <label class="weergave__uitleg" for="sel-export-klasgroep">Klasgroep</label>
+         <select id="sel-export-klasgroep" class="select">
+            <option value="">Alle klasgroepen</option>
+         </select>
+         <p id="lbl-export-melding" class="weergave__melding is-hidden"></p>
+         <div class="weergave__acties modal__acties">
+            <button class="btn" type="button" data-sluit>Sluiten</button>
+            <button class="btn btn--secondary" type="submit">Download Excel</button>
+         </div>
+      </form>
+   </div>
+
+   <!-- alle studenten verwijderen -->
+   <div class="modal" id="modal-leegmaken" aria-hidden="true">
+      <div class="modal__backdrop"></div>
+      <form id="frm-leegmaken" class="modal__dialog">
+         <h2 class="weergave__subtitel">Alle studenten verwijderen</h2>
+         <p class="weergave__uitleg">Verwijdert alle studenten, met hun voortgang, bewaarde code en vragen aan de AI-tutor. Dit kan niet ongedaan gemaakt worden. Maak eerst een export.</p>
+         <label class="weergave__uitleg" for="inp-leegmaken">Typ <strong>leegmaken</strong> om te bevestigen</label>
+         <input id="inp-leegmaken" class="invoer" type="text" autocomplete="off">
+         <p id="lbl-leegmaken-melding" class="weergave__melding is-hidden"></p>
+         <div class="weergave__acties modal__acties">
+            <button class="btn" type="button" data-sluit>Annuleren</button>
+            <button class="btn btn--gevaar" type="submit">Alle studenten verwijderen</button>
+         </div>
+      </form>
+   </div>
+
+   <!-- vendor libs -->
+   <script src="vendor/chart.umd.min.js"></script>
+   <script src="vendor/marked.min.js"></script>
+
+   <!-- app scripts -->
+   <script type="module" src="js/dashboard/main.js"></script>
+
+</body>
+</html>

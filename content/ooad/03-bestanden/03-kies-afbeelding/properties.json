@@ -1,5 +1,6 @@
 {
    "label": "03. Kies Afbeelding",
+   "lesweek": 3,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "StackPanel > Button + TextBlock + Image", "caption": "XAML", "description": "`StackPanel` met `Button`, `TextBlock` en `Image`" },

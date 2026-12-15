@@ -1,5 +1,6 @@
 {
    "label": "06. Constructors",
+   "lesweek": 4,
    "tests": [
       { "assert": "csConstructorExists", "class": "ProfielInfo", "paramTypes": ["int", "string", "string"], "description": "constructor met de verplichte gegevens", "points": 2, "caption": "Code" },
       { "assert": "csConstructorExists", "class": "ProfielInfo", "paramTypes": ["int", "string", "string", "string", "string", "string", "string", "bool"], "description": "constructor met alle properties behalve `AanmaakDatum`", "points": 2, "caption": "Code" },

@@ -2,13 +2,17 @@
  * CSBox — compileren voor WASM
  *
  * Compileert de code van de student tot een DLL, die de browser in WASM
- * uitvoert. Voorlopig zonder sessie: dat komt in stap 6 van docs/plan-webbox.md.
+ * uitvoert. Enkel met een sessie, ook tijdens een examen.
  */
 
 const express = require('express');
+const { requireAuth } = require('../middleware/session');
 const runner = require('../services/runner');
 
 const router = express.Router();
+
+// elke route hieronder vereist een sessie
+router.use(requireAuth);
 
 /*
  * Compileert { bestanden } (pad → inhoud) en geeft { dll, errors } terug; de

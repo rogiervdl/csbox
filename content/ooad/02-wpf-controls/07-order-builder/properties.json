@@ -1,5 +1,6 @@
 {
    "label": "07. Order Builder",
+   "lesweek": 2,
    "type": "wpf",
    "tests": [
       { "assert": "xamlExists", "file": "MainWindow.xaml", "selector": "ColumnDefinition:nth-child(3)", "caption": "XAML", "description": "Grid met drie kolommen" },

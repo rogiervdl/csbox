@@ -1,5 +1,6 @@
 {
    "label": "01. Statische properties",
+   "lesweek": 5,
    "tests": [
       { "assert": "csPropertyExists", "class": "WorkshopDeelnemer", "name": "AantalAangemaakt", "modifiers": ["static"], "accessors": ["get", "private set"], "isAuto": true, "caption": "Code" },
       { "assert": "csPropertyExists", "class": "WorkshopDeelnemer", "name": "AantalAanwezig", "modifiers": ["static"], "accessors": ["get", "private set"], "isAuto": true, "caption": "Code" },

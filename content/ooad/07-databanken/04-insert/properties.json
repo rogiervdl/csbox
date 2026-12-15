@@ -1,5 +1,6 @@
 {
    "label": "04. Insert",
+   "lesweek": 7,
    "tests": [
       { "assert": "csMethodExists", "class": "Contact", "name": "InsertInDb", "modifiers": ["public"], "paramTypes": [], "returnType": "void", "caption": "Code" },
       { "assert": "csContainsText", "class": "Contact", "contains": "ExecuteScalar(", "description": "de nieuwe id wordt opgehaald met `ExecuteScalar`", "caption": "Code" },

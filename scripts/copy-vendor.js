@@ -30,6 +30,11 @@ const markedDest = path.join(vendorDir, 'marked.min.js');
 console.log('Kopieer marked...');
 fs.copyFileSync(markedSrc, markedDest);
 
+// Copy Chart.js, voor de grafieken in het dashboard
+const chartSrc = path.join(root, 'node_modules', 'chart.js', 'dist', 'chart.umd.min.js');
+console.log('Kopieer Chart.js...');
+fs.copyFileSync(chartSrc, path.join(vendorDir, 'chart.umd.min.js'));
+
 // Copy Prism: de kern (met clike) en de C#-grammatica in één bestand
 const prismDir = path.join(root, 'node_modules', 'prismjs');
 const prismCode = [

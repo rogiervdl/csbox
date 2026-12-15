@@ -1,0 +1,28 @@
+{
+   "label": "04. ConsoleKaartspel",
+   "lesweek": 4,
+   "tests": [
+      { "assert": "csClassExists", "name": "Kaart", "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "Kaart", "name": "Nummer", "types": ["int"], "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "Kaart", "name": "Kleur", "types": ["char"], "caption": "Code" },
+      { "assert": "csSetterThrowsException", "class": "Kaart", "name": "Nummer", "caption": "Code", "description": "Nummer gooit een exception buiten 1 tot 13" },
+      { "assert": "csSetterThrowsException", "class": "Kaart", "name": "Kleur", "caption": "Code", "description": "Kleur gooit een exception bij een ongeldige kleur" },
+      { "assert": "csConstructorExists", "class": "Kaart", "numParameters": 2, "caption": "Code", "description": "constructor van Kaart met nummer en kleur" },
+      { "assert": "csMethodExists", "class": "Kaart", "name": "ToString", "modifiers": ["public", "override"], "returnType": "string", "caption": "Code" },
+      { "assert": "csClassExists", "name": "Deck", "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "Deck", "name": "Kaarten", "types": ["List<Kaart>"], "caption": "Code" },
+      { "assert": "csConstructorExists", "class": "Deck", "numParameters": 0, "caption": "Code", "description": "lege constructor van Deck die 52 kaarten maakt" },
+      { "assert": "csMethodExists", "class": "Deck", "name": "Schudden", "returnType": "void", "caption": "Code" },
+      { "assert": "csMethodExists", "class": "Deck", "name": "NeemKaart", "returnType": "Kaart", "caption": "Code" },
+      { "assert": "csClassExists", "name": "Speler", "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "Speler", "name": "Naam", "types": ["string"], "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "Speler", "name": "Kaarten", "types": ["List<Kaart>"], "caption": "Code" },
+      { "assert": "csPropertyExists", "class": "Speler", "name": "HeeftNogKaarten", "types": ["bool"], "accessors": ["get"], "caption": "Code" },
+      { "assert": "csConstructorExists", "class": "Speler", "numParameters": 1, "caption": "Code", "description": "constructor van Speler met naam" },
+      { "assert": "csConstructorExists", "class": "Speler", "numParameters": 2, "caption": "Code", "description": "constructor van Speler met naam en kaarten" },
+      { "assert": "csMethodExists", "class": "Speler", "name": "LegKaart", "returnType": "Kaart", "caption": "Code" },
+      { "assert": "consoleContains", "contains": "/Hans legt [CHSD]\\d{1,2}/", "caption": "Uitvoer", "description": "Hans legt een kaart, bv. Hans legt H12" },
+      { "assert": "consoleContains", "contains": "/stand: Hans \\d+ - Rogier \\d+/", "caption": "Uitvoer", "description": "de stand na elke ronde" },
+      { "assert": "consoleContains", "contains": "/Hans wint!|Rogier wint!|gelijkspel!/", "points": 2, "caption": "Uitvoer", "description": "de winnaar of gelijkspel" }
+   ]
+}

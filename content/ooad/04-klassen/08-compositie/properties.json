@@ -1,5 +1,6 @@
 {
    "label": "08. Compositie",
+   "lesweek": 4,
    "tests": [
       { "assert": "csClassExists", "name": "Klant", "caption": "Code" },
       { "assert": "csPropertyExists", "class": "Klant", "name": "Naam", "types": ["string"], "isAuto": true, "caption": "Code" },

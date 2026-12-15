@@ -1,5 +1,6 @@
 {
    "label": "5. Meer overerving",
+   "lesweek": 6,
    "type": "wpf",
    "checkWholeProject": true,
    "tests": [

@@ -1,5 +1,6 @@
 {
    "label": "03. Validatie en berekende properties",
+   "lesweek": 4,
    "tests": [
       { "assert": "csClassExists", "name": "Werknemer", "caption": "Code" },
       { "assert": "csPropertyExists", "class": "Werknemer", "name": "Id", "types": ["int"], "isAuto": true, "caption": "Code" },

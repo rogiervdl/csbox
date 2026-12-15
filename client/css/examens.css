@@ -1,0 +1,77 @@
+/*
+ * Dashboard — examens nakijken
+ *
+ * @author Rogier van der Linde <rogier.vanderlinde@odisee.be>
+ */
+
+/* voortgang van het nakijken */
+
+.nakijken__voortgang {
+   align-items: center;
+   display: flex;
+   gap: 10px;
+   margin: 8px 0;
+
+   & progress {
+      flex: 1;
+      height: 14px;
+   }
+}
+
+/* status van een inzending */
+
+.nakijken__status--open {
+   color: var(--text-muted);
+}
+
+.nakijken__status--verouderd {
+   color: #e0a000;
+}
+
+.nakijken__status--fout {
+   color: #f44;
+}
+
+/* het venster met de feedback */
+
+.modal__dialog--breed {
+   max-width: 960px;
+}
+
+.nakijken__feedback {
+   background: var(--bg-base);
+   border: 1px solid var(--border);
+   border-radius: 4px;
+   font-size: 13px;
+   line-height: 1.5;
+   padding: 10px 14px;
+
+   & p,
+   & ul,
+   & ol {
+      margin: 0 0 6px;
+   }
+
+   & code {
+      background: var(--bg-header);
+      border-radius: 3px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      padding: 0 3px;
+   }
+}
+
+.nakijken__sterren {
+   color: #f0b400;
+   font-size: 16px;
+   letter-spacing: 2px;
+   margin-top: 6px;
+}
+
+.teken-ok {
+   color: #090;
+}
+
+.teken-fout {
+   color: #f00;
+}
