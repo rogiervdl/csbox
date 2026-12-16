@@ -5,7 +5,8 @@
  *   npm run import-studenten -- <bestand> [--leegmaken]
  *
  * Het bestand bevat één student per regel, als
- * "naam;voornaam;r-nummer;e-mailadres;klasgroep". Een kommapunt, komma of tab
+ * "naam;voornaam;r-nummer;e-mailadres;klasgroep", eventueel gevolgd door
+ * ";pincode", die ook een bestaande student krijgt. Een kommapunt, komma of tab
  * mag als scheidingsteken; lege regels en regels die met # beginnen worden
  * overgeslagen. Het dashboard gebruikt hetzelfde formaat, zie
  * services/klaslijst.js.
@@ -77,7 +78,9 @@ async function main() {
    }
 
    // schrijf iedereen weg, elk met een verse pincode als hij nog niet bestond
-   toonLijst(await klaslijst.importeer(studenten));
+   const resultaat = await klaslijst.importeer(studenten);
+   resultaat.fouten.forEach(fout => console.warn(`overgeslagen — ${fout}`));
+   toonLijst(resultaat.rijen);
    await db.sluit();
 }
 

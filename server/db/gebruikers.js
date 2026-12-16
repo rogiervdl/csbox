@@ -25,36 +25,45 @@ function zoekOpEmail(email) {
  * Maakt een student aan of werkt zijn gegevens bij. De student wordt eerst op
  * r-nummer herkend (de echte identiteit) en anders op e-mailadres, voor
  * studenten van vóór het r-nummer. Een bestaande student houdt zijn pincode,
- * zodat een herimport niemand buitensluit; e-mailadres, namen, r-nummer en
- * klasgroep worden wel bijgewerkt, want die komen elke keer uit de klaslijst.
+ * zodat een herimport niemand buitensluit, tenzij de pincode uitdrukkelijk
+ * opgegeven is; e-mailadres, namen, r-nummer en klasgroep worden wel
+ * bijgewerkt, want die komen elke keer uit de klaslijst. Zonder klasgroep
+ * (undefined) houdt een bestaande student de zijne, en wordt een nieuwe
+ * student niet aangemaakt.
  *
  * @param {object} student
  * @param {string} student.email - Het adres, in kleine letters
  * @param {string} student.voornaam - De voornaam
  * @param {string} student.achternaam - De achternaam
  * @param {string|null} [student.rnummer] - Het r-nummer, bv. r1234567
- * @param {number|null} [student.klasgroepId] - De id uit klasgroepen
+ * @param {number|null|undefined} [student.klasgroepId] - De id uit klasgroepen; undefined behoudt de huidige
  * @param {string} pin - De pincode voor een nieuwe student
- * @returns {Promise<{id: number, pin: string, nieuw: boolean}>} De id, de geldende pincode, en of de rij nieuw is
+ * @param {boolean} [opgegeven=false] - De pincode komt uit de klaslijst en geldt ook voor een bestaande student
+ * @returns {Promise<{id: number, pin: string, nieuw: boolean}|null>} De id, de geldende pincode, en of de rij nieuw is; null voor een nieuwe student zonder klasgroep
  */
-async function bewaarStudent({ email, voornaam, achternaam, rnummer = null, klasgroepId = null }, pin) {
+async function bewaarStudent({ email, voornaam, achternaam, rnummer = null, klasgroepId }, pin, opgegeven = false) {
    // de volledige naam, zoals het dashboard en de mails hem tonen
    const naam = `${voornaam} ${achternaam}`.trim();
 
    // zoek een bestaande student, eerst op r-nummer, anders op e-mailadres
    const bestaand =
-      (rnummer && (await db.eenRij('select id, pin from gebruikers where rnummer = $1', [rnummer]))) ||
-      (await db.eenRij('select id, pin from gebruikers where lower(email) = lower($1)', [email]));
+      (rnummer && (await db.eenRij('select id, pin, klasgroep_id from gebruikers where rnummer = $1', [rnummer]))) ||
+      (await db.eenRij('select id, pin, klasgroep_id from gebruikers where lower(email) = lower($1)', [email]));
 
-   // een bestaande student bijwerken, met behoud van zijn pincode
+   // een bestaande student bijwerken; pincode en klasgroep blijven, behalve als ze opgegeven zijn
    if (bestaand) {
+      const geldendePin = opgegeven ? pin : bestaand.pin;
+      const geldendeKlasgroep = klasgroepId === undefined ? bestaand.klasgroep_id : klasgroepId;
       await db.query(
-         'update gebruikers set email = $2, naam = $3, voornaam = $4, achternaam = $5, rnummer = $6, klasgroep_id = $7 where id = $1',
-         [bestaand.id, email, naam, voornaam, achternaam, rnummer, klasgroepId]
+         'update gebruikers set email = $2, naam = $3, voornaam = $4, achternaam = $5, rnummer = $6, klasgroep_id = $7, pin = $8 where id = $1',
+         [bestaand.id, email, naam, voornaam, achternaam, rnummer, geldendeKlasgroep, geldendePin]
       );
 
-      return { id: bestaand.id, pin: bestaand.pin, nieuw: false };
+      return { id: bestaand.id, pin: geldendePin, nieuw: false };
    }
+
+   // een nieuwe student heeft een klasgroep nodig
+   if (klasgroepId === undefined) return null;
 
    // een nieuwe student aanmaken
    const rij = await db.eenRij(

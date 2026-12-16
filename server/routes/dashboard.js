@@ -173,8 +173,10 @@ router.post('/studenten/import', afgeschermd('de klaslijst importeren', async fu
    const { studenten, fouten } = klaslijst.ontleed(req.body?.tekst);
    if (studenten.length === 0) return res.status(400).json({ fout: 'geen bruikbare regels gevonden', fouten });
 
-   const rijen = await klaslijst.importeer(studenten);
-   res.json({ toegevoegd: rijen.filter(rij => rij.nieuw).length, bijgewerkt: rijen.filter(rij => !rij.nieuw).length, fouten });
+   // schrijf weg, en meld ook de nieuwe studenten zonder klasgroep
+   const resultaat = await klaslijst.importeer(studenten);
+   const rijen = resultaat.rijen;
+   res.json({ toegevoegd: rijen.filter(rij => rij.nieuw).length, bijgewerkt: rijen.filter(rij => !rij.nieuw).length, fouten: [...fouten, ...resultaat.fouten] });
 }));
 
 /*
