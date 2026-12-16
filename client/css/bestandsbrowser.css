@@ -143,7 +143,7 @@
    width: 21px;
 }
 
-/* een bestand met knoppen om te hernoemen en te verwijderen, zichtbaar bij hover of focus */
+/* een bestand of map met knoppen (hernoemen, verwijderen of +), zichtbaar bij hover of focus */
 
 .bestandsboom__item {
    align-items: center;

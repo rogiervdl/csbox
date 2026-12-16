@@ -97,8 +97,10 @@ function controleer(pad, map, naam) {
       return `Een naam bestaat uit letters, cijfers, punt, - en _, begint met een letter of cijfer, en eindigt in ${mapnaam(map)} op ${Bestanden.extensiesVan(map).join(', ')}.`;
    }
 
-   // Program.cs ligt vast, en een pad mag nog niet bestaan (enkel hoofdletters wijzigen mag)
-   if (pad === Bestanden.HOOFDBESTAND) return `${Bestanden.HOOFDBESTAND} bestaat altijd en kan niet nog eens gemaakt worden.`;
+   // een beschermde naam kan niet toegevoegd worden, ook niet door te hernoemen: zo'n bestand kon daarna niet meer weg
+   if (Bestanden.isBeschermd(pad)) return `${pad.slice(pad.lastIndexOf('/') + 1)} is een vaste naam van het project en kan niet toegevoegd worden.`;
+
+   // een pad mag nog niet bestaan (enkel hoofdletters wijzigen mag)
    const isEnkelHoofdletters = modus === 'hernoemen' && pad.toLowerCase() === huidigPad.toLowerCase();
    if (Bestanden.bestaat(pad) && !isEnkelHoofdletters) return `Er is al een bestand ${pad}.`;
    return null;

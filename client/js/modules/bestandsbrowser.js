@@ -7,9 +7,9 @@
  * en dicht, en de browser zelf klapt in tot een smalle strook. De vaste mappen
  * staan er altijd, behalve in een project. Een klik op een map kiest ze; de +
  * in de kop voegt een bestand toe in de gekozen map (Classes/ en Files/, in
- * een project elke map). De uploadknop staat ernaast (zie Upload); zonder
- * bestanden staat er ook een grote uploadknop in de browser. Naast elk
- * beheerbaar bestand staan knoppen om het te hernoemen of te verwijderen (zie
+ * een project elke map). Naast zo'n map staat bij hover ook een eigen +.
+ * Onder de boom staat een uploadknop (zie Upload). Naast elk beheerbaar
+ * bestand staan knoppen om het te hernoemen of te verwijderen (zie
  * Bestandsbeheer).
  *
  * @author Rogier van der Linde <rogier@bitmatters.be>
@@ -36,6 +36,9 @@ const ACTIES = [
    { actie: 'hernoemen', icoon: 'img/icon-rename.svg', titel: 'Hernoem' },
    { actie: 'verwijderen', icoon: 'img/icon-trash.svg', titel: 'Verwijder' },
 ];
+
+// de knop naast een map waarin een bestand bij kan
+const ACTIE_TOEVOEGEN = { actie: 'toevoegen', icoon: 'img/icon-plus.svg', titel: 'Nieuw bestand in' };
 
 // de paden die nu in de boom staan
 let getoond = [];
@@ -102,32 +105,34 @@ function maakBestand(pad) {
    const li = document.createElement('li');
    li.className = 'bestandsboom__item';
    li.append(btn);
-   if (Bestanden.isBeheerbaar(pad)) li.append(maakActies(pad));
+   if (Bestanden.isBeheerbaar(pad)) li.append(maakActies(ACTIES, pad, pad));
    return li;
 }
 
 /**
- * Maakt de knoppen om een bestand te hernoemen en te verwijderen.
+ * Maakt de knoppen naast een bestand of map, zichtbaar bij hover of focus.
  *
- * @param {string} pad
+ * @param {Array<object>} acties - zie ACTIES
+ * @param {string} doel - het pad van het bestand of de map waarop de actie werkt
+ * @param {string} label - de naam in de uitleg van de knop
  * @returns {HTMLSpanElement}
  */
-function maakActies(pad) {
+function maakActies(acties, doel, label) {
    const span = document.createElement('span');
    span.className = 'bestandsboom__acties';
 
    // een knop per actie, met een icoon
-   ACTIES.forEach(item => {
+   acties.forEach(item => {
       const icoon = document.createElement('img');
       icoon.src = item.icoon;
       icoon.alt = '';
       const btn = document.createElement('button');
       btn.className = 'bestandsboom__actie';
       btn.type = 'button';
-      btn.title = `${item.titel} ${pad}`;
-      btn.setAttribute('aria-label', `${item.titel} ${pad}`);
+      btn.title = `${item.titel} ${label}`;
+      btn.setAttribute('aria-label', `${item.titel} ${label}`);
       btn.dataset.actie = item.actie;
-      btn.dataset.doel = pad;
+      btn.dataset.doel = doel;
       btn.append(icoon);
       span.append(btn);
    });
@@ -158,6 +163,13 @@ function maakMap(knoop, naam, mapPad) {
    btn.setAttribute('aria-expanded', String(!isDicht));
    btn.append(icoon, naam);
 
+   // de rij met de naam, en een + als er een bestand bij kan
+   const map = mapPad.replace(/\/$/, '');
+   const rij = document.createElement('div');
+   rij.className = 'bestandsboom__item';
+   rij.append(btn);
+   if (Bestanden.isToevoegbaar(map)) rij.append(maakActies([ACTIE_TOEVOEGEN], map, mapPad));
+
    // de inhoud in een eigen lijst
    const ul = document.createElement('ul');
    ul.append(...maakItems(knoop, mapPad));
@@ -167,7 +179,7 @@ function maakMap(knoop, naam, mapPad) {
    li.className = 'bestandsboom__map';
    li.classList.toggle('is-dicht', isDicht);
    btn.classList.toggle('is-gekozen', mapPad === `${gekozenMap}/`);
-   li.append(btn, ul);
+   li.append(rij, ul);
    return li;
 }
 
@@ -251,7 +263,11 @@ function handleLstBestandenClick(e) {
    const btn = e.target.closest('button');
    if (!btn) return;
 
-   // hernoemen of verwijderen
+   // toevoegen in een map, hernoemen of verwijderen
+   if (btn.dataset.actie === 'toevoegen') {
+      Bestandsbeheer.openToevoegen(btn.dataset.doel);
+      return;
+   }
    if (btn.dataset.actie === 'hernoemen') {
       Bestandsbeheer.openHernoemen(btn.dataset.doel);
       return;

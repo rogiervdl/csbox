@@ -29,7 +29,6 @@ let wachtend = null;
 let ontvanger = null;
 
 // DOM
-const btnUpload = document.querySelector('#btn-upload');
 const btnUploadGroot = document.querySelector('#btn-upload-groot');
 const inpUpload = document.querySelector('#inp-upload');
 const divModalUpload = document.querySelector('#modal-upload');
@@ -143,7 +142,6 @@ function kiesOefening(wpf) {
  */
 function init(bijUpload) {
    ontvanger = bijUpload;
-   btnUpload.addEventListener('click', handleBtnUploadClick);
    btnUploadGroot.addEventListener('click', handleBtnUploadClick);
    inpUpload.addEventListener('change', handleInpUploadChange);
    btnUploadOk.addEventListener('click', handleBtnUploadOkClick);

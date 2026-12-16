@@ -49,6 +49,10 @@ const TOEVOEGBAAR = ['Classes', 'Files'];
 // het bestand dat er altijd is; het kan niet hernoemd of verwijderd worden
 const HOOFDBESTAND = 'Program.cs';
 
+// de bestanden die een project nodig heeft; in elke map beschermd tegen toevoegen, hernoemen en verwijderen
+const BESCHERMD = [HOOFDBESTAND, 'MainWindow.xaml', 'MainWindow.xaml.cs'];
+const BESCHERMDE_EXTENSIE = '.csproj';
+
 // welke bestanden afbeeldingen en geluiden zijn, zoals op de server
 const AFBEELDING = /\.(png|jpe?g|gif|bmp|svg|webp|ico)$/i;
 const GELUID = /\.(wav|mp3)$/i;
@@ -302,14 +306,26 @@ function bestaat(pad) {
 }
 
 /**
+ * Zegt of een bestand beschermd is: Program.cs, MainWindow.xaml(.cs) of een
+ * .csproj, in welke map ook.
+ *
+ * @param {string} pad
+ * @returns {boolean}
+ */
+function isBeschermd(pad) {
+   const naam = pad.slice(pad.lastIndexOf('/') + 1);
+   return BESCHERMD.includes(naam) || extensieVan(pad) === BESCHERMDE_EXTENSIE;
+}
+
+/**
  * Zegt of de student een bestand mag hernoemen of verwijderen: een bewerkbaar
- * bestand, behalve Program.cs.
+ * bestand dat niet beschermd is.
  *
  * @param {string} pad
  * @returns {boolean}
  */
 function isBeheerbaar(pad) {
-   return modellen.has(pad) && pad !== HOOFDBESTAND;
+   return modellen.has(pad) && !isBeschermd(pad);
 }
 
 /**
@@ -321,8 +337,8 @@ function isBeheerbaar(pad) {
  * @returns {boolean} true als het hernoemen gelukt is
  */
 function hernoem(oud, nieuw) {
-   // enkel een beheerbaar bestand, naar een geldig en vrij pad (enkel hoofdletters wijzigen mag)
-   if (!isBeheerbaar(oud) || !isGeldigPad(nieuw) || nieuw === HOOFDBESTAND) return false;
+   // enkel een beheerbaar bestand, naar een geldig, vrij en niet beschermd pad (enkel hoofdletters wijzigen mag)
+   if (!isBeheerbaar(oud) || !isGeldigPad(nieuw) || isBeschermd(nieuw)) return false;
    if (bestaat(nieuw) && nieuw.toLowerCase() !== oud.toLowerCase()) return false;
 
    // de inhoud naar een nieuw model, het oude weg
@@ -424,4 +440,4 @@ function bijWijziging(luisteraar) {
 // EXPORTS
 // =======
 
-export const Bestanden = { HOOFDBESTAND, isGeldigPad, isGeldigeMedia, extensiesVan, vasteMappen, isToevoegbaar, isProject, taalVan, laad, media, alle, zet, bestaat, isBeheerbaar, hernoem, verwijder, paden, alleenLezen, isAfbeelding, isGeluid, url, model, bijWijziging };
+export const Bestanden = { HOOFDBESTAND, isGeldigPad, isGeldigeMedia, extensiesVan, vasteMappen, isToevoegbaar, isProject, taalVan, laad, media, alle, zet, bestaat, isBeschermd, isBeheerbaar, hernoem, verwijder, paden, alleenLezen, isAfbeelding, isGeluid, url, model, bijWijziging };
