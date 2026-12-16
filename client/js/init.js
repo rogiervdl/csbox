@@ -8,9 +8,9 @@
 // eslint-disable-next-line no-var
 var require = { paths: { vs: '/vendor/monaco-editor/min/vs' } };
 
-// het standaardschema (licht), zoals STANDAARD in themeswitcher.js
+// het standaardschema (zand, op een lichte basis), zoals STANDAARD in themeswitcher.js
 document.documentElement.dataset.theme = 'light';
-document.documentElement.dataset.schema = 'light';
+document.documentElement.dataset.schema = 'zand';
 
 // zet de bewaarde basis en het bewaarde kleurschema voor de eerste weergave, zonder te wachten op Monaco;
 // geweigerde opslag (examenbrowser) betekent gewoon het standaardschema

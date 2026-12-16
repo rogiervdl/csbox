@@ -1,0 +1,27 @@
+{
+   "label": "07. WpfButtons",
+   "lesweek": 6,
+   "type": "wpf",
+   "tests": [
+      { "assert": "csEnumExists", "name": "DirectionType", "values": ["Up", "Down"], "caption": "CounterButton" },
+      { "assert": "csClassExists", "name": "CounterButton", "base": "Button", "points": 2, "caption": "CounterButton", "description": "`CounterButton` erft over van `Button`" },
+      { "assert": "csPropertyExists", "class": "CounterButton", "name": "Prefix", "types": ["string"], "caption": "CounterButton" },
+      { "assert": "csPropertyExists", "class": "CounterButton", "name": "Min", "types": ["int"], "caption": "CounterButton" },
+      { "assert": "csPropertyExists", "class": "CounterButton", "name": "Max", "types": ["int", "int?"], "caption": "CounterButton" },
+      { "assert": "csPropertyExists", "class": "CounterButton", "name": "Count", "types": ["int"], "caption": "CounterButton" },
+      { "assert": "csPropertyExists", "class": "CounterButton", "name": "Direction", "types": ["DirectionType"], "caption": "CounterButton" },
+      { "assert": "csPropertyExists", "class": "CounterButton", "name": "Loop", "types": ["bool"], "caption": "CounterButton" },
+      { "assert": "csMethodExists", "class": "CounterButton", "name": "Reset", "returnType": "void", "caption": "CounterButton" },
+      { "assert": "csConstructorExists", "class": "CounterButton", "numParameters": 4, "caption": "CounterButton", "description": "constructor met prefix, min, max en richting" },
+      { "assert": "csMethodExists", "class": "CounterButton", "name": "OnClick", "modifiers": ["protected", "override"], "returnType": "void", "points": 2, "caption": "CounterButton", "description": "`OnClick` van `Button` overschreven" },
+      { "assert": "csContainsText", "class": "CounterButton", "contains": "base.OnClick()", "caption": "CounterButton", "description": "`OnClick` roept `base.OnClick()` aan" },
+      { "assert": "csMethodExists", "class": "CounterButton", "name": "/^On(Preview)?MouseRightButton(Down|Up)$/", "modifiers": ["protected", "override"], "caption": "CounterButton", "description": "extra: reset bij een klik met de rechtermuisknop" },
+      { "assert": "csEnumExists", "name": "ButtonType", "caption": "ColorButton" },
+      { "assert": "csClassExists", "name": "ColorButton", "base": "Button", "points": 2, "caption": "ColorButton", "description": "`ColorButton` erft over van `Button`" },
+      { "assert": "csPropertyExists", "class": "ColorButton", "name": "Type", "types": ["ButtonType"], "caption": "ColorButton" },
+      { "assert": "csConstructorExists", "class": "ColorButton", "paramTypes": ["ButtonType"], "caption": "ColorButton", "description": "constructor met het type van de button" },
+      { "assert": "csContainsText", "class": "ColorButton", "contains": "Background", "caption": "ColorButton", "description": "achtergrondkleur volgens het type" },
+      { "assert": "csMethodExists", "class": "ColorButton", "name": "OnMouseEnter", "modifiers": ["protected", "override"], "returnType": "void", "caption": "ColorButton", "description": "`OnMouseEnter` overschreven voor het hover-effect" },
+      { "assert": "csMethodExists", "class": "ColorButton", "name": "OnMouseLeave", "modifiers": ["protected", "override"], "returnType": "void", "caption": "ColorButton", "description": "`OnMouseLeave` overschreven om het hover-effect te herstellen" }
+   ]
+}

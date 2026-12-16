@@ -58,7 +58,7 @@ const MONACO_THEMAS = {
 };
 
 // het standaardschema, ook bij een onbekende waarde
-const STANDAARD = 'light';
+const STANDAARD = 'zand';
 
 // de sleutels in localStorage; init.js leest ze ook
 const LS_SCHEMA = 'csbox-schema';

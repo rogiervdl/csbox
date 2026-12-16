@@ -1,0 +1,18 @@
+<Window x:Class="WpfButtons.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfButtons"
+        mc:Ignorable="d"
+        Title="Show me the buttons!" Height="300" Width="500">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel x:Name="stpCounterButtons" Grid.Row="0" Margin="20" HorizontalAlignment="Left" Orientation="Horizontal" />
+        <StackPanel x:Name="stpColorButtons" Grid.Row="1" Margin="20" HorizontalAlignment="Left" Orientation="Horizontal" />
+    </Grid>
+</Window>
