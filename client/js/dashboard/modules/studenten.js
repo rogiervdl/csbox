@@ -11,6 +11,10 @@
 import { Config } from '../config.js';
 import { Api } from './api.js';
 import { Opmaak } from './opmaak.js';
+import { Modal } from './modal.js';
+
+// een pincode van een student: vijf cijfers
+const PIN_CIJFERS = 5;
 
 // kolommen met tekst sorteren eerst oplopend, de andere eerst aflopend
 const TEKSTKOLOMMEN = ['naam', 'klasgroep'];
@@ -43,6 +47,12 @@ const lblStudentMeta = document.querySelector('#lbl-student-meta');
 const selStudentKlasgroep = document.querySelector('#sel-student-klasgroep');
 const btnStudentKlasgroep = document.querySelector('#btn-student-klasgroep');
 const btnStudentPincode = document.querySelector('#btn-student-pincode');
+const modalPincode = document.querySelector('#modal-pincode');
+const frmPincode = document.querySelector('#frm-pincode');
+const lblPincodeUitleg = document.querySelector('#lbl-pincode-uitleg');
+const inpPincode = document.querySelector('#inp-pincode');
+const btnPincodeWillekeurig = document.querySelector('#btn-pincode-willekeurig');
+const lblPincodeMelding = document.querySelector('#lbl-pincode-melding');
 const btnStudentResetMailteller = document.querySelector('#btn-student-reset-mailteller');
 const btnStudentResetInlog = document.querySelector('#btn-student-reset-inlog');
 const btnStudentVerwijderen = document.querySelector('#btn-student-verwijderen');
@@ -352,18 +362,48 @@ async function laad() {
 }
 
 /**
- * Geeft de gekozen student een nieuwe pincode, na bevestiging.
+ * Geeft een willekeurige pincode van vijf cijfers.
+ *
+ * @returns {string}
  */
-async function vernieuwPincode() {
+function willekeurigePincode() {
+   const getal = crypto.getRandomValues(new Uint32Array(1))[0] % Math.pow(10, PIN_CIJFERS);
+   return String(getal).padStart(PIN_CIJFERS, '0');
+}
+
+/**
+ * Opent het venster om de gekozen student een nieuwe pincode te geven, met
+ * een willekeurige code als voorstel.
+ */
+function openPincode() {
    const student = studenten.find(function (s) { return s.id === gekozenId; });
    if (!student) return;
-   if (!confirm(`Nieuwe pincode voor ${student.naam}? De oude code werkt niet meer en lopende sessies worden afgemeld.`)) return;
 
-   // vraag de nieuwe code en toon ze in het overzicht
-   const resultaat = await Api.vraag(`/studenten/${gekozenId}/pincode`, 'POST');
-   if (!resultaat.ok) return Opmaak.melding(lblMelding, resultaat.gegevens?.fout ?? 'kon de pincode niet vernieuwen', true);
+   // uitleg, voorstel en een lege melding
+   lblPincodeUitleg.textContent = `Nieuwe pincode voor ${student.naam}. De oude code werkt niet meer en lopende sessies worden afgemeld.`;
+   inpPincode.value = willekeurigePincode();
+   Opmaak.melding(lblPincodeMelding, '');
+   Modal.toon(modalPincode);
+   inpPincode.select();
+}
+
+/**
+ * Bewaart de ingetikte pincode voor de gekozen student.
+ */
+async function bewaarPincode() {
+   const student = studenten.find(function (s) { return s.id === gekozenId; });
+   if (!student) return;
+
+   // enkel vijf cijfers
+   const pin = inpPincode.value.trim();
+   if (!new RegExp(`^\\d{${PIN_CIJFERS}}$`).test(pin)) return Opmaak.melding(lblPincodeMelding, `Geef ${PIN_CIJFERS} cijfers.`, true);
+
+   // bewaar de code en toon ze in het overzicht
+   const resultaat = await Api.vraag(`/studenten/${gekozenId}/pincode`, 'POST', { pin });
+   if (!resultaat.ok) return Opmaak.melding(lblPincodeMelding, resultaat.gegevens?.fout ?? 'kon de pincode niet bewaren', true);
 
    student.pin = resultaat.gegevens.pin;
+   Modal.sluit();
    toonOverzicht();
    Opmaak.melding(lblMelding, `Nieuwe pincode voor ${student.naam}: ${student.pin}`);
 }
@@ -432,7 +472,17 @@ async function verwijderGekozenStudent() {
 
 // event handlers
 function handlePincodeClick() {
-   vernieuwPincode();
+   openPincode();
+}
+
+function handlePincodeWillekeurigClick() {
+   inpPincode.value = willekeurigePincode();
+   inpPincode.focus();
+}
+
+function handlePincodeSubmit(e) {
+   e.preventDefault();
+   bewaarPincode();
 }
 
 function handleResetMailtellerClick() {
@@ -500,6 +550,8 @@ selKlasgroep.addEventListener('change', handleKlasgroepFilterChange);
 selVooruitgang.addEventListener('change', handleVooruitgangChange);
 thsSorteer.forEach(th => th.querySelector('.tabel__sorteer').addEventListener('click', handleSorteerClick));
 btnStudentPincode.addEventListener('click', handlePincodeClick);
+btnPincodeWillekeurig.addEventListener('click', handlePincodeWillekeurigClick);
+frmPincode.addEventListener('submit', handlePincodeSubmit);
 btnStudentResetMailteller.addEventListener('click', handleResetMailtellerClick);
 btnStudentResetInlog.addEventListener('click', handleResetInlogClick);
 btnStudentKlasgroep.addEventListener('click', handleKlasgroepClick);

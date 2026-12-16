@@ -539,6 +539,23 @@
       </form>
    </div>
 
+   <!-- nieuwe pincode voor één student -->
+   <div class="modal" id="modal-pincode" aria-hidden="true">
+      <div class="modal__backdrop"></div>
+      <form id="frm-pincode" class="modal__dialog">
+         <h2 class="weergave__subtitel">Nieuwe pincode</h2>
+         <p id="lbl-pincode-uitleg" class="weergave__uitleg"></p>
+         <label class="weergave__uitleg" for="inp-pincode">Pincode van 5 cijfers</label>
+         <input id="inp-pincode" class="invoer" type="text" inputmode="numeric" pattern="\d{5}" maxlength="5" autocomplete="off" required>
+         <p id="lbl-pincode-melding" class="weergave__melding is-hidden"></p>
+         <div class="weergave__acties modal__acties">
+            <button class="btn" type="button" data-sluit>Annuleren</button>
+            <button id="btn-pincode-willekeurig" class="btn" type="button">Willekeurig</button>
+            <button class="btn btn--primary" type="submit">Bewaren</button>
+         </div>
+      </form>
+   </div>
+
    <!-- alle studenten verwijderen -->
    <div class="modal" id="modal-leegmaken" aria-hidden="true">
       <div class="modal__backdrop"></div>

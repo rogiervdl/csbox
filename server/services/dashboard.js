@@ -146,11 +146,12 @@ async function aanmeldingen() {
  * Geeft een student een nieuwe pincode en meldt zijn lopende sessies af.
  *
  * @param {number} id - De id uit gebruikers
+ * @param {string|null} [gewenst=null] - De pincode die de beheerder koos, of null voor een willekeurige
  * @returns {Promise<string|null>} De nieuwe pincode, of null als de student niet bestaat
  */
-async function nieuwePincode(id) {
-   // bewaar een verse pincode
-   const pin = auth.maakPincode();
+async function nieuwePincode(id, gewenst = null) {
+   // bewaar de gekozen of een verse pincode
+   const pin = gewenst ?? auth.maakPincode();
    if (!(await gebruikers.zetPin(id, pin))) return null;
 
    // wie de oude code kende, is niet langer aangemeld

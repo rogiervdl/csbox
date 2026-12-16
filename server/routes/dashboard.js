@@ -259,11 +259,17 @@ router.delete('/logboek/:id', afgeschermd('de logboekregel verwijderen', async f
 }));
 
 /*
- * Geeft een student een nieuwe pincode.
+ * Geeft een student een nieuwe pincode: de opgegeven (veld pin), of anders
+ * een willekeurige.
  */
 router.post('/studenten/:id/pincode', afgeschermd('de pincode vernieuwen', async function (req, res) {
+   // een opgegeven pincode moet uit vijf cijfers bestaan
+   const gewenst = req.body?.pin;
+   if (gewenst !== undefined && !/^\d{5}$/.test(String(gewenst))) return res.status(400).json({ fout: 'een pincode bestaat uit 5 cijfers' });
+
+   // bewaar de pincode
    const id = alsId(req.params.id);
-   const pin = id ? await dashboard.nieuwePincode(id) : null;
+   const pin = id ? await dashboard.nieuwePincode(id, gewenst === undefined ? null : String(gewenst)) : null;
    if (!pin) return res.status(404).json({ fout: 'student niet gevonden' });
 
    res.json({ pin });
