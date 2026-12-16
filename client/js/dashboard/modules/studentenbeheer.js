@@ -42,6 +42,7 @@ const modalExport = document.querySelector('#modal-export');
 const modalLeegmaken = document.querySelector('#modal-leegmaken');
 const frmImport = document.querySelector('#frm-import');
 const inpImport = document.querySelector('#inp-import');
+const inpImportBestand = document.querySelector('#inp-import-bestand');
 const lblImportMelding = document.querySelector('#lbl-import-melding');
 const lstImportFouten = document.querySelector('#lst-import-fouten');
 const frmLeegmaken = document.querySelector('#frm-leegmaken');
@@ -223,17 +224,37 @@ function handleLeegmakenClick() {
    Modal.toon(modalLeegmaken);
 }
 
+/**
+ * Leest een bestand in als base64, zonder het voorvoegsel van de data-URL.
+ *
+ * @param {File} bestand - Het gekozen bestand
+ * @returns {Promise<string>} De inhoud in base64
+ */
+function leesAlsBase64(bestand) {
+   return new Promise((resolve, reject) => {
+      const lezer = new FileReader();
+      lezer.addEventListener('load', () => resolve(String(lezer.result).replace(/^data:[^,]*,/, '')));
+      lezer.addEventListener('error', () => reject(lezer.error));
+      lezer.readAsDataURL(bestand);
+   });
+}
+
 async function handleImportSubmit(e) {
    e.preventDefault();
 
-   // stuur de geplakte lijst
-   const resultaat = await Api.vraag('/studenten/import', 'POST', { tekst: inpImport.value });
+   // stuur het gekozen Excel-bestand, of anders de geplakte lijst
+   const bestand = inpImportBestand.files[0];
+   const excel = bestand ? await leesAlsBase64(bestand).catch(() => null) : null;
+   if (bestand && !excel) return Opmaak.melding(lblImportMelding, 'kon het bestand niet lezen', true);
+   const gegevens = bestand ? { excel } : { tekst: inpImport.value };
+   const resultaat = await Api.vraag('/studenten/import', 'POST', gegevens);
    toonFouten(resultaat.gegevens?.fouten ?? []);
    if (!resultaat.ok) return Opmaak.melding(lblImportMelding, resultaat.gegevens?.fout ?? 'kon de lijst niet importeren', true);
 
    // meld het resultaat en laad het overzicht opnieuw
    Opmaak.melding(lblImportMelding, `${resultaat.gegevens.toegevoegd} toegevoegd, ${resultaat.gegevens.bijgewerkt} bijgewerkt, ${resultaat.gegevens.fouten.length} overgeslagen.`);
    inpImport.value = '';
+   inpImportBestand.value = '';
    Studenten.laad();
 }
 

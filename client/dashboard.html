@@ -508,6 +508,8 @@
          <h2 class="weergave__subtitel">Studenten importeren</h2>
          <p class="weergave__uitleg">Eén student per regel: <code>naam;voornaam;r-nummer;e-mailadres;klasgroep</code>, met eventueel <code>;pincode</code> erachter. Een opgegeven pincode geldt voor nieuwe en bestaande studenten; zo kan je de studentenlijst uit WebBox (export met pincodes) rechtstreeks plakken. Zonder pincode krijgt een nieuwe student een nieuwe, en houdt een bestaande student (op r-nummer of e-mailadres) de zijne. Een lege klasgroep laat de klasgroep van een bestaande student ongemoeid; een nieuwe student zonder klasgroep wordt niet toegevoegd; een onbekende klasgroep wordt aangemaakt. Ook <code>@odisee.be</code> (zonder "student.") wordt aanvaard, bv. voor een docent die oefeningen wil uitproberen — een r-nummer blijft wel verplicht, een gefingeerd nummer volstaat.</p>
          <textarea id="inp-import" class="invoer invoer--tekst" rows="10" spellcheck="false" placeholder="Naam;Voornaam;r1234567;voornaam.naam@student.odisee.be;1a"></textarea>
+         <label class="weergave__uitleg" for="inp-import-bestand">Of kies een Excel-bestand (.xlsx) met een kopregel, bv. de export van Mystudent Events (Naam, Voornaam/Roepnaam, Inlognummer, Emailadres, Event, Pincode) of de studentenlijst van WebBox:</label>
+         <input id="inp-import-bestand" class="invoer" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
          <p id="lbl-import-melding" class="weergave__melding is-hidden"></p>
          <ul id="lst-import-fouten" class="weergave__fouten"></ul>
          <div class="weergave__acties modal__acties">

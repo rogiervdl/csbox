@@ -25,6 +25,9 @@ const router = express.Router();
 // het woord dat de beheerder moet typen om alle studenten te verwijderen
 const BEVESTIG_LEEGMAKEN = 'leegmaken';
 
+// een klaslijst in Excel van meer dan 1 MB is vrijwel zeker een vergissing
+const MAX_EXCEL_BYTES = 1024 * 1024;
+
 /*
  * Meldt de beheerder aan met enkel de pincode.
  */
@@ -166,11 +169,26 @@ router.get('/aanmeldingen', afgeschermd('de aanmeldingen laden', async function 
 }));
 
 /*
- * Importeert een klaslijst uit geplakte tekst.
+ * Importeert een klaslijst uit geplakte tekst, of uit een Excel-bestand in
+ * base64 (veld excel).
  */
 router.post('/studenten/import', afgeschermd('de klaslijst importeren', async function (req, res) {
-   // lees de lijst; zonder bruikbare regel wordt er niets geschreven
-   const { studenten, fouten } = klaslijst.ontleed(req.body?.tekst);
+   // een Excel-bestand mag niet te groot zijn en moet leesbaar zijn
+   let ontleed;
+   if (typeof req.body?.excel === 'string') {
+      const buffer = Buffer.from(req.body.excel, 'base64');
+      if (buffer.length > MAX_EXCEL_BYTES) return res.status(400).json({ fout: 'het bestand is te groot' });
+      try {
+         ontleed = await klaslijst.ontleedExcel(buffer);
+      } catch {
+         return res.status(400).json({ fout: 'het bestand is geen leesbaar Excel-bestand (.xlsx)' });
+      }
+   } else {
+      ontleed = klaslijst.ontleed(req.body?.tekst);
+   }
+
+   // zonder bruikbare regel wordt er niets geschreven
+   const { studenten, fouten } = ontleed;
    if (studenten.length === 0) return res.status(400).json({ fout: 'geen bruikbare regels gevonden', fouten });
 
    // schrijf weg, en meld ook de nieuwe studenten zonder klasgroep
